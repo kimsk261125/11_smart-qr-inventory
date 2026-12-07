@@ -1,6 +1,6 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f9dbe9"><title>상근이의 스마트 QR 생성기</title><link rel="apple-touch-icon" href="./icon.png"><link rel="icon" href="./icon.png"><style>
 :root{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;color:#493345;background:#fff5fa}*{box-sizing:border-box}body{margin:0;padding:18px 14px 105px}main{max-width:680px;margin:auto}h1{font-size:23px;margin:8px 0}h2{font-size:18px;margin:4px 0 14px}small,.hint{color:#806b7a;font-size:12px;line-height:1.6}.panel{background:#fff;border:1px solid #f1d2e0;border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 4px 16px #e7a9c322}input,textarea,select,button{font:inherit;width:100%;border-radius:12px;padding:12px;border:1px solid #e7bbd0;margin:5px 0;background:white;color:#493345}textarea{min-height:90px;resize:vertical}button{background:#e8a6c7;font-weight:700;cursor:pointer}button.secondary{background:#f9e4ee}button:disabled{opacity:.5}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}.item{border-bottom:1px solid #f2dce6;padding:13px 0;overflow-wrap:anywhere}.item:last-child{border:0}.preview{width:210px;max-width:100%;display:block;margin:12px auto;background:#fff;padding:10px;border:1px solid #eee;border-radius:12px}#qrPreview{display:flex;justify-content:center;min-height:12px}#qrPreview img,#qrPreview canvas{width:210px!important;height:210px!important;max-width:100%}nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #f2d3e1;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:5}nav button{flex:1;border:0;background:transparent;margin:0;font-size:13px;padding:8px 2px}nav button.active{color:#b02e77;background:#fce5f0}section[hidden],div[hidden]{display:none!important}.tag{display:inline-block;background:#fbe5ef;border-radius:99px;padding:3px 9px;font-size:12px}.typegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.typegrid button{font-size:13px;padding:12px 3px}.typegrid button.active{background:#d985b0;color:#fff}.empty{text-align:center;color:#8a7483;padding:24px 0}label{display:block;font-size:13px;font-weight:650;margin-top:10px}#status{font-size:13px;color:#7b5068;min-height:20px}
-</style></head><body><main><header><small>v1.3.4 · QR 이미지 인식 안정화 · 기존 데이터 호환 · 기기별 로컬 저장</small><h1>🏷️ 상근이의 스마트 QR 생성기</h1><p class="hint">물건, 웹주소, 연락처 등 다양한 QR코드를 만들고 관리해요.</p></header>
+</style></head><body><main><header><small>v1.3.5 · 카메라·사진 QR 인식 · 기존 데이터 호환 · 기기별 로컬 저장</small><h1>🏷️ 상근이의 스마트 QR 생성기</h1><p class="hint">물건, 웹주소, 연락처 등 다양한 QR코드를 만들고 관리해요.</p></header>
 <section id="home" class="panel"><h2>🏠 홈 · QR 목록</h2><div id="count" class="hint"></div><input id="search" placeholder="이름 또는 내용 검색" aria-label="QR 검색"><div id="list"></div></section>
 <section class="panel" id="naverScanPanel"><h2>📷 네이버 QR 촬영</h2><p class="hint">네이버 스마트렌즈에서 QR코드나 바코드를 촬영할 수 있어요. 네이버 앱에서 카메라 메뉴를 선택해 주세요.</p><button type="button" id="naverScan" class="secondary">📷 네이버에서 QR 촬영하기</button></section>
 <section id="create" class="panel" hidden><h2 id="formTitle">➕ 새 QR코드</h2><div class="typegrid" id="types"></div><label for="name">QR코드 제목</label><input id="name" placeholder="예: 회사 홈페이지"><div id="fields"></div><div class="row"><button id="generate">QR 생성 · 미리보기</button><button id="reset" class="secondary">초기화</button></div><div id="status" role="status"></div><div id="qrPreview"></div><div class="row"><button id="save">💾 목록에 저장</button><button id="download" class="secondary" disabled>🖼️ QR 이미지 저장</button></div><p class="hint">QR 이미지 생성에 외부 자바스크립트 라이브러리를 불러옵니다. QR 내용은 기기 안에서 처리되며 생성 서비스로 전송하지 않습니다. 인터넷 연결이 필요할 수 있습니다.</p></section>
@@ -8,9 +8,9 @@
 <section id="inventory" class="panel" hidden>
 <h2>📦 스마트 물품관리</h2><p class="hint">물품과 보관 장소에 고유번호를 부여하고 QR 스티커를 만들어요. 자료는 현재 기기에 저장됩니다.</p>
 <div class="row"><button type="button" id="invItemMode">📦 물품 등록</button><button type="button" class="secondary" id="invPlaceMode">🗄️ 장소 등록</button></div>
-<div id="invForm"><label>📷 QR 이미지 선택 · 물품 정보 자동 입력</label><input id="invQRImport" type="file" accept="image/*"><p class="hint" id="invQRStatus">새문서 → 물품보관함 QR 생성 → 이미지 저장 → 여기서 선택하세요. QR 인식 라이브러리는 최초 연결이 필요할 수 있습니다.</p><label>📋 QR 인식 문자 붙여넣기 (이미지 인식 실패 시)</label><textarea id="invQRText" placeholder="카메라로 QR을 인식한 뒤 표시된 SG-INVENTORY-V1: 내용을 복사해 붙여넣으세요."></textarea><div class="row"><button type="button" id="invQRTextApply" class="secondary">QR 문자로 자동 입력</button><button type="button" id="invQRReset" class="secondary">🧹 입력 초기화</button></div><p class="hint">네이버 QR 결과 화면을 캡처했다면 사진 앱의 라이브 텍스트로 SG-INVENTORY-V1: 전체 내용을 복사해 붙여넣으세요. URL 주소가 아닌 코드정보를 복사해야 합니다.</p><label>관리번호 (기본값 제공 · 직접 수정 가능)</label><input id="invCode" maxlength="40" autocomplete="off" placeholder="예: SG-0001"><p class="hint">원하는 관리번호로 바꿀 수 있어요. 중복 번호는 저장되지 않습니다.</p><label>이름</label><input id="invName" placeholder="예: USB-C 케이블"><div id="invItemFields"><label>보관 장소</label><select id="invPlace"><option value="">직접 입력 / 미지정</option></select><label>상세 위치</label><input id="invLocation" placeholder="예: 거실 서랍장 2번째 칸"><label>수량</label><input id="invQty" type="number" min="0" step="1" value="1"><label>메모</label><textarea id="invMemo" placeholder="규격, 용도 등"></textarea><label>사진 (선택)</label><input id="invPhoto" type="file" accept="image/*"><img id="invPhotoPreview" style="display:none;max-width:160px;border-radius:10px" alt="물품 사진"></div><div id="invPlaceFields" hidden><label>장소 설명</label><input id="invPlaceNote" placeholder="예: 거실 서랍장 왼쪽 두 번째 칸"></div>
+<div id="invForm"><label>📷 QR 촬영 또는 이미지 불러오기</label><div class="row"><button type="button" id="invCameraTop">📷 카메라 QR 인식</button><button type="button" class="secondary" id="invPhotoPick">🖼️ 사진 불러오기</button></div><input id="invQRImport" type="file" accept="image/*"><input id="invCapture" type="file" accept="image/*" capture="environment" hidden><div id="invDecoded" class="panel" hidden><strong>🔎 QR 인식 결과</strong><p id="invDecodedText" style="overflow-wrap:anywhere;white-space:pre-wrap"></p><a id="invDecodedLink" href="#" target="_blank" rel="noopener noreferrer" hidden>🔗 웹주소 열기</a></div><p class="hint" id="invQRStatus">새문서 → 물품보관함 QR 생성 → 이미지 저장 → 여기서 선택하세요. QR 인식 라이브러리는 최초 연결이 필요할 수 있습니다.</p><label>📋 QR 인식 문자 붙여넣기 (이미지 인식 실패 시)</label><textarea id="invQRText" placeholder="카메라로 QR을 인식한 뒤 표시된 SG-INVENTORY-V1: 내용을 복사해 붙여넣으세요."></textarea><div class="row"><button type="button" id="invQRTextApply" class="secondary">QR 문자로 자동 입력</button><button type="button" id="invQRReset" class="secondary">🧹 입력 초기화</button></div><p class="hint">네이버 QR 결과 화면을 캡처했다면 사진 앱의 라이브 텍스트로 SG-INVENTORY-V1: 전체 내용을 복사해 붙여넣으세요. URL 주소가 아닌 코드정보를 복사해야 합니다.</p><label>관리번호 (기본값 제공 · 직접 수정 가능)</label><input id="invCode" maxlength="40" autocomplete="off" placeholder="예: SG-0001"><p class="hint">원하는 관리번호로 바꿀 수 있어요. 중복 번호는 저장되지 않습니다.</p><label>이름</label><input id="invName" placeholder="예: USB-C 케이블"><div id="invItemFields"><label>보관 장소</label><select id="invPlace"><option value="">직접 입력 / 미지정</option></select><label>상세 위치</label><input id="invLocation" placeholder="예: 거실 서랍장 2번째 칸"><label>수량</label><input id="invQty" type="number" min="0" step="1" value="1"><label>메모</label><textarea id="invMemo" placeholder="규격, 용도 등"></textarea><label>사진 (선택)</label><input id="invPhoto" type="file" accept="image/*"><img id="invPhotoPreview" style="display:none;max-width:160px;border-radius:10px" alt="물품 사진"></div><div id="invPlaceFields" hidden><label>장소 설명</label><input id="invPlaceNote" placeholder="예: 거실 서랍장 왼쪽 두 번째 칸"></div>
 <div class="row"><button type="button" id="invSave">💾 등록 / 수정 저장</button><button type="button" class="secondary" id="invClear">새로 입력</button></div></div>
-<h2>🔎 물품 · 장소 찾기</h2><input id="invSearch" placeholder="품명, 관리번호, 보관 위치 검색"><div class="row"><button type="button" id="invCamera" class="secondary">📷 QR 촬영 (지원 기기)</button><button type="button" id="invLookup" class="secondary">🔎 관리번호 조회</button></div><video id="invVideo" playsinline muted style="display:none;width:100%;max-height:240px;border-radius:12px"></video><button type="button" id="invStop" class="secondary" hidden>촬영 종료</button><div id="invResult" role="status" class="hint"></div><div id="invList"></div>
+<h2>🔎 물품 · 장소 찾기</h2><input id="invSearch" placeholder="품명, 관리번호, 보관 위치 검색"><div class="row"><button type="button" id="invCamera" class="secondary">📷 QR 실시간 촬영</button><button type="button" id="invLookup" class="secondary">🔎 관리번호 조회</button></div><video id="invVideo" playsinline muted style="display:none;width:100%;max-height:240px;border-radius:12px"></video><button type="button" id="invStop" class="secondary" hidden>촬영 종료</button><div id="invResult" role="status" class="hint"></div><div id="invList"></div>
 <h2>📊 엑셀 · 백업</h2><p class="hint">QR 이미지가 포함된 엑셀(XLSX)을 저장해 노트북에서 열고, 화면의 QR을 아이폰 카메라로 촬영하거나 스티커로 인쇄할 수 있어요. 저장 시 인터넷 연결이 필요할 수 있습니다.</p><button type="button" id="invXLSX">📊 QR 이미지 포함 엑셀(XLSX) 저장</button><p class="hint" id="invExcelStatus" role="status"></p><button type="button" id="invCSV" class="secondary">📄 CSV 내보내기 (이미지 제외)</button><button type="button" id="invBackup" class="secondary">📁 물품관리 JSON 백업</button><label>물품관리 백업 복원</label><input id="invRestore" type="file" accept=".json,application/json"><p class="hint">기존 QR 목록과 물품 목록은 서로 별도로 보관됩니다. 복원 전 백업을 권장해요.</p>
 </section></main>
 <nav aria-label="하단 메뉴"><button data-tab="home" class="active">🏠<div>홈</div></button><button data-tab="create">➕<div>새문서</div></button><button data-tab="edit">✏️<div>편집</div></button><button data-tab="inventory">📦<div>물품관리</div></button></nav>
@@ -54,6 +54,7 @@ function lockImported(locked){imported=locked;for(const id of ['invName','invLoc
   return qrDecoderPromise;
  }
 async function decodeQRImage(file){
+ await loadQRDecoder();
  const url=URL.createObjectURL(file);let img;
  try{img=new Image();await new Promise((ok,fail)=>{img.onload=ok;img.onerror=()=>fail(Error('이미지 파일을 열지 못했어요.'));img.src=url})}
  finally{URL.revokeObjectURL(url)}
@@ -79,6 +80,17 @@ async function decodeQRImage(file){
  }
  const extra=typeof jsQR!=='function'?'보조 QR 인식 기능을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.':'이미지의 QR 영역을 더 크게 잘라 다시 시도해 주세요.';
  throw Error('QR 이미지 해독 실패. '+extra+' 네이버 QR 결과의 코드정보를 복사해 붙여넣는 방법도 사용할 수 있어요.');
+}
+function showQRResult(raw){
+ const text=String(raw||'');el('invDecoded').hidden=false;el('invDecodedText').textContent=text;
+ const link=el('invDecodedLink');link.hidden=true;link.removeAttribute('href');
+ try{const u=new URL(text);if(['https:','http:'].includes(u.protocol)){link.href=u.href;link.hidden=false}}catch(e){}
+ el('invQRStatus').textContent='✅ 일반 QR 인식 완료 · 내용을 확인하세요.';
+}
+function handleDecodedQR(raw){
+ if(String(raw).includes('SG-INVENTORY-V1:')){el('invDecoded').hidden=true;applyInventoryQR(raw)}
+ else if(/(?:SG|LOC)-\d{4,}/i.test(String(raw))){showQRResult(raw);lookup(raw)}
+ else showQRResult(raw);
 }
 function extractInventoryText(raw){
  const text=String(raw||'').trim();
@@ -107,15 +119,17 @@ function applyInventoryQR(raw){
  lockImported(true);el('invCode').focus();
  el('invQRStatus').textContent='✅ 물품 정보 자동 입력 완료 · 관리번호 확인 후 저장하세요.';
 }
-function resetQRInput(){el('invQRText').value='';el('invQRImport').value='';el('invQRStatus').textContent='QR 이미지나 네이버 QR 결과의 코드정보를 선택해 주세요.'}
+function resetQRInput(){el('invDecoded').hidden=true;el('invQRText').value='';el('invQRImport').value='';el('invQRStatus').textContent='QR 이미지나 네이버 QR 결과의 코드정보를 선택해 주세요.'}
 el('invQRReset').onclick=resetQRInput;
+ el('invPhotoPick').onclick=()=>el('invQRImport').click();
+ el('invCapture').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{el('invQRStatus').textContent='촬영 이미지 인식 중...';handleDecodedQR(await decodeQRImage(f))}catch(err){el('invQRStatus').textContent='⚠️ '+err.message;alert(err.message)}finally{e.target.value=''}};
 el('invQRTextApply').onclick=()=>{
  try{applyInventoryQR(el('invQRText').value);el('invQRText').value=''}
  catch(e){resetQRInput();el('invQRStatus').textContent='⚠️ '+e.message;alert(e.message)}
 };
 el('invQRImport').onchange=async e=>{
  const file=e.target.files?.[0];if(!file)return;
- try{el('invQRStatus').textContent='QR 이미지 인식 중...';const raw=await decodeQRImage(file);applyInventoryQR(raw)}
+ try{el('invQRStatus').textContent='QR 이미지 인식 중...';const raw=await decodeQRImage(file);handleDecodedQR(raw)}
  catch(err){resetQRInput();el('invQRStatus').textContent='⚠️ '+err.message;alert(err.message)}
  finally{e.target.value=''}
 };
@@ -141,7 +155,31 @@ function lookup(v){const m=String(v||'').match(/(?:SG|LOC)-\d{4,}/i);const c=m?.
 el('invLookup').onclick=()=>{const s=prompt('관리번호 또는 QR에서 읽은 내용을 입력해 주세요 (예: SG-0001)');if(s!==null)lookup(s)};
 async function stop(){if(scanTimer){clearInterval(scanTimer);scanTimer=null}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}el('invVideo').style.display='none';el('invStop').hidden=true}
 el('invStop').onclick=stop;
-el('invCamera').onclick=async()=>{if(!('BarcodeDetector'in window)||!navigator.mediaDevices?.getUserMedia)return alert('이 브라우저에서는 앱 내 QR 촬영을 지원하지 않습니다. 네이버 QR 촬영 또는 관리번호 조회를 이용해 주세요.');try{await stop();const detector=new BarcodeDetector({formats:['qr_code']});stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const video=el('invVideo');video.srcObject=stream;video.style.display='block';el('invStop').hidden=false;await video.play();let busy=false;scanTimer=setInterval(async()=>{if(busy||video.readyState<2)return;busy=true;try{const codes=await detector.detect(video);if(codes.length){const raw=codes[0].rawValue;await stop();if(String(raw).includes('SG-INVENTORY-V1:')){try{applyInventoryQR(raw)}catch(err){alert(err.message)}}else lookup(raw)}}catch(e){}finally{busy=false}},350)}catch(e){await stop();alert('카메라 접근 실패: 권한 및 HTTPS 연결을 확인해 주세요')}};
+async function startCamera(){
+ if(!navigator.mediaDevices?.getUserMedia){el('invCapture').click();return}
+ try{
+  await stop();const decoderReady=await loadQRDecoder();
+  if(typeof BarcodeDetector==='undefined'&&!decoderReady){el('invCapture').click();return}
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}});
+  const video=el('invVideo');video.srcObject=stream;video.style.display='block';el('invStop').hidden=false;await video.play();
+  el('invQRStatus').textContent='카메라로 QR코드를 비춰 주세요.';
+  let busy=false;const canvas=document.createElement('canvas');const ctx=canvas.getContext('2d',{willReadFrequently:true});
+  scanTimer=setInterval(async()=>{
+   if(busy||video.readyState<2||!stream)return;busy=true;
+   try{
+    let raw='';
+    if(typeof BarcodeDetector!=='undefined'){
+     try{const codes=await new BarcodeDetector({formats:['qr_code']}).detect(video);if(codes.length)raw=codes[0].rawValue}catch(e){}
+    }
+    if(!raw&&typeof jsQR==='function'){
+     const w=video.videoWidth,h=video.videoHeight;if(w&&h){const scale=Math.min(1,1000/Math.max(w,h));canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);ctx.drawImage(video,0,0,canvas.width,canvas.height);const pixels=ctx.getImageData(0,0,canvas.width,canvas.height);raw=jsQR(pixels.data,pixels.width,pixels.height,{inversionAttempts:'attemptBoth'})?.data||''}
+    }
+    if(raw){await stop();handleDecodedQR(raw)}
+   }catch(err){el('invQRStatus').textContent='⚠️ '+err.message}finally{busy=false}
+  },400);
+ }catch(e){await stop();el('invQRStatus').textContent='카메라 실시간 실행 불가 · 사진 촬영 방식으로 전환합니다.';el('invCapture').click()}
+}
+el('invCamera').onclick=startCamera;el('invCameraTop').onclick=startCamera;
 function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
 el('invCSV').onclick=async()=>{const rows=[['구분','관리번호','품명/장소명','보관장소번호','보관위치','수량','메모/설명','등록일'],...db.items.map(x=>['물품',x.code,x.name,x.place||'',locationOf(x),x.qty,x.memo,x.createdAt]),...db.places.map(x=>['장소',x.code,x.name,'','', '',x.note,x.createdAt])];const csv='\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');await saveFile(new Blob([csv],{type:'text/csv;charset=utf-8'}),'smart-qr-inventory.csv')};
 
