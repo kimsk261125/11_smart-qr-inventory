@@ -172,7 +172,7 @@ el('invSave').onclick=()=>{const name=el('invName').value.trim();if(!name)return
 if(!c)return alert('관리번호를 입력해 주세요');
 if(!/^[A-Z0-9가-힣_-]{1,40}$/.test(c))return alert('관리번호는 한글·영문·숫자·하이픈(-)·밑줄(_)만 입력할 수 있어요.');
 if([...db.items,...db.places].some(x=>x.code===c && x!==old))return alert('이미 사용 중인 관리번호입니다. 다른 번호를 입력해 주세요.');
-const entry=isItem?{code:c,name,place:el('invPlace').value,location:el('invLocation').value.trim(),qty:Number(el('invQty').value)||0,memo:el('invMemo').value.trim(),photo:photo||old?.photo||'',createdAt:old?.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()}:{code:c,name,note:el('invPlaceNote').value.trim(),createdAt:old?.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()};try{const previous=JSON.stringify(db);try{if(isItem&&entry.place==='__new_place__'){const placeNameToAdd=pendingPlace.trim();if(!placeNameToAdd)throw Error('등록할 보관 장소 이름이 없습니다.');let placeRecord=db.places.find(p=>p.name===placeNameToAdd||p.code===placeNameToAdd);if(!placeRecord){let n=db.seqPlace+1;while([...db.items,...db.places].some(x=>x.code===code('LOC',n))||code('LOC',n)===c)n++;placeRecord={code:code('LOC',n),name:placeNameToAdd,note:'',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};db.places.push(placeRecord);db.seqPlace=n}entry.place=placeRecord.code}if(old){Object.assign(old,entry);if(!isItem&&selected!==c)db.items.forEach(x=>{if(x.place===selected)x.place=c})}
+const entry=isItem?{code:c,name,place:el('invPlace').value,location:el('invLocation').value.trim(),qty:Number(el('invQty').value)||0,memo:el('invMemo').value.trim(),photo:photo||old?.photo||'',qrImage:old?.qrImage||'',createdAt:old?.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()}:{code:c,name,note:el('invPlaceNote').value.trim(),createdAt:old?.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()};try{const previous=JSON.stringify(db);try{if(isItem&&entry.place==='__new_place__'){const placeNameToAdd=pendingPlace.trim();if(!placeNameToAdd)throw Error('등록할 보관 장소 이름이 없습니다.');let placeRecord=db.places.find(p=>p.name===placeNameToAdd||p.code===placeNameToAdd);if(!placeRecord){let n=db.seqPlace+1;while([...db.items,...db.places].some(x=>x.code===code('LOC',n))||code('LOC',n)===c)n++;placeRecord={code:code('LOC',n),name:placeNameToAdd,note:'',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};db.places.push(placeRecord);db.seqPlace=n}entry.place=placeRecord.code}if(old){Object.assign(old,entry);if(!isItem&&selected!==c)db.items.forEach(x=>{if(x.place===selected)x.place=c})}
 else arr.push(entry);
 const match=c.match(/^(SG|LOC)-(\d+)$/);
 if(match){const n=Number(match[2]);if(match[1]==='SG')db.seqItem=Math.max(db.seqItem,n);else db.seqPlace=Math.max(db.seqPlace,n)}
@@ -280,4 +280,60 @@ el('invBackup').onclick=async()=>await saveFile(new Blob([JSON.stringify(db,null
 el('invRestore').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const v=JSON.parse(await f.text());if(!v||!Array.isArray(v.items)||!Array.isArray(v.places))throw Error('물품관리 백업 형식이 아닙니다');if(confirm('기존 물품관리 목록을 백업 내용으로 교체할까요?')){db={...db,...v};db.seqItem=Math.max(Number(db.seqItem)||0,...db.items.map(x=>Number((x.code||'').split('-')[1])||0),0);db.seqPlace=Math.max(Number(db.seqPlace)||0,...db.places.map(x=>Number((x.code||'').split('-')[1])||0),0);store();clear();draw();alert('물품관리 복원 완료')}}catch(err){alert('복원 실패: '+err.message)}finally{e.target.value=''}};
 window.__sgRefreshInventory=draw;fields();draw();}
 setType('text');render();initInventory();})();
+</script><style id="sg-qr-144-style">
+.sg-label-card{border:1px dashed #ba6e96;background:white;padding:10px;border-radius:12px;margin:8px 0;text-align:center}
+.sg-label-card img{width:130px;height:130px;object-fit:contain;display:block;margin:auto}
+@media print{body.sg-label-print>*{display:none!important}body.sg-label-print #sgLabelPrint{display:block!important;position:static!important}#sgLabelPrint .sg-label-card{break-inside:avoid}}
+</style>
+<script id="sg-qr-144-patch">
+(()=>{'use strict';
+ const get=id=>document.getElementById(id);
+ const list=document.createElement('datalist');list.id='sgInventoryNameHistory';document.body.append(list);get('invName').setAttribute('list',list.id);
+ const loc=document.createElement('datalist');loc.id='sgInventoryLocationHistory';document.body.append(loc);get('invLocation').setAttribute('list',loc.id);
+ function history(){try{const d=JSON.parse(localStorage.getItem('smart-qr-inventory-v1')||'{}');const items=Array.isArray(d.items)?d.items:[];const unique=(values,target)=>{target.replaceChildren();[...new Set(values.filter(Boolean).map(v=>String(v).trim()))].sort((a,b)=>a.localeCompare(b,'ko')).forEach(v=>target.append(new Option(v,v)))};unique(items.map(x=>x.name),list);unique(items.map(x=>x.location),loc)}catch(e){}}
+ history();const inventory=get('inventory');if(inventory){new MutationObserver(history).observe(get('invList'),{childList:true});}
+ const output=document.createElement('section');output.id='sgLabelPrint';output.hidden=true;document.body.append(output);
+ const labelBtn=document.createElement('button');labelBtn.type='button';labelBtn.className='secondary';labelBtn.textContent='🏷️ 물품·보관함 라벨 미리보기 / 인쇄';get('invBackup').before(labelBtn);
+ const close=document.createElement('button');close.textContent='닫기';close.type='button';close.onclick=()=>{output.hidden=true;document.body.classList.remove('sg-label-print')};
+ labelBtn.onclick=()=>{try{const d=JSON.parse(localStorage.getItem('smart-qr-inventory-v1')||'{}');output.replaceChildren();const bar=document.createElement('div');bar.className='row';const print=document.createElement('button');print.textContent='🖨️ 라벨 인쇄';print.onclick=()=>{document.body.classList.add('sg-label-print');window.print();document.body.classList.remove('sg-label-print')};bar.append(print,close);output.append(bar);const records=[...(d.items||[]).map(x=>[x,'물품']),...(d.places||[]).map(x=>[x,'보관함'])];if(!records.length){output.append('등록된 물품/보관함이 없습니다.');output.hidden=false;return}for(const [x,type] of records){const card=document.createElement('div');card.className='sg-label-card';const title=document.createElement('strong');title.textContent=type+' · '+x.name+' · '+x.code;card.append(title);const qr=window.qrcode;if(typeof qr==='function'){const data=type==='물품'?['관리번호: '+x.code,'품명: '+x.name,'보관 위치: '+(x.location||''),'수량: '+(x.qty??1)].join('\n'):['장소번호: '+x.code,'장소명: '+x.name].join('\n');const generator=qr(0,'M');if(qr.stringToBytesFuncs?.['UTF-8'])qr.stringToBytes=qr.stringToBytesFuncs['UTF-8'];generator.addData(data,'Byte');generator.make();const img=new Image();img.src=generator.createDataURL(5,4);card.append(img)}output.append(card)}output.hidden=false;output.scrollIntoView({behavior:'smooth'})}catch(e){alert('라벨 미리보기 실패: '+e.message)}};
+ window.addEventListener('afterprint',()=>document.body.classList.remove('sg-label-print'));
+ const header=document.querySelector('header small');if(header)header.textContent='v1.4.5 · 보관함 연결 · 물품 입력 이력 · 사진 보존 · QR 라벨 미리보기 · 기기별 로컬 저장';
+})();
+</script><script id="sg-qr-145-patch">
+(()=>{'use strict';
+ const $=id=>document.getElementById(id), IK='smart-qr-inventory-v1';
+ const db=()=>{try{return JSON.parse(localStorage.getItem(IK)||'{}')}catch(e){return {}}};
+ const safe=(v)=>String(v??'');
+ // Reuse stored names, storage places and detailed locations in the new-QR form.
+ const nameHistory=document.createElement('datalist');nameHistory.id='sgCreateNameHistory';document.body.append(nameHistory);
+ const storageHistory=document.createElement('datalist');storageHistory.id='sgCreateStorageHistory';document.body.append(storageHistory);
+ const locationHistory=document.createElement('datalist');locationHistory.id='sgCreateLocationHistory';document.body.append(locationHistory);
+ function refreshHistory(){
+  const d=db(), records=d.items||[], places=d.places||[];
+  const fill=(el,vals)=>{el.replaceChildren();[...new Set(vals.map(safe).map(x=>x.trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko')).forEach(x=>el.append(new Option(x,x)))};
+  fill(nameHistory,records.map(x=>x.name));fill(storageHistory,places.map(x=>x.name));fill(locationHistory,records.map(x=>x.location));
+  const mappings=[['f_itemName',nameHistory.id],['f_storage',storageHistory.id],['f_location',locationHistory.id]];
+  mappings.forEach(([id,list])=>{const input=$(id);if(input)input.setAttribute('list',list)});
+ }
+ const types=$('types');if(types)new MutationObserver(refreshHistory).observe(types,{childList:true});
+ const invList=$('invList');if(invList)new MutationObserver(refreshHistory).observe(invList,{childList:true});
+ refreshHistory();
+ // A cabinet lookup is linked to the items referencing its stored place code.
+ const panel=document.createElement('div');panel.className='panel';panel.id='sgCabinetContents';panel.hidden=true;
+ const heading=document.createElement('h2');heading.textContent='🗄️ 보관함 QR · 내부 물품 확인';
+ const hint=document.createElement('p');hint.className='hint';hint.textContent='등록된 보관함을 선택하면 그 보관함에 연결된 물품을 확인할 수 있어요. QR 라벨의 장소번호(LOC-0001 등)로도 조회할 수 있습니다.';
+ const chooser=document.createElement('select');chooser.id='sgCabinetChooser';chooser.setAttribute('aria-label','보관함 선택');
+ const results=document.createElement('div');results.id='sgCabinetResults';
+ const lookup=document.createElement('button');lookup.type='button';lookup.className='secondary';lookup.textContent='🔎 보관함 관리번호 조회';
+ panel.append(heading,hint,chooser,lookup,results);$('invList').before(panel);
+ function showContents(code){const d=db(),place=(d.places||[]).find(x=>x.code===code);results.replaceChildren();if(!place){results.textContent='보관함을 선택해 주세요.';return}const found=(d.items||[]).filter(x=>x.place===code);const title=document.createElement('p');title.textContent=`${place.name} (${code}) · 보관 물품 ${found.length}종`;results.append(title);if(!found.length){const empty=document.createElement('p');empty.className='hint';empty.textContent='이 보관함에 연결된 물품이 없습니다.';results.append(empty)}for(const x of found){const div=document.createElement('div');div.className='item';const label=document.createElement('strong');label.textContent=`${x.code} · ${x.name} · ${x.qty??0}개`;div.append(label);const detail=document.createElement('p');detail.className='hint';detail.textContent=[x.location,x.memo].filter(Boolean).join(' · ');div.append(detail);if(x.photo){const img=document.createElement('img');img.src=x.photo;img.alt=x.name;img.style='max-width:90px;max-height:90px;object-fit:contain';div.append(img)}results.append(div)}}
+ function refreshPlaces(){const d=db(),selected=chooser.value;chooser.replaceChildren(new Option('보관함 선택',''));for(const x of d.places||[])chooser.add(new Option(`${x.code} · ${x.name}`,x.code));if((d.places||[]).some(x=>x.code===selected))chooser.value=selected;showContents(chooser.value)}
+ chooser.onchange=()=>showContents(chooser.value);
+ lookup.onclick=()=>{const raw=prompt('보관함 QR에서 읽은 장소번호를 입력해 주세요 (예: LOC-0001)');if(raw===null)return;const match=raw.toUpperCase().match(/LOC-\d{4,}/);if(!match)return alert('보관함 관리번호(LOC-0001 형식)를 확인해 주세요.');refreshPlaces();chooser.value=match[0];showContents(chooser.value);panel.scrollIntoView({behavior:'smooth'})};
+ // Keep cabinet view current after inventory changes, without changing stored data.
+ if(invList)new MutationObserver(refreshPlaces).observe(invList,{childList:true});
+ refreshPlaces();panel.hidden=false;
+ // QR image failure should not leave stale imported data in the input fields.
+ const qrStatus=$('invQRStatus');if(qrStatus)new MutationObserver(()=>{if(qrStatus.textContent.trim().startsWith('⚠️')){const input=$('invQRText');if(input)input.value=''} }).observe(qrStatus,{childList:true,characterData:true,subtree:true});
+})();
 </script></body></html>
