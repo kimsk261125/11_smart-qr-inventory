@@ -306,7 +306,7 @@ setType('text');render();initInventory();})();
  const close=document.createElement('button');close.textContent='닫기';close.type='button';close.onclick=()=>{output.hidden=true;document.body.classList.remove('sg-label-print')};
  labelBtn.onclick=()=>{try{const d=JSON.parse(localStorage.getItem('smart-qr-inventory-v1')||'{}');output.replaceChildren();const bar=document.createElement('div');bar.className='row';const print=document.createElement('button');print.textContent='🖨️ 라벨 인쇄';print.onclick=()=>{document.body.classList.add('sg-label-print');window.print();document.body.classList.remove('sg-label-print')};bar.append(print,close);output.append(bar);const records=[...(d.items||[]).map(x=>[x,'물품']),...(d.places||[]).map(x=>[x,'보관함'])];if(!records.length){output.append('등록된 물품/보관함이 없습니다.');output.hidden=false;return}for(const [x,type] of records){const card=document.createElement('div');card.className='sg-label-card';const title=document.createElement('strong');title.textContent=type+' · '+x.name+' · '+x.code;card.append(title);const qr=window.qrcode;if(typeof qr==='function'){const data=type==='물품'?['관리번호: '+x.code,'품명: '+x.name,'보관 위치: '+(x.location||''),'수량: '+(x.qty??1)].join('\n'):['장소번호: '+x.code,'장소명: '+x.name].join('\n');const generator=qr(0,'M');if(qr.stringToBytesFuncs?.['UTF-8'])qr.stringToBytes=qr.stringToBytesFuncs['UTF-8'];generator.addData(data,'Byte');generator.make();const img=new Image();img.src=generator.createDataURL(5,4);card.append(img)}output.append(card)}output.hidden=false;output.scrollIntoView({behavior:'smooth'})}catch(e){alert('라벨 미리보기 실패: '+e.message)}};
  window.addEventListener('afterprint',()=>document.body.classList.remove('sg-label-print'));
- const header=document.querySelector('header small');if(header)header.textContent='v1.5.0 · QR 촬영 물품 상세조회 · OCR 불확실한 제품명 수동 입력 · 카메라 촬영 자동 첨부·OCR · 제품 사진 OCR 개선 · 보관함 연결 · 물품 입력 이력 · 사진 보존 · QR 라벨 미리보기 · 기기별 로컬 저장';
+ const header=document.querySelector('header small');if(header)header.textContent='v1.5.1 · 다중 물품 OCR 등록 · QR 촬영 물품 상세조회 · OCR 불확실한 제품명 수동 입력 · 카메라 촬영 자동 첨부·OCR · 제품 사진 OCR 개선 · 보관함 연결 · 물품 입력 이력 · 사진 보존 · QR 라벨 미리보기 · 기기별 로컬 저장';
 })();
 </script><script id="sg-qr-145-patch">
 (()=>{'use strict';
@@ -389,5 +389,61 @@ setType('text');render();initInventory();})();
  pick.addEventListener('change',async()=>{const file=pick.files?.[0];if(!file)return;try{const dt=new DataTransfer();dt.items.add(file);$('createPhoto').files=dt.files;$('createPhoto').dispatchEvent(new Event('change'))}catch(e){status.textContent='제품 사진 자동 첨부가 제한됐어요. 위 물품 사진에서도 선택해 주세요.'}});
  // 촬영 직후 앱 내부 사진 첨부 → OCR → 제품명 초안 자동 입력. 최종 물품 저장은 사용자가 확인 후 진행.
  camera.addEventListener('change',async()=>{const file=camera.files?.[0];if(!file)return;shoot.disabled=true;status.textContent='촬영 사진을 앱에 첨부하는 중...';try{photoData=await imageData(file);result.value='';const dt=new DataTransfer();dt.items.add(file);$('createPhoto').files=dt.files;await $('createPhoto').onchange();status.textContent='사진 첨부 완료 · 제품명 자동 인식 중...';await run.onclick();if(result.value.trim())apply.click();}catch(e){status.textContent='⚠️ '+e.message+' · 촬영 사진을 확인하고 수동 입력해 주세요.'}finally{shoot.disabled=false;camera.value=''}});
+})();
+</script><script id="sg-qr-151-multi-item">
+(()=>{'use strict';
+ const $=id=>document.getElementById(id), source=$('sgProductOCRPhoto'),ocr=$('sgProductOCRPhoto')?.closest('.panel');if(!ocr)return;
+ const area=document.createElement('div');area.className='panel';area.innerHTML='<h3>📦 사진 1장 · 여러 물품 등록</h3><p class="hint">위에서 사진을 불러와 OCR을 실행한 뒤 제품 구분을 누르세요. 주문 캡처의 인식 오류는 직접 수정할 수 있습니다. 저장 전 각 제품을 확인하세요.</p><button type="button" id="sgMultiParse" class="secondary">🔎 OCR 문자에서 제품 구분</button><button type="button" id="sgMultiAdd" class="secondary">➕ 제품 한 개 직접 추가</button><div id="sgMultiRows"></div><button type="button" id="sgMultiSave" hidden>💾 확인한 물품 모두 등록 · QR 생성</button><p id="sgMultiStatus" class="hint" role="status"></p>';
+ ocr.append(area);const rows=$('sgMultiRows'),msg=$('sgMultiStatus'),save=$('sgMultiSave');
+ function add(name='',qty=1,memo=''){
+  const div=document.createElement('div');div.className='panel sg-multi-row';
+  const heading=document.createElement('strong');heading.textContent='📦 물품 '+(rows.children.length+1);
+  const nm=document.createElement('input');nm.placeholder='물품명 (필수)';nm.value=name;
+  const q=document.createElement('input');q.type='number';q.min='0';q.step='1';q.value=qty;
+  const place=document.createElement('input');place.placeholder='보관 장소 (예: 서랍장 A)';place.value=$('f_storage')?.value||'';
+  const loc=document.createElement('input');loc.placeholder='상세 위치';loc.value=$('f_location')?.value||'';
+  const note=document.createElement('textarea');note.placeholder='메모 (선택)';note.value=memo;
+  const remove=document.createElement('button');remove.type='button';remove.className='secondary';remove.textContent='이 제품 제외';remove.onclick=()=>{div.remove();refresh()};
+  for(const [label,control] of [['물품명',nm],['수량',q],['보관 장소',place],['상세 위치',loc],['메모',note]]){const l=document.createElement('label');l.textContent=label;div.append(l,control)}div.prepend(heading);div.append(remove);rows.append(div);div._values=()=>({name:nm.value.trim(),qty:Number(q.value),storage:place.value.trim(),location:loc.value.trim(),memo:note.value.trim()});refresh();
+ }
+ function refresh(){save.hidden=!rows.children.length;[...rows.children].forEach((d,i)=>d.querySelector('strong').textContent='📦 물품 '+(i+1))}
+ function parse(text){
+  const lines=text.split(/\n/).map(s=>s.replace(/\s+/g,' ').trim()).filter(Boolean);
+  const noise=/^(주문|결제|합계|총액|배송|쿠팡|장바구니|상품정보|구매|할인|판매자|수량|옵션|도착|무료|가격|카드|원$|원\s|₩|[\d,]+\s*원|\d{1,2}:\d{2})/i;
+  const useful=lines.filter(s=>/[가-힣A-Za-z]{2,}/.test(s)&&!noise.test(s)&&s.length>=5&&!/https?:|www\.|주문번호|배송지|전화번호/.test(s));
+  const names=[];for(const line of useful){if(names.some(x=>x===line||x.includes(line)&&line.length<15))continue;names.push(line)}
+  // A heuristic only: never silently save every OCR line as a separate item.
+  const likely=names.filter(s=>/(님봇|niimbot|b21|라벨|프린터|전자|모델|제품|세트|용지|감열|충전|케이블|공구)/i.test(s));
+  if(likely.length>=2){const a=likely.find(s=>/(프린터|b21|pro)/i.test(s));const b=likely.find(s=>/(라벨지|감열지|라벨 용지|40\s*[x×*]\s*30)/i.test(s)&&s!==a);if(a&&b)return [a,b]}
+  return [];
+ }
+ $('sgMultiParse').onclick=()=>{rows.replaceChildren();const text=$('sgProductOCRPhoto')?.closest('.panel')?.querySelector('textarea')?.value||'';const candidates=parse(text);if(candidates.length){candidates.forEach(n=>add(n));msg.textContent='제품 '+candidates.length+'개 후보를 찾았어요. 제품명과 수량을 확인하고 잘못된 후보는 수정하거나 제외하세요.'}else{add();add();msg.textContent='제품을 확실히 구분하지 못했어요. 2개 입력칸을 만들었으니 OCR 원문을 보며 제품명을 직접 입력해 주세요.'}};
+ $('sgMultiAdd').onclick=()=>{add();msg.textContent='제품 입력칸을 추가했어요.'};
+ function pngFor(url){if(typeof qrcode==='undefined')throw Error('QR 생성 라이브러리 연결이 필요합니다.');const qr=qrcode(0,'M');if(qrcode.stringToBytesFuncs?.['UTF-8'])qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];qr.addData(url,'Byte');qr.make();const count=qr.getModuleCount(),unit=5,c=document.createElement('canvas');c.width=c.height=(count+8)*unit;const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#000';for(let y=0;y<count;y++)for(let x=0;x<count;x++)if(qr.isDark(y,x))ctx.fillRect((x+4)*unit,(y+4)*unit,unit,unit);return c.toDataURL('image/png')}
+ save.onclick=()=>{
+  const values=[...rows.children].map(d=>d._values());if(!values.length)return;
+  if(values.some(v=>!v.name||!Number.isInteger(v.qty)||v.qty<0)){msg.textContent='⚠️ 물품명과 수량(0 이상 정수)을 확인해 주세요.';return}
+  const IK='smart-qr-inventory-v1',QK='smart-qr-generator-v1',beforeInv=localStorage.getItem(IK),beforeQR=localStorage.getItem(QK);
+  try{
+   const db=JSON.parse(beforeInv||'null')||{items:[],places:[],seqItem:0,seqPlace:0};if(!Array.isArray(db.items)||!Array.isArray(db.places))throw Error('물품관리 저장 데이터 형식이 올바르지 않습니다.');
+   const list=JSON.parse(beforeQR||'[]');if(!Array.isArray(list))throw Error('QR 목록 데이터 형식이 올바르지 않습니다.');
+   const codes=new Set([...db.items,...db.places].map(x=>x.code));let seq=db.seqItem||0,placeSeq=db.seqPlace||0;
+   const now=new Date().toISOString(),base=new URL(location.href);base.searchParams.delete('sg_item');base.hash='';
+   const photo=$('createPhotoPreview')?.getAttribute('src')||'';
+   for(const v of values){
+    let place=db.places.find(p=>p.name===v.storage||p.code===v.storage);
+    if(v.storage&&!place){let c;do{c='LOC-'+String(++placeSeq).padStart(4,'0')}while(codes.has(c));codes.add(c);place={code:c,name:v.storage,note:'',createdAt:now,updatedAt:now};db.places.push(place)}
+    let code;do{code='SG-'+String(++seq).padStart(4,'0')}while(codes.has(code));codes.add(code);
+    const url=new URL(base.href);url.searchParams.set('sg_item',code);const png=pngFor(url.href);
+    db.items.push({code,name:v.name,place:place?.code||'',location:v.location,qty:v.qty,memo:v.memo,photo,qrImage:png,createdAt:now,updatedAt:now});
+    list.unshift({id:Date.now()+seq,name:v.name,type:'inventory',inventoryCode:code,fields:{itemName:v.name,storage:v.storage,location:v.location,qty:String(v.qty),memo:v.memo},photo,details:url.href,qr:png,createdAt:now,updatedAt:now});
+   }
+   db.seqItem=seq;db.seqPlace=placeSeq;
+   const serializedInv=JSON.stringify(db),serializedQR=JSON.stringify(list);
+   localStorage.setItem(IK,serializedInv);localStorage.setItem(QK,serializedQR);
+   msg.textContent='✅ '+values.length+'개 물품과 QR 저장 완료. 물품관리 탭에서 확인하세요.';rows.replaceChildren();refresh();
+   alert('물품 '+values.length+'개와 QR '+values.length+'개를 저장했어요. 목록을 갱신하려면 앱을 다시 실행해 주세요.');
+  }catch(e){try{if(beforeInv===null)localStorage.removeItem(IK);else localStorage.setItem(IK,beforeInv);if(beforeQR===null)localStorage.removeItem(QK);else localStorage.setItem(QK,beforeQR)}catch(_){}msg.textContent='⚠️ 저장 실패: '+e.message+' · 기존 데이터는 유지했어요.'}
+ };
 })();
 </script></body></html>
