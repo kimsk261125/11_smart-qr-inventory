@@ -9,7 +9,7 @@
 #homeSearchResult .item .row button{padding:8px 5px}
 
 #naverScanPanel{margin:7px 0 9px}#naverScanPanel button{margin:0;padding:11px;background:#f9e4ee;border:1px solid #e7bbd0}#homeSearchDock{max-height:min(72dvh,650px);overflow-y:auto;overscroll-behavior:contain}
-</style></head><body><main><header><small>v1.6.1 · 서랍장 애니메이션 · 공통 연동 · 카메라·사진 QR 인식 · 기존 데이터 호환 · 기기별 로컬 저장</small><h1>🏷️ 상근이의 스마트 QR 생성기</h1><p class="hint">물건, 웹주소, 연락처 등 다양한 QR코드를 만들고 관리해요.</p></header>
+</style></head><body><main><header><small>v1.4.4 · 공통 연동 · 카메라·사진 QR 인식 · 기존 데이터 호환 · 기기별 로컬 저장</small><h1>🏷️ 상근이의 스마트 QR 생성기</h1><p class="hint">물건, 웹주소, 연락처 등 다양한 QR코드를 만들고 관리해요.</p></header>
 <section id="home" class="panel"><h2>🏠 홈 · QR 검색</h2><div id="homeSearchDock"><input id="search" placeholder="QR 제목 또는 내용 검색" aria-label="QR 검색"><div id="naverScanPanel"><button type="button" id="naverScan" class="secondary">📷 네이버 스마트렌즈 실행</button></div><div id="homeSearchResult" aria-live="polite"></div></div><h2 class="homeListTitle">📋 QR 목록</h2><div id="count" class="hint"></div><div id="list"></div></section>
 
 <section id="create" class="panel" hidden><h2 id="formTitle">➕ 새 QR코드</h2><div class="typegrid" id="types"></div><label for="name">QR코드 제목</label><input id="name" placeholder="예: 회사 홈페이지"><div id="fields"></div><div id="createPhotoBox" hidden><label for="createPhoto">📷 물품 사진 (촬영 또는 사진 보관함에서 선택)</label><input id="createPhoto" type="file" accept="image/*"><img id="createPhotoPreview" alt="선택한 물품 사진" style="display:none;max-width:180px;max-height:180px;object-fit:contain;border-radius:10px"><p class="hint">스마트렌즈 촬영 사진은 사진 앱에 저장한 뒤 여기서 선택해 주세요. QR 생성과 물품보관소 등록은 저장 시 함께 처리됩니다.</p></div><div class="row"><button id="generate">QR 생성 · 미리보기</button><button id="reset" class="secondary">초기화</button></div><div id="status" role="status"></div><div id="qrPreview"></div><div class="row"><button id="save">💾 목록에 저장</button><button id="download" class="secondary" disabled>🖼️ QR 이미지 저장</button></div><p class="hint">QR 이미지 생성에 외부 자바스크립트 라이브러리를 불러옵니다. QR 내용은 기기 안에서 처리되며 생성 서비스로 전송하지 않습니다. 인터넷 연결이 필요할 수 있습니다.</p></section>
@@ -505,49 +505,34 @@ setType('text');render();initInventory();})();
  };
 })();
 </script>
-<style id="sg-motion-style">
-#sgHierarchy .sg-cabinet,#sgHierarchy .sg-bin{margin:9px 0;border:1px solid #efd0df;border-radius:15px;background:#fff9fc;overflow:hidden}
-#sgHierarchy .sg-cabinet>summary,#sgHierarchy .sg-bin>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;padding:12px;user-select:none;font-weight:700}
-#sgHierarchy summary::-webkit-details-marker{display:none}
-#sgHierarchy .sg-symbol{display:inline-block;font-size:27px;transform-origin:center;transition:transform .4s ease}
-#sgHierarchy details[open]>summary .sg-symbol{transform:translateY(5px) rotate(-9deg) scale(1.08)}
-#sgHierarchy .sg-drawer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease,opacity .35s ease;opacity:0}
-#sgHierarchy details[open]>.sg-drawer{grid-template-rows:1fr;opacity:1}
-#sgHierarchy .sg-drawer-inner{min-height:0;overflow:hidden;padding:0 10px}
-#sgHierarchy details[open]>.sg-drawer>.sg-drawer-inner{padding-bottom:10px}
-#sgHierarchy .sg-bin{margin-left:12px;background:#fff}
-#sgHierarchy .sg-bin .sg-symbol{transition:transform .4s ease}
-#sgHierarchy .sg-item{display:block;width:100%;text-align:left;margin:6px 0;padding:10px;background:#fcecf4;border:1px solid #efd0df;border-radius:11px;font-size:13px;font-weight:500}
-#sgHierarchy .sg-item-detail{padding:10px;border:1px solid #f0d6e3;border-radius:12px;background:white;animation:sgAppear .3s ease}
-@keyframes sgAppear{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){#sgHierarchy *,#sgHierarchy *:before{animation:none!important;transition:none!important}}
-</style>
 <script id="sg-three-level">
 (()=>{'use strict';
- const key='smart-qr-inventory-v1',section=document.createElement('div');section.className='panel';section.id='sgHierarchy';
+ const key='smart-qr-inventory-v1',root=document.getElementById('inventory');
+ const section=document.createElement('div');section.className='panel';section.id='sgHierarchy';
  const title=document.createElement('h2');title.textContent='🗄️ 3단계 보관 구조';
- const tip=document.createElement('p');tip.className='hint';tip.textContent='서랍장을 누르면 서랍이 열리고, 보관함을 누르면 물품이 나타나요. 물품을 누르면 상세정보가 표시됩니다.';
- const body=document.createElement('div');section.append(title,tip,body);document.getElementById('invList').before(section);
+ const tip=document.createElement('p');tip.className='hint';tip.textContent='서랍장 → 중간 보관함 → 물품을 눌러 펼쳐보세요. 각 항목의 QR 저장은 아래 물품 목록에서 할 수 있습니다.';
+ const body=document.createElement('div');section.append(title,tip,body);
+ document.getElementById('invList').before(section);
  const read=()=>{try{const d=JSON.parse(localStorage.getItem(key)||'{}');return {items:Array.isArray(d.items)?d.items:[],places:Array.isArray(d.places)?d.places:[]}}catch(e){return {items:[],places:[]}}};
- const expanded=new Set();
- const node=(tag,cls,content)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(content!=null)n.textContent=content;return n};
- function itemButton(i){const container=node('div');const b=node('button','sg-item','③ 🏷️ '+i.name+' · '+i.code+' · '+i.qty+'개');b.type='button';const detail=node('div','sg-item-detail');detail.hidden=true;
- const txt=node('p',null,'관리번호: '+i.code+'\n수량: '+i.qty+'개\n상세 위치: '+(i.location||'미지정')+'\n메모: '+(i.memo||'없음'));txt.style.whiteSpace='pre-wrap';detail.append(txt);
- if(i.photo){const img=document.createElement('img');img.src=i.photo;img.alt=i.name;img.style.cssText='max-width:180px;max-height:180px;object-fit:contain;border-radius:9px';detail.append(img)}
- b.onclick=()=>{detail.hidden=!detail.hidden;b.setAttribute('aria-expanded',String(!detail.hidden))};b.setAttribute('aria-expanded','false');container.append(b,detail);return container}
- function group(id,kind,name,children){const d=node('details',kind==='cabinet'?'sg-cabinet':'sg-bin');d.open=expanded.has(id);
- const summary=node('summary');const symbol=node('span','sg-symbol',kind==='cabinet'?'🗄️':'📦');summary.append(symbol,node('span',null,name));d.append(summary);
- const drawer=node('div','sg-drawer');const inside=node('div','sg-drawer-inner');children(inside);drawer.append(inside);d.append(drawer);
- d.addEventListener('toggle',()=>{if(d.open)expanded.add(id);else expanded.delete(id)});return d}
- function draw(){const d=read();body.replaceChildren();const cabinets=d.places.filter(p=>p.kind!=='bin');
- if(!cabinets.length&&!d.items.length)body.append(node('p','hint','등록된 서랍장이나 물품이 없습니다.'));
- cabinets.forEach(c=>{const bins=d.places.filter(p=>p.parent===c.code),direct=d.items.filter(i=>i.place===c.code);
- body.append(group(c.code,'cabinet','① '+c.name+' ('+c.code+') · 보관함 '+bins.length+'개',inside=>{
- bins.forEach(b=>{const contents=d.items.filter(i=>i.place===b.code);inside.append(group(b.code,'bin','② '+b.name+' ('+b.code+') · 물품 '+contents.length+'종',box=>{
- if(!contents.length)box.append(node('p','hint','이 보관함에 등록된 물품이 없어요.'));contents.forEach(i=>box.append(itemButton(i)))}))});
- direct.forEach(i=>inside.append(itemButton(i)));if(!bins.length&&!direct.length)inside.append(node('p','hint','이 서랍장에 등록된 보관함이 없어요.'))}))});
- const missing=d.items.filter(i=>!i.place||!d.places.some(p=>p.code===i.place));if(missing.length){body.append(node('h3',null,'미지정 물품 '+missing.length+'종'));missing.forEach(i=>body.append(itemButton(i)))}
+ function draw(){const d=read();body.replaceChildren();
+ const cabinets=d.places.filter(p=>p.kind!=='bin');
+ const make=(name,indent,code)=>{const x=document.createElement('div');x.style.cssText='padding:7px 9px;margin:4px 0 4px '+indent+'px;border:1px solid #f1d2e0;border-radius:10px;background:#fff9fc;overflow-wrap:anywhere';x.textContent=name;return x};
+ if(!cabinets.length&&!d.items.length)body.append(make('등록된 서랍장이나 물품이 없습니다.',0));
+ cabinets.forEach(c=>{
+  const wrap=document.createElement('details');wrap.open=false;
+  const bins=d.places.filter(p=>p.parent===c.code),direct=d.items.filter(i=>i.place===c.code);
+  const h=document.createElement('summary');h.textContent='① 🗄️ '+c.name+' ('+c.code+') · 보관함 '+bins.length+'개';h.style.cssText='padding:9px;cursor:pointer;font-weight:700';wrap.append(h);
+  bins.forEach(b=>{const inner=document.createElement('details');inner.style.marginLeft='15px';const items=d.items.filter(i=>i.place===b.code);
+   const bh=document.createElement('summary');bh.textContent='② 📦 '+b.name+' ('+b.code+') · 물품 '+items.length+'종';bh.style.cssText='padding:8px;cursor:pointer';inner.append(bh);
+   items.forEach(i=>inner.append(make('③ 🏷️ '+i.name+' · '+i.code+' · '+i.qty+'개',18)));wrap.append(inner)});
+  direct.forEach(i=>wrap.append(make('③ 🏷️ '+i.name+' · '+i.code+' · '+i.qty+'개 (서랍장 직접 보관)',18)));
+  body.append(wrap);
+ });
+ const unassigned=d.items.filter(i=>!i.place||!d.places.some(p=>p.code===i.place));
+ if(unassigned.length){const h=document.createElement('h3');h.textContent='미지정 물품 '+unassigned.length+'종';body.append(h);unassigned.forEach(i=>body.append(make('🏷️ '+i.name+' · '+i.code,0)))}
  }
- const original=document.getElementById('invList');new MutationObserver(draw).observe(original,{childList:true});draw();
+ const original=document.getElementById('invList');
+ new MutationObserver(draw).observe(original,{childList:true});
+ draw();
 })();
 </script></body></html>
