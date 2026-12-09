@@ -535,47 +535,53 @@ setType('text');render();initInventory();})();
  new MutationObserver(draw).observe(original,{childList:true});
  draw();
 })();
-</script><script id="sg-qr-161-category-bins">
+</script><script id="sg-qr-162-bin-button-fix">
 (()=>{'use strict';
  const $=id=>document.getElementById(id),KEY='smart-qr-inventory-v1';
- const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}};
- const parent=$('sgParentWrap');if(!parent)return;
+ const read=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');return {places:Array.isArray(d.places)?d.places:[]}}catch(e){return {places:[]}}};
+ const wrap=$('sgParentWrap'),placeFields=$('invPlaceFields'),itemFields=$('invItemFields');
+ const binBtn=$('sgBinMode'),cabBtn=$('sgCabinetMode'),placeBtn=$('invPlaceMode'),itemBtn=$('invItemMode');
+ if(!wrap||!binBtn||!placeFields)return;
  const panel=document.createElement('div');panel.id='sgCategoryBinControls';
  const label=document.createElement('label');label.textContent='중간 보관함 분류';
  const category=document.createElement('input');category.id='sgBinCategory';category.placeholder='예: 전자기기, 공구, 문구류';category.setAttribute('list','sgBinCategoryHistory');
- const datalist=document.createElement('datalist');datalist.id='sgBinCategoryHistory';document.body.append(datalist);
- const numberLabel=document.createElement('label');numberLabel.textContent='분류별 번호 (자동 추천 · 수정 가능)';
+ const history=document.createElement('datalist');history.id='sgBinCategoryHistory';document.body.append(history);
+ const nl=document.createElement('label');nl.textContent='분류별 번호 (자동 추천 · 수정 가능)';
  const number=document.createElement('input');number.id='sgBinNumber';number.type='number';number.min='1';number.step='1';number.placeholder='예: 1';
- const tip=document.createElement('p');tip.className='hint';tip.textContent='예: 전자기기 1, 전자기기 2, 공구 1. 같은 서랍장 안에서 분류+번호가 중복되지 않도록 확인합니다.';
- panel.append(label,category,numberLabel,number,tip);parent.after(panel);
- const name=$('invName'),modeBtn=$('sgBinMode'),cabBtn=$('sgCabinetMode'),itemBtn=$('invItemMode'),placeBtn=$('invPlaceMode');
- let editing=false,autoName='';
- const isBin=()=>!$('sgParentWrap').hidden;
- function refresh(){const d=read(),places=Array.isArray(d.places)?d.places:[];datalist.replaceChildren();[...new Set(places.filter(x=>x.kind==='bin').map(x=>x.category||String(x.name||'').replace(/\s+\d+$/,'')).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko')).forEach(x=>datalist.append(new Option(x,x)));panel.hidden=!isBin()}
- function suggest(){if(!isBin()||editing)return;const d=read(),c=category.value.trim(),parentCode=$('sgParent').value;if(!c)return;const used=new Set((d.places||[]).filter(x=>x.kind==='bin'&&x.parent===parentCode&&(x.category||String(x.name||'').replace(/\s+\d+$/,''))===c).map(x=>Number(x.categoryNumber||String(x.name||'').match(/\s(\d+)$/)?.[1])).filter(Number.isInteger));let n=1;while(used.has(n))n++;number.value=String(n);fillName()}
- function fillName(){if(!isBin()||editing)return;const v=category.value.trim(),n=Number(number.value);if(v&&Number.isInteger(n)&&n>0){if(!name.value.trim()||name.value===autoName){autoName=v+' '+n;name.value=autoName}}}
- category.addEventListener('input',()=>{editing=false;suggest()});number.addEventListener('input',fillName);$('sgParent').addEventListener('change',suggest);
- modeBtn.addEventListener('click',()=>{editing=false;autoName='';category.value='';number.value='';refresh()});
- for(const btn of [cabBtn,itemBtn,placeBtn])btn.addEventListener('click',()=>{editing=false;refresh()});
- const list=$('invList');new MutationObserver(()=>{refresh();}).observe(list,{childList:true});
- // Populate category controls when editing a saved intermediate bin.
- list.addEventListener('click',e=>{if(e.target?.textContent!=='수정')return;queueMicrotask(()=>{if(!isBin())return;const d=read(),record=(d.places||[]).find(x=>x.code===$('invCode').value);if(!record)return;editing=true;category.value=record.category||String(record.name||'').replace(/\s+\d+$/,'');number.value=record.categoryNumber||String(record.name||'').match(/\s(\d+)$/)?.[1]||'';refresh()})});
- // Capture form metadata in the original save routine via a synchronous storage wrapper.
+ const tip=document.createElement('p');tip.className='hint';tip.textContent='상위 서랍장을 선택한 다음 분류를 입력하면 번호를 추천해요. 예: 전자기기 1, 전자기기 2.';
+ panel.append(label,category,nl,number,tip);wrap.after(panel);
+ const name=$('invName');let mode='item',editingCode='',lastGenerated='';
+ const base=(x)=>String(x.category||x.name||'').replace(/\s+\d+$/,'').trim();
+ const num=(x)=>Number(x.categoryNumber||String(x.name||'').match(/\s(\d+)$/)?.[1]);
+ function refreshHistory(){history.replaceChildren();[...new Set(read().places.filter(x=>x.kind==='bin').map(base).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko')).forEach(v=>history.append(new Option(v,v)))}
+ function showMode(m){mode=m;const isBin=m==='bin',isItem=m==='item';itemFields.hidden=!isItem;placeFields.hidden=isItem;wrap.hidden=!isBin;panel.hidden=!isBin;
+  binBtn.className=isBin?'':'secondary';cabBtn.className=m==='cabinet'?'':'secondary';placeBtn.className=m==='cabinet'?'':'secondary';itemBtn.className=isItem?'':'secondary';
+  if(isBin){const parent=$('sgParent'),prior=parent.value;parent.replaceChildren(new Option('상위 서랍장 선택',''));read().places.filter(p=>p.kind!=='bin').forEach(p=>parent.add(new Option(p.code+' · '+p.name,p.code)));parent.value=prior;}
+  refreshHistory();
+ }
+ function updateName(){if(mode!=='bin'||editingCode)return;const c=category.value.trim(),n=Number(number.value),v=c&&Number.isInteger(n)&&n>0?c+' '+n:'';
+  if(v&&(!name.value.trim()||name.value===lastGenerated)){name.value=v;lastGenerated=v}}
+ function suggest(){if(mode!=='bin'||editingCode)return;const c=category.value.trim();if(!c){number.value='';return}const used=new Set(read().places.filter(p=>p.kind==='bin'&&p.parent===$('sgParent').value&&base(p)===c).map(num).filter(n=>Number.isInteger(n)&&n>0));let n=1;while(used.has(n))n++;number.value=String(n);updateName()}
+ function clearBin(){editingCode='';lastGenerated='';category.value='';number.value=''}
+ // The original mode handlers run first; explicitly synchronize the visible form afterward.
+ binBtn.addEventListener('click',()=>{clearBin();showMode('bin');$('invName').placeholder='예: 전자기기 1';$('invName').focus()});
+ for(const b of [cabBtn,placeBtn])b.addEventListener('click',()=>{clearBin();showMode('cabinet')});
+ itemBtn.addEventListener('click',()=>{clearBin();showMode('item')});
+ $('invClear').addEventListener('click',()=>{clearBin();showMode(mode)});
+ category.addEventListener('input',suggest);number.addEventListener('input',updateName);$('sgParent').addEventListener('change',suggest);
+ $('invList').addEventListener('click',e=>{if(e.target?.textContent?.trim()!=='수정')return;queueMicrotask(()=>{const code=$('invCode').value,rec=read().places.find(p=>p.code===code);if(!rec)return;clearBin();if(rec.kind==='bin'){editingCode=code;category.value=base(rec);number.value=String(num(rec)||'');showMode('bin')}else showMode('cabinet')})});
  const nativeSet=Storage.prototype.setItem;
- Storage.prototype.setItem=function(key,value){if(this===localStorage&&key===KEY&&isBin()&&typeof value==='string'){
-   try{const d=JSON.parse(value),code=$('invCode').value.trim().toUpperCase(),entry=(d.places||[]).find(x=>x.code===code),c=category.value.trim(),n=Number(number.value);
-    if(entry?.kind==='bin'&&c&&Number.isInteger(n)&&n>0){entry.category=c;entry.categoryNumber=n;value=JSON.stringify(d)}
-   }catch(e){}
-  }return nativeSet.call(this,key,value)};
- // Block duplicate category/number before the existing save handler executes.
- $('invSave').addEventListener('click',e=>{if(!isBin())return;const c=category.value.trim(),n=Number(number.value),d=read(),parentCode=$('sgParent').value,code=$('invCode').value.trim().toUpperCase();
-  if(!c||!Number.isInteger(n)||n<1){e.stopImmediatePropagation();alert('중간 보관함의 분류와 1 이상의 번호를 입력해 주세요.');return}
-  const duplicate=(d.places||[]).some(x=>x.kind==='bin'&&x.parent===parentCode&&x.code!==code&&(x.category||String(x.name||'').replace(/\s+\d+$/,''))===c&&Number(x.categoryNumber||String(x.name||'').match(/\s(\d+)$/)?.[1])===n);
-  if(duplicate){e.stopImmediatePropagation();alert('이 서랍장에는 '+c+' '+n+' 보관함이 이미 있습니다.');return}
-  if(!editing&&(!name.value.trim()||name.value===autoName))name.value=c+' '+n;
+ Storage.prototype.setItem=function(key,value){if(this===localStorage&&key===KEY&&mode==='bin'&&typeof value==='string'){
+  try{const d=JSON.parse(value),code=$('invCode').value.trim().toUpperCase(),rec=d.places?.find(p=>p.code===code),c=category.value.trim(),n=Number(number.value);if(rec?.kind==='bin'&&c&&Number.isInteger(n)&&n>0){rec.category=c;rec.categoryNumber=n;value=JSON.stringify(d)}}catch(e){}
+ }return nativeSet.call(this,key,value)};
+ $('invSave').addEventListener('click',e=>{if(mode!=='bin')return;const c=category.value.trim(),n=Number(number.value),parent=$('sgParent').value,code=$('invCode').value.trim().toUpperCase();
+  if(!parent||!c||!Number.isInteger(n)||n<1){e.stopImmediatePropagation();alert('상위 서랍장, 중간 보관함 분류, 번호(1 이상)를 입력해 주세요.');return}
+  if(read().places.some(p=>p.kind==='bin'&&p.parent===parent&&p.code!==code&&base(p)===c&&num(p)===n)){e.stopImmediatePropagation();alert('같은 서랍장에 '+c+' '+n+' 보관함이 이미 있어요.');return}
+  if(!name.value.trim()||name.value===lastGenerated)name.value=c+' '+n;
  },true);
- $('invClear').addEventListener('click',()=>{editing=false;category.value='';number.value='';autoName='';refresh()});
- refresh();
- const head=document.querySelector('header small');if(head)head.textContent='v1.6.1 · 분류별 중간 보관함 번호 · 3단계 QR 물품관리 · 기존 데이터 호환';
+ new MutationObserver(()=>refreshHistory()).observe($('invList'),{childList:true});
+ // Keep the selected form state aligned when the inventory tab is reopened.
+ document.querySelector('nav button[data-tab="inventory"]')?.addEventListener('click',()=>setTimeout(()=>showMode(mode),0));
+ showMode('item');const head=document.querySelector('header small');if(head)head.textContent='v1.6.2 · 중간 보관함 버튼 수정 · 분류별 번호 · 기존 데이터 호환';
 })();
 </script></body></html>
