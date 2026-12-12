@@ -8,9 +8,39 @@ nav{position:fixed;z-index:5;bottom:0;left:0;right:0;display:flex;gap:4px;justif
 .status:not(:empty){padding:8px 10px;margin-top:8px;border-radius:10px;background:#efe7ff}.status[data-error=true]{color:#8c2150;background:#fff0f4}.pill{display:inline-block;border-radius:30px;padding:3px 9px;background:#efe7ff;color:#492780;font-weight:700;font-size:.86rem}.path{overflow-wrap:anywhere}.photo{display:block;max-width:min(225px,100%);max-height:185px;object-fit:contain;border-radius:12px;background:#f0e8f9;margin:8px 0}.qr{width:min(245px,100%);height:auto;image-rendering:pixelated;display:block;margin:12px auto}.cardline{border-top:1px solid var(--border);padding:10px 0}.cardline:first-child{border:0}.listbtn{text-align:left;width:100%}.sub{margin:8px 0 0 12px;padding-left:9px;border-left:2px solid #e3d5fb}.workflow{background:#faf6ff}.workflow legend{font-weight:800;padding:0 7px}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px}.find{margin-bottom:12px}
 .door{width:100%;text-align:left;position:relative;isolation:isolate;overflow:hidden;min-height:53px;background:linear-gradient(120deg,#ead8fd,#fff2f7);border:1px solid #d6beed}.door[aria-expanded=true]{border-color:#a373d3}
 .sprout{display:inline-flex;position:absolute;bottom:4px;right:13px;align-items:center;justify-content:center;width:45px;height:40px;border-radius:49%;background:#fff4c9;color:#643d86;box-shadow:0 3px 9px #50268840;font-size:24px;pointer-events:none;animation:sprout .68s cubic-bezier(.18,.86,.28,1.22) both}.sprout::before{content:'🌱';position:absolute;top:-12px;font-size:18px;transform:rotate(-12deg)}.door.pop{padding-right:63px}@keyframes sprout{0%{opacity:0;transform:translateY(40px) scale(.65)}55%{opacity:1;transform:translateY(-6px) scale(1.08)}100%{opacity:1;transform:translateY(0) scale(1)}}@media(prefers-reduced-motion:reduce){.sprout{animation:none}}@media(max-width:360px){nav button{font-size:12px}.row>*{flex-basis:110px}}
-.search-top{padding-block:9px}.search-top label{margin-top:0}.search-top>div:empty{display:none}.small-btn{min-height:37px;padding:6px 10px;font-size:.88rem}.inline-tools{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.qrbox{border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0}.finder-results{max-height:38dvh;overflow:auto}.find summary{cursor:pointer;font-weight:750}</style></head><body><main>
-<header><p><span class="pill">11 · v2.1.0</span> <small>상근이의 보급창</small></p><h1>스마트 QR코드 관리</h1><p class="hint">서랍장 → 중간보관함 → 물품</p><p id="global" class="status" role="status"></p></header>
-<section id="home"><div class="panel search-top"><label for="homeSearch">보급창 검색</label><input id="homeSearch" type="search" placeholder="서랍장·보관함·물품 이름 또는 번호" autocomplete="off"><div id="homeSearchResults"></div></div><div class="panel"><h2>보급창 현황</h2><div id="stats" class="tiles"></div><div class="row actions"><button type="button" data-go="create" class="primary">➕ 새로 등록</button><button type="button" data-go="browse">🔎 물품 찾기</button></div></div><p class="hint">v2.0.0에 등록한 목록과 라벨은 그대로 사용할 수 있어요. 물품과 사진은 등록한 브라우저에만 저장돼요.</p></section>
+.search-top{padding-block:9px}.search-top label{margin-top:0}.search-top>div:empty{display:none}.small-btn{min-height:37px;padding:6px 10px;font-size:.88rem}.inline-tools{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.qrbox{border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0}.finder-results{max-height:38dvh;overflow:auto}.find summary{cursor:pointer;font-weight:750}#versionBtn{min-height:29px;padding:3px 9px}.versionLog{margin:6px 0;font-size:.88rem}.goalToday{font-size:1.16rem;font-weight:800}#goalProgress{width:100%;height:14px;accent-color:#6433a7}#goalCabProgress:empty{display:none}
+#missionPanel summary,#crewPanel summary{cursor:pointer;font-weight:780}#goalForm{margin-bottom:10px}.missionViews{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.missionViews section{min-width:0}
+.calNav{display:grid;grid-template-columns:auto 1fr auto;align-items:center;text-align:center;gap:4px}.calNav button{min-height:36px;padding:2px 12px}.calGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:6px 0}.calGrid>*{text-align:center}.calDay{padding:3px 0;min-height:39px;font-size:.85rem;line-height:1.14;background:#f6efff}.calDay small{display:block;font-size:.7rem;color:#542a84}.calDay.done{background:#e0f4e7}.calDay[aria-pressed=true]{outline:2px solid #6b39ae;outline-offset:-2px}.calDay[aria-current=date]{box-shadow:inset 0 -3px 0 #ac77f3}
+.graphRow{display:grid;grid-template-columns:3.1em minmax(0,1fr) 2.2em;align-items:center;gap:5px;font-size:.86rem;margin:5px 0}.graphTrack{position:relative;border-radius:7px;background:#f3eafa;height:15px;overflow:hidden}.graphFill{height:100%;background:#9665d0;border-radius:7px}.graphFill.hit{background:#377d5a}.graphGoal{position:absolute;inset:0 auto 0;width:2px;background:#352451}.graphCount{text-align:right}.graphicHint{margin-top:7px;font-size:.78rem}
+.crewFace{padding:0;overflow:hidden}.crewFace::before{content:none}.crewFace img{width:100%;height:100%;object-fit:cover;object-position:center 31%}.sprout[data-growth="2"]::before{content:'🌿'}.sprout[data-growth="3"]::before{content:'🌷'}.sprout[data-growth="4"]::before{content:'🌸'}.crewToast{padding:6px 9px;color:#522c79;font-weight:700;font-size:.86rem}
+#crewList:not(:empty){max-height:300px;overflow:auto;margin-top:9px}.crewRow{display:flex;align-items:center;gap:7px;margin:5px 0}.crewRow img{width:36px;height:39px;object-fit:cover;border-radius:6px}.crewRow span{flex:1;overflow-wrap:anywhere}.crewRow button{flex:none}
+@media(max-width:550px){.missionViews{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.sprout{animation:none!important}}
+</style></head><body><main>
+<header><p><button type="button" class="pill" id="versionBtn" aria-controls="versionLog" aria-expanded="false">11 · v2.2.0</button> <small>상근이의 보급창</small></p><h1>스마트 QR코드 관리</h1><p class="hint">서랍장 → 중간보관함 → 물품</p><p id="global" class="status" role="status"></p><div class="versionLog" id="versionLog" hidden><strong>v2.2.0 · 2026-12-13</strong><br>추가: 일일 정리 기록·목표·달력·그래프, 물품 사진 재촬영, 캐릭터 사진·음성<br>수정: 저장된 목록이 없는 브라우저에서 QR을 열었을 때 조회 안내 개선</div></header>
+<section id="home"><div class="panel search-top"><label for="homeSearch">보급창 검색</label><input id="homeSearch" type="search" placeholder="서랍장·보관함·물품 이름 또는 번호" autocomplete="off"><div id="homeSearchResults"></div></div><div class="panel"><h2>보급창 현황</h2><div id="stats" class="tiles"></div><div class="row actions"><button type="button" data-go="create" class="primary">➕ 새로 등록</button><button type="button" data-go="browse">🔎 물품 찾기</button></div></div><section class="panel" id="missionPanel" aria-labelledby="missionTitle">
+<h2 id="missionTitle">🎯 오늘의 정리 미션</h2>
+<p id="goalToday" class="goalToday"></p><progress id="goalProgress" aria-label="오늘 물품 정리 목표"></progress>
+<p class="hint">새로 등록한 물품 한 항목을 1개로 계산해요. 편집과 수량 변경은 추가로 세지 않아요.</p>
+<details><summary>정리 목표 설정</summary>
+<form id="goalForm"><div class="pair"><div><label for="goalInput">하루에 정리할 물품</label><input id="goalInput" type="number" min="1" max="999" required value="10"></div>
+<div><label for="goalCab">추가 미션: 정리할 서랍장</label><select id="goalCab"></select></div>
+<div><label for="goalBins">목표 보관함 수</label><input id="goalBins" type="number" min="1" max="999" required value="10"></div>
+<div><label for="goalPerBin">보관함당 목표 물품 수</label><input id="goalPerBin" type="number" min="1" max="999" required value="10"></div></div>
+<button type="submit" class="primary actions" id="saveGoal">목표 저장</button><p id="goalStatus" class="status" role="status"></p></form></details>
+<p id="goalCabProgress" class="hint"></p>
+<div class="missionViews">
+<section aria-labelledby="calTitle"><h3 id="calTitle">📅 정리 달력</h3>
+<div class="calNav"><button id="calPrev" type="button" aria-label="이전 달">‹</button><strong id="calMonth" aria-live="polite"></strong><button id="calNext" type="button" aria-label="다음 달">›</button></div>
+<div class="calGrid" id="calGrid"></div><p id="calDay" class="hint" aria-live="polite"></p></section>
+<section aria-labelledby="graphTitle"><h3 id="graphTitle">최근 7일 정리 그래프</h3><div id="goalGraph" role="list" aria-label="날짜별 물품 등록 수"></div><p id="goalWeek" class="hint"></p></section>
+</div></section>
+<details id="crewPanel" class="panel"><summary>🌱 서랍장에 등장할 소미와 친구들</summary>
+<p id="crewGrowth"></p><p class="hint">통합앱에서 저장한 캐릭터 사진을 선택하면 서랍장을 열 때 번갈아 나와요. 설정은 이 기기에만 저장돼요.</p>
+<div class="row"><button type="button" id="crewPick">🖼️ 캐릭터 사진 선택</button><button type="button" id="crewVoice" aria-pressed="false">🔇 캐릭터 음성 꺼짐</button></div>
+<input id="crewFiles" type="file" accept="image/*" multiple hidden>
+<p id="crewStatus" class="status" role="status"></p><div id="crewList"></div></details>
+<p class="hint">기존 목록과 라벨은 그대로 사용할 수 있어요. 물품과 사진은 등록한 브라우저에만 저장돼요.</p></section>
 <section id="create" hidden>
 <h2>새문서 <small>· 입고 접수</small></h2><div class="panel search-top"><label for="createSearch">등록할 위치 검색</label><input id="createSearch" type="search" placeholder="서랍장·보관함·물품 이름 또는 번호" autocomplete="off"><div id="createSearchResults"></div></div>
 <form id="cabForm" class="panel workflow"><h3>① 서랍장</h3><label for="cab">서랍장 선택</label><select id="cab"></select><label for="cname">새 서랍장 이름 (선택)</label><input id="cname" placeholder="예: TV 밑 왼쪽 첫 번째 서랍장" maxlength="100"><p class="hint">비워두면 ‘서랍장 1’처럼 순서대로 이름을 붙여요.</p><button id="addCab" type="submit" class="actions">＋ 서랍장 추가</button><button type="button" id="cabLabel" class="actions">서랍장 QR 보기 · 저장</button><div id="cabLabelBox" class="qrbox" hidden></div></form>
@@ -10415,9 +10445,10 @@ function syncDraftUI(){
 }
 function showStats(){const e=$('stats');e.replaceChildren();for(const [label,n] of [['서랍장',data.cab.length],['중간보관함',data.bin.length],['물품',data.item.length]]){const box=node('div',label,'panel tile');box.append(node('strong',String(n)+'개'));e.append(box)}}
 function go(name,{keepScroll=false}={}){
+ if(tab==='edit'&&name!=='edit'){releaseEditPhoto();$('editForm').hidden=true}if(tab==='browse'&&name!=='browse')stopCrewTalk();
  tab=name;for(const n of ['home','create','edit','browse'])$(n).hidden=n!==name;
  for(const b of document.querySelectorAll('nav [data-tab]'))if(b.dataset.tab===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
- if(name==='home'){showStats();renderQuick('home')}if(name==='create'){syncDraftUI();renderQuick('create')}if(name==='browse')renderTree();if(name==='edit')renderEditList();
+ if(name==='home'){showStats();renderQuick('home');renderMission(true);renderCrew()}if(name==='create'){syncDraftUI();renderQuick('create')}if(name==='browse')renderTree();if(name==='edit')renderEditList();
  if(!keepScroll)window.scrollTo(0,0);
 }
 async function goFresh(name){if(!ready)return;try{await refresh();if(name==='browse')clearDetail();go(name)}catch(e){message('global',err(e),true)}}
@@ -10508,7 +10539,7 @@ $('itemForm').onsubmit=e=>{e.preventDefault();guarded($('saveItem'),'createStatu
  const b=byId(d.bin,target);if(!b||!byId(d.cab,b.cab))throw Error('중간보관함을 먼저 선택해 주세요.');
  const id=code('SG',++d.itemNext);qrCanvas(liveURL(id,1));
  const row={id,bin:b.id,no:++b.itemNext,name,model,qty,loc,memo,photo:!!photo,updatedAt:now(),label:freshLabel()};
- d.item.push(row);if(photo)photos.put(photo,id);return row;
+ d.item.push(row);logNewItem(d);if(photo)photos.put(photo,id);return row;
  });
  clearItemDraft();syncDraftUI();await openItem(item.id,true);
 })};
@@ -10516,7 +10547,9 @@ function itemCard(x){
  const title=caption(x,'물품')+'  ·  '+x.id;
  return btn(title,()=>openItem(x.id),'listbtn');
 }
+function cabinetGreeting(box){const spot=node('div');queueMicrotask(()=>{if(box.isConnected)box.insertBefore(spot,box.children[1]||null)});return spot}
 function renderTree(spark=''){
+ revokeAll(doorURLs);
  const root=$('browseTree'),query=$('search').value.trim().toLowerCase();root.replaceChildren();
  if(query){
   const found=matches(query);root.append(node('p','검색 결과 '+found.length+'개','hint'));
@@ -10531,7 +10564,7 @@ function renderTree(spark=''){
    const next=document.getElementById('door-'+c.id);next?.focus({preventScroll:true});
   },'door'+(expanded?' pop':''));
   door.id='door-'+c.id;door.setAttribute('aria-expanded',String(expanded));door.setAttribute('aria-controls','inside-'+c.id);
-  if(expanded){const face=node('span','☺','sprout');face.setAttribute('aria-hidden','true');if(spark!==c.id)face.style.animation='none';door.append(face)}
+  if(expanded){const face=node('span','☺','sprout');face.dataset.growth=String(growth(data.cab.length));face.setAttribute('aria-hidden','true');if(spark!==c.id)face.style.animation='none';door.append(face);if(spark===c.id)launchCrew(face,cabinetGreeting(box))}
   box.append(door);const shelfTools=node('div','','inline-tools');shelfTools.append(btn('서랍장 QR 보기 · 저장',()=>openRecord('cab',c.id,{showLabel:true}),'small-btn'));box.append(shelfTools);
   const cabinetContent=node('div','','sub');cabinetContent.id='inside-'+c.id;cabinetContent.hidden=!expanded;
   if(expanded&&bins.length===0)cabinetContent.append(node('p','이 서랍장에는 아직 보관함이 없어요.','hint'));
@@ -10600,7 +10633,7 @@ async function openRecord(type,id,{ref,showLabel=false}={}){
  if(!ready||!type)return;
  try{await refresh()}catch(e){message('global',err(e),true);return}
  const x=byId(data[type],id);
- if(!x){notFound('저장된 '+kinds[type]+'을(를) 찾지 못했어요',id+' · 저장한 브라우저에서 다시 열거나, 해당 앱 안에서 QR 사진으로 조회해 주세요.');return}
+ if(!x){notFound('저장된 '+kinds[type]+'을(를) 찾지 못했어요',id);qrFallback(id);return}
  if(ref?.qr){
   const label=getLabel(x,type);
   if(!label.active||label.serial!==ref.serial){
@@ -10731,33 +10764,193 @@ async function openEdit(type,id){
  try{
  await refresh();
  const before=byId(data[type],id);if(!before)throw Error('항목을 찾지 못했어요.');go('edit');
- const form=$('editForm');form.hidden=false;form.replaceChildren(node('h3','기존 항목 정정'),node('p',type==='item'?pathFor(before)+' · '+id:caption(before,type==='cab'?'서랍장':'중간보관함'),'hint path'));message('editStatus');
- const name=field(form,'이름','editName',before.name,{required:true,max:120});let model,qty,loc,memo,cab,bin;
+ releaseEditPhoto();const form=$('editForm');form.hidden=false;form.replaceChildren(node('h3','기존 항목 정정'),node('p',type==='item'?pathFor(before)+' · '+id:caption(before,type==='cab'?'서랍장':'중간보관함'),'hint path'));message('editStatus');
+ const name=field(form,'이름','editName',before.name,{required:true,max:120});let model,qty,loc,memo,cab,bin,editPhoto;
  if(type==='item'){
  const current=byId(data.bin,before.bin);
  cab=field(form,'서랍장','editCab','',{type:'select',required:true});bin=field(form,'중간보관함','editBin','',{type:'select',required:true});
  selection(cab,data.cab,current?.cab,'서랍장 선택',r=>caption(r,'서랍장'));
  function syncBins(b){selection(bin,data.bin.filter(i=>i.cab===cab.value),b,'중간보관함 선택',r=>caption(r,'중간보관함'))}
  syncBins(before.bin);cab.onchange=()=>syncBins('');
- model=field(form,'모델명','editModel',before.model,{max:80});qty=field(form,'수량','editQty',before.qty,{type:'number',required:true});loc=field(form,'상세 위치','editLoc',before.loc);memo=field(form,'메모','editMemo',before.memo,{type:'textarea',max:1200});
+ model=field(form,'모델명','editModel',before.model,{max:80});qty=field(form,'수량','editQty',before.qty,{type:'number',required:true});loc=field(form,'상세 위치','editLoc',before.loc);memo=field(form,'메모','editMemo',before.memo,{type:'textarea',max:1200});editPhoto=editPhotoControls(form,before);
  }
- const row=node('div','','row actions'),save=node('button','변경 내용 저장','primary');save.type='submit';row.append(save,btn('닫기',()=>form.hidden=true),btn('삭제',async()=>{
+ const row=node('div','','row actions'),save=node('button','변경 내용 저장','primary');save.type='submit';row.append(save,btn('닫기',()=>{releaseEditPhoto();form.hidden=true}),btn('삭제',async()=>{
  try{
  await refresh();const x=byId(data[type],id);if(!x)throw Error('이미 삭제한 항목이에요.');
  if(!confirm('「'+x.name+'」 항목을 삭제할까요?'))return;
  await write((d,photos)=>{if(type==='cab'&&d.bin.some(z=>z.cab===id))throw Error('안에 보관함이 있어요. 먼저 하위 보관함을 비워 주세요.');if(type==='bin'&&d.item.some(z=>z.bin===id))throw Error('안에 물품이 있어요. 먼저 물품을 다른 보관함으로 옮겨 주세요.');d[type]=d[type].filter(z=>z.id!==id);if(type==='item')photos.delete(id)});
- form.hidden=true;clearDetail();renderEditList();message('editStatus','삭제했어요.');
+ releaseEditPhoto();form.hidden=true;clearDetail();renderEditList();message('editStatus','삭제했어요.');
  }catch(e){message('editStatus',err(e),true)}
  },'danger'));form.append(row);const labelArea=node('div','','qrbox actions');form.append(labelArea);editLabel(type,id,labelArea);
  form.onsubmit=e=>{e.preventDefault();guarded(save,'editStatus',async()=>{
  const n=name.value.trim();if(!n)throw Error('이름을 입력해 주세요.');
- await write(d=>{const x=byId(d[type],id);if(!x)throw Error('항목을 찾지 못했어요.');
+ const newPhoto=editPhoto?.get();await write((d,photos)=>{const x=byId(d[type],id);if(!x)throw Error('항목을 찾지 못했어요.');
  if(type==='item'){if(!qty.value.trim()||!Number.isInteger(Number(qty.value))||Number(qty.value)<0)throw Error('수량을 확인해 주세요.');const b=byId(d.bin,bin.value);if(!b||b.cab!==cab.value)throw Error('보관함을 확인해 주세요.');
  if(b.id!==x.bin){x.bin=b.id;x.no=++b.itemNext}Object.assign(x,{model:model.value.trim(),qty:Number(qty.value),loc:loc.value.trim(),memo:memo.value.trim(),updatedAt:now()})}
- x.name=n;});form.hidden=true;clearDetail();renderEditList();message('editStatus','정정 완료'+(type==='item'?' · QR 고유번호 유지':''));
+ if(newPhoto){photos.put(newPhoto,id);x.photo=true}x.name=n;});releaseEditPhoto();form.hidden=true;clearDetail();renderEditList();message('editStatus','정정 완료'+(type==='item'?' · QR 고유번호 유지':''));
  })};form.scrollIntoView({block:'start'});name.focus({preventScroll:true});
  }catch(e){message('editStatus',err(e),true)}
 }
+const currentDate=()=>dateKey(new Date());
+function dateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dateOf(key){const [y,m,d]=key.split('-').map(Number);return new Date(y,m-1,d,12)}
+function dateShift(key,n){const d=dateOf(key);d.setDate(d.getDate()+n);return dateKey(d)}
+function mission(d){return d.mission&&typeof d.mission==='object'?d.mission:{days:{},goals:{},cab:'',bins:10,per:10}}
+function mutableMission(d){const m=d.mission=mission(d);m.days??={};m.goals??={};return m}
+function goalOn(m,key){const dates=Object.keys(m.goals||{}).sort();let n=10;for(const k of dates){if(k>key)break;n=m.goals[k]}return n}
+function logNewItem(d){const m=mutableMission(d),key=currentDate();m.days[key]=(m.days[key]||0)+1}
+let monthCursor='',dayCursor='',lastToday=currentDate();
+function renderMission(initFields=false){
+ const m=mission(data),today=currentDate();
+ if(!dayCursor)dayCursor=today;if(!monthCursor)monthCursor=today.slice(0,7);
+ const dayCount=k=>(m.days||{})[k]||0,n=dayCount(today),g=goalOn(m,today),weekStart=dateShift(today,-((dateOf(today).getDay()+6)%7));
+ $('goalToday').textContent='오늘 '+n+' / '+g+'개'+(n>=g?' · 목표 달성!':'');
+ $('goalProgress').max=g;$('goalProgress').value=Math.min(g,n);
+ const week=Array.from({length:7},(_,i)=>dateShift(weekStart,i)).reduce((total,key)=>total+dayCount(key),0);
+ $('goalWeek').textContent='이번 주 합계: '+week+'개 (월~일) · 막대의 세로선은 그날 목표예요.';
+ const target=byId(data.cab,m.cab);
+ if(initFields){
+  $('goalInput').value=g;$('goalBins').value=m.bins||10;$('goalPerBin').value=m.per||10;
+  selection($('goalCab'),data.cab,target?.id||'','서랍장 미션 안 함',r=>caption(r,'서랍장'));
+ }
+ if(target){
+  const bins=data.bin.filter(b=>b.cab===target.id),per=m.per||10,goalBins=m.bins||10;
+  const counts=new Map();for(const item of data.item)counts.set(item.bin,(counts.get(item.bin)||0)+1);
+  const filled=bins.filter(b=>(counts.get(b.id)||0)>=per).length;
+  $('goalCabProgress').textContent=target.name+' · 보관함 '+bins.length+'/'+goalBins+'개 · 물품 '+per+'개 이상 채운 보관함 '+filled+'/'+goalBins+'개'+(filled>=goalBins?' · 미션 완료!':'');
+ }else $('goalCabProgress').textContent='';
+ const first=dateOf(monthCursor+'-01'),y=first.getFullYear(),mo=first.getMonth(),days=new Date(y,mo+1,0).getDate(),grid=$('calGrid');
+ $('calMonth').textContent=y+'년 '+(mo+1)+'월';grid.replaceChildren();
+ for(const w of ['월','화','수','목','금','토','일'])grid.append(node('small',w));
+ for(let i=0;i<(first.getDay()+6)%7;i++)grid.append(node('span'));
+ for(let i=1;i<=days;i++){
+  const key=dateKey(new Date(y,mo,i,12)),v=dayCount(key),goal=goalOn(m,key);
+  const b=btn(String(i),()=>{dayCursor=key;renderMission();document.getElementById('calendar-'+key)?.focus({preventScroll:true})},'calDay'+(v>=goal?' done':''));
+  b.id='calendar-'+key;b.setAttribute('aria-label',key+' 정리 '+v+'개');b.setAttribute('aria-pressed',String(dayCursor===key));
+  if(key===today)b.setAttribute('aria-current','date');if(v)b.append(node('small',v+'개'));grid.append(b);
+ }
+ $('calDay').textContent=dayCursor+' · 정리 '+dayCount(dayCursor)+'개'+(dayCursor<=today?' / 목표 '+goalOn(m,dayCursor)+'개':'');
+ const graph=$('goalGraph'),last=Array.from({length:7},(_,i)=>dateShift(today,i-6)),max=Math.max(1,...last.map(k=>Math.max(dayCount(k),goalOn(m,k))));graph.replaceChildren();
+ for(const day of last){
+  const v=dayCount(day),goal=goalOn(m,day),row=node('div','','graphRow');row.setAttribute('role','listitem');row.setAttribute('aria-label',day+' 정리 '+v+'개, 목표 '+goal+'개');
+  const track=node('div','','graphTrack'),bar=node('div','','graphFill'+(v>=goal?' hit':'')),line=node('i','','graphGoal');
+  bar.style.width=(100*v/max)+'%';line.style.left='min(calc(100% - 2px), '+(100*goal/max)+'%)';track.append(bar,line);track.setAttribute('aria-hidden','true');
+  row.append(node('span',day.slice(5).replace('-','/')),track,node('strong',String(v),'graphCount'));graph.append(row);
+ }
+}
+function turnMonth(step){
+ const d=dateOf(monthCursor+'-01');d.setMonth(d.getMonth()+step);monthCursor=dateKey(d).slice(0,7);dayCursor=monthCursor===currentDate().slice(0,7)?currentDate():monthCursor+'-01';renderMission()
+}
+$('calPrev').onclick=()=>turnMonth(-1);$('calNext').onclick=()=>turnMonth(1);
+$('goalForm').onsubmit=event=>{
+ event.preventDefault();guarded($('saveGoal'),'goalStatus',async()=>{
+ const n=+$('goalInput').value,bins=+$('goalBins').value,per=+$('goalPerBin').value,cab=$('goalCab').value;
+ if(![n,bins,per].every(v=>Number.isInteger(v)&&v>=1&&v<=999))throw Error('1~999 사이의 숫자를 입력해 주세요.');
+ await write(d=>{const m=mutableMission(d);m.goals[currentDate()]=n;m.cab=cab;m.bins=bins;m.per=per});
+ renderMission(true);message('goalStatus','오늘부터 적용할 목표를 저장했어요.');
+ })
+};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready&&currentDate()!==lastToday){lastToday=currentDate();dayCursor=lastToday;monthCursor=lastToday.slice(0,7);if(tab==='home')goFresh('home')}});
+const crewCfg=d=>d.crew&&typeof d.crew==='object'?d.crew:{list:[],voice:false};
+const mutableCrew=d=>d.crew=crewCfg(d);
+let crewTour=0,crewListTurn=0,crewURLs=[],doorURLs=[],crewSay=null,editPhotoDispose=null;
+const crewLines=['상근이 오빠, 뭐 하세요?','상근이 아빠, 집 정리 꼭 똑바로 하세요!','오늘도 하나씩 정리해 봐요!','대장님, 이 서랍장 점검 완료!'];
+function revokeAll(list){for(const url of list)URL.revokeObjectURL(url);list.length=0}
+function stopCrewTalk(){
+ if(crewSay&&'speechSynthesis'in window){window.speechSynthesis.cancel();crewSay=null}
+}
+function sayCrew(i){
+ if(!crewCfg(data).voice||!('speechSynthesis'in window)||typeof SpeechSynthesisUtterance!=='function')return;
+ try{
+ stopCrewTalk();const line=new SpeechSynthesisUtterance(crewLines[i%crewLines.length]);line.lang='ko-KR';line.rate=.93;
+ crewSay=line;line.onend=line.onerror=()=>{if(crewSay===line)crewSay=null};window.speechSynthesis.speak(line)
+ }catch{}
+}
+function growth(n){return n>=10?4:n>=5?3:n>=2?2:1}
+function launchCrew(face,box){
+ const i=crewTour++,c=crewCfg(data),choice=c.list[i%c.list.length];sayCrew(i);
+ if(!choice)return;
+ read('photos','crew:'+choice.id).then(blob=>{
+ if(!blob||!face.isConnected)return;
+ const u=URL.createObjectURL(blob),im=node('img');doorURLs.push(u);im.alt='';im.src=u;
+ face.classList.add('crewFace');face.replaceChildren(im);
+ const label=node('p',choice.name+' · '+crewLines[i%crewLines.length],'crewToast');
+ box.append(label);
+ }).catch(()=>{});
+}
+async function renderCrew(){
+ const turn=++crewListTurn,c=crewCfg(data),holder=$('crewList');
+ $('crewGrowth').textContent='새싹소미 성장 '+growth(data.cab.length)+'단계 · 서랍장 '+data.cab.length+'개';
+ $('crewVoice').textContent=c.voice?'🔊 캐릭터 음성 켜짐':'🔇 캐릭터 음성 꺼짐';$('crewVoice').setAttribute('aria-pressed',String(!!c.voice));
+ revokeAll(crewURLs);holder.replaceChildren();
+ if(!$('crewPanel').open)return;
+ if(!c.list.length){holder.append(node('p','기본 새싹소미가 나와요.','hint'));return}
+ for(const pic of c.list){
+  const row=node('div','','crewRow'),img=node('img');img.alt='';img.hidden=true;img.loading='lazy';
+  row.append(img,node('span',pic.name),btn('제거',async()=>{
+   if(!confirm('등장 목록에서 이 사진을 뺄까요? 원본 사진은 그대로예요.'))return;
+   try{await write((d,p)=>{const t=mutableCrew(d);t.list=t.list.filter(x=>x.id!==pic.id);p.delete('crew:'+pic.id)});renderCrew()}
+   catch(e){message('crewStatus',err(e),true)}
+  },'small-btn'));holder.append(row);
+  try{const blob=await read('photos','crew:'+pic.id);if(turn!==crewListTurn)return;if(blob){const u=URL.createObjectURL(blob);crewURLs.push(u);img.src=u;img.hidden=false}}catch{}
+ }
+}
+$('crewPanel').addEventListener('toggle',renderCrew);
+$('crewVoice').onclick=()=>guarded($('crewVoice'),'crewStatus',async()=>{
+ await write(d=>{const c=mutableCrew(d);c.voice=!c.voice});if(!crewCfg(data).voice)stopCrewTalk();renderCrew()
+});
+$('crewPick').onclick=()=>$('crewFiles').click();
+$('crewFiles').onchange=async event=>{
+ const files=[...event.target.files];event.target.value='';if(!files.length)return;
+ const button=$('crewPick');if(button.disabled)return;button.disabled=true;
+ let added=0,skipped=0;
+ try{
+ for(const file of files){
+  if(crewCfg(data).list.length>=100){skipped+=files.length-added-skipped;break}
+  message('crewStatus','사진 불러오는 중… '+added+'/'+files.length);
+  try{
+   const im=await bitmap(file);let blob;try{blob=await blobFor(canvasFor(im,360),'image/jpeg',.8)}finally{im.close?.()}
+   const id=crypto.randomUUID?.()??Date.now().toString(36)+Math.random().toString(36).slice(2);
+   await write((d,p)=>{const c=mutableCrew(d);if(c.list.length>=100)throw Error('최대 100장을 선택할 수 있어요.');c.list.push({id,name:(file.name.replace(/\.[^.]+$/,'')||'친구').slice(0,60)});p.put(blob,'crew:'+id)});added++;
+  }catch{skipped++}
+ }
+ await renderCrew();message('crewStatus',added+'장 추가'+(skipped?' · '+skipped+'장은 불러오지 못했어요. 최대 100장까지 등록할 수 있어요.':''));
+ }finally{button.disabled=false}
+};
+function qrFallback(id){
+ const host=$('detail'),row=node('div','','row actions');
+ row.append(btn('관리번호 복사',async()=>{
+  try{await navigator.clipboard.writeText(id);message('browseStatus',id+' 복사 완료. 등록했던 앱에서 물품관리 검색에 붙여넣으세요.')}
+  catch{message('browseStatus','등록했던 앱의 물품관리에서 '+id+'을(를) 직접 입력해 주세요.')}
+ }),btn('이 앱에서 QR 사진 조회',()=>{$('scanTools').open=true;$('scanPhotoFile').click()}));
+ host.append(row,node('p','홈 화면 앱에 등록했다면 Safari에서 그 목록을 읽을 수 없을 수 있어요. 등록했던 앱의 물품관리에서 같은 라벨을 촬영하거나 관리번호를 검색해 보세요. 새로 등록하거나 라벨을 다시 만들 필요는 없어요.','hint'));
+}
+function editPhotoControls(form,before){
+ let draft=null,url='',live=true,job=0,busy=false;
+ const group=node('div','','panel'),preview=node('img','','photo'),status=node('p','','status');status.setAttribute('role','status');
+ preview.alt='물품 사진 미리보기';preview.hidden=true;
+ const camera=node('input'),pick=node('input');for(const f of [camera,pick]){f.type='file';f.accept='image/*';f.hidden=true}
+ camera.id='editTakeFile';pick.id='editPickFile';camera.setAttribute('capture','environment');
+ const show=(blob)=>{if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);preview.src=url;preview.hidden=false};
+ const row=node('div','','row');row.append(btn('📷 사진 다시 찍기',()=>camera.click()),btn('🖼️ 다른 사진 선택',()=>pick.click()));
+ const cancel=btn('새 사진 취소',()=>{job++;busy=false;draft=null;cancel.hidden=true;if(url)URL.revokeObjectURL(url);url='';preview.hidden=true;preview.removeAttribute('src');loadExisting();status.textContent='원래 사진을 유지해요.'});cancel.hidden=true;row.append(cancel);
+ async function loadExisting(){if(!before.photo)return;const token=job;try{const blob=await read('photos',before.id);if(blob&&live&&token===job&&!draft)show(blob)}catch{}}
+ for(const f of [camera,pick])f.onchange=async event=>{
+  const file=event.target.files?.[0];event.target.value='';if(!file)return;
+  const token=++job;busy=true;cancel.hidden=false;status.textContent='사진을 불러오는 중…';
+  try{const im=await bitmap(file);let blob;try{blob=await blobFor(canvasFor(im,1000),'image/jpeg',.82)}finally{im.close?.()}
+   if(!live||token!==job)return;draft=blob;show(blob);status.textContent='새 사진 미리보기 · 변경 내용 저장을 눌러야 사진이 교체돼요.';
+  }catch(e){if(live&&token===job){status.textContent='새 사진을 읽지 못했어요. '+(draft?'이전 미리보기를 유지해요.':'원래 사진을 유지해요.');cancel.hidden=!draft}}
+  finally{if(token===job)busy=false}
+ };
+ group.append(node('h3','물품 사진'),preview,row,camera,pick,status);form.append(group);loadExisting();
+ const close=()=>{live=false;job++;if(url)URL.revokeObjectURL(url);url=''};
+ editPhotoDispose=close;
+ return {get(){if(busy)throw Error('사진 미리보기가 뜬 뒤 다시 저장해 주세요.');return draft}};
+}
+function releaseEditPhoto(){if(editPhotoDispose){editPhotoDispose();editPhotoDispose=null}}
+
+$('versionBtn').onclick=()=>{const log=$('versionLog');log.hidden=!log.hidden;$('versionBtn').setAttribute('aria-expanded',String(!log.hidden))};
 (async()=>{
  try{await refresh();ready=true;syncDraftUI();go('home');const params=new URLSearchParams(location.search),raw=params.get('sg_item'),ref=raw&&parseReference(location.href);if(ref)await openRecord(ref.type,ref.id,{ref});else if(raw){go('browse');message('browseStatus','이 주소는 이전 버전용 QR이에요. 새 버전에서 만든 물품 QR을 사용해 주세요.',true)}}
  catch(e){message('global','저장을 사용할 수 없어요. '+err(e),true)}
