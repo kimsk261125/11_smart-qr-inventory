@@ -16,9 +16,20 @@ nav{position:fixed;z-index:5;bottom:0;left:0;right:0;display:flex;gap:4px;justif
 #crewList:not(:empty){max-height:300px;overflow:auto;margin-top:9px}.crewRow{display:flex;align-items:center;gap:7px;margin:5px 0}.crewRow img{width:36px;height:39px;object-fit:cover;border-radius:6px}.crewRow span{flex:1;overflow-wrap:anywhere}.crewRow button{flex:none}
 @media(max-width:550px){.missionViews{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.sprout{animation:none!important}}
-</style></head><body><main>
-<header><p><button type="button" class="pill" id="versionBtn" aria-controls="versionLog" aria-expanded="false">11 · v2.2.0</button> <small>상근이의 보급창</small></p><h1>스마트 QR코드 관리</h1><p class="hint">서랍장 → 중간보관함 → 물품</p><p id="global" class="status" role="status"></p><div class="versionLog" id="versionLog" hidden><strong>v2.2.0 · 2026-12-13</strong><br>추가: 일일 정리 기록·목표·달력·그래프, 물품 사진 재촬영, 캐릭터 사진·음성<br>수정: 저장된 목록이 없는 브라우저에서 QR을 열었을 때 조회 안내 개선</div></header>
-<section id="home"><div class="panel search-top"><label for="homeSearch">보급창 검색</label><input id="homeSearch" type="search" placeholder="서랍장·보관함·물품 이름 또는 번호" autocomplete="off"><div id="homeSearchResults"></div></div><div class="panel"><h2>보급창 현황</h2><div id="stats" class="tiles"></div><div class="row actions"><button type="button" data-go="create" class="primary">➕ 새로 등록</button><button type="button" data-go="browse">🔎 물품 찾기</button></div></div><section class="panel" id="missionPanel" aria-labelledby="missionTitle">
+#backupPanel summary,#oldQrPanel summary{font-weight:800;cursor:pointer}#backupPanel p{margin-top:7px}#restoreSummary{white-space:pre-line}#oldQrList{max-height:60dvh;overflow:auto}</style></head><body><main>
+<header><p><button type="button" class="pill" id="versionBtn" aria-controls="versionLog" aria-expanded="false">11 · v2.2.1</button> <small>상근이의 보급창</small></p><h1>스마트 QR코드 관리</h1><p class="hint">서랍장 → 중간보관함 → 물품</p><p id="global" class="status" role="status"></p><div class="versionLog" id="versionLog" hidden><strong>v2.2.1 · 2026-12-13</strong><br>추가: 백업·복원, 이전 물품관리·일반 QR 백업 호환<br><strong>v2.2.0 · 2026-12-13</strong><br>추가: 일일 정리 기록·목표·달력·그래프, 물품 사진 재촬영, 캐릭터 사진·음성<br>수정: 저장된 목록이 없는 브라우저에서 QR을 열었을 때 조회 안내 개선</div></header>
+<section id="home"><div class="panel search-top"><label for="homeSearch">보급창 검색</label><input id="homeSearch" type="search" placeholder="서랍장·보관함·물품 이름 또는 번호" autocomplete="off"><div id="homeSearchResults"></div></div><div class="panel"><h2>보급창 현황</h2><div id="stats" class="tiles"></div><div class="row actions"><button type="button" data-go="create" class="primary">➕ 새로 등록</button><button type="button" data-go="browse">🔎 물품 찾기</button></div></div><details class="panel" id="backupPanel" open>
+<summary>📦 백업 · 복원</summary>
+<p class="hint">물품·위치·사진·QR 번호·정리 기록을 파일에 저장해요. 예전 물품관리 백업도 열 수 있어요. 현재 목록은 덮어쓰지 않아요.</p>
+<div class="row"><button type="button" id="backupPrepare">백업 파일 만들기</button><button type="button" id="restorePick" class="primary">기존 백업 불러오기</button></div>
+<input type="file" id="restoreFile" accept=".json,application/json" hidden>
+<div id="backupReady" class="row actions" hidden><button type="button" id="backupSave" class="primary">📁 백업 파일 저장</button><button type="button" id="backupShare">공유 · 파일에 저장</button></div>
+<div id="restorePreview" class="qrbox" hidden><h3>복원 전 확인</h3><p id="restoreSummary" class="path"></p><p id="restoreNotes" class="hint"></p>
+<div class="row"><button type="button" class="primary" id="restoreApply">기존 목록에 추가</button><button type="button" id="restoreCancel">취소</button></div></div>
+<p id="backupStatus" class="status" role="status"></p>
+<details id="oldQrPanel" hidden><summary>복원한 일반 QR</summary><div id="oldQrList"></div></details>
+</details>
+<section class="panel" id="missionPanel" aria-labelledby="missionTitle">
 <h2 id="missionTitle">🎯 오늘의 정리 미션</h2>
 <p id="goalToday" class="goalToday"></p><progress id="goalProgress" aria-label="오늘 물품 정리 목표"></progress>
 <p class="hint">새로 등록한 물품 한 항목을 1개로 계산해요. 편집과 수량 변경은 추가로 세지 않아요.</p>
@@ -10401,7 +10412,7 @@ function recordsInOrder(){
  return rows;
 }
 function matches(q){
- const term=q.trim().toLowerCase();return recordsInOrder().filter(([t,x])=>[pathOf(t,x),x.name,x.id,x.model,x.loc,x.memo,getLabel(x,t).title].join(' ').toLowerCase().includes(term));
+ const term=q.trim().toLowerCase();return recordsInOrder().filter(([t,x])=>[pathOf(t,x),x.name,x.id,x.legacyCode,x.legacyNote,x.model,x.loc,x.memo,getLabel(x,t).title].join(' ').toLowerCase().includes(term));
 }
 
 const now=()=>new Date().toISOString();
@@ -10448,7 +10459,7 @@ function go(name,{keepScroll=false}={}){
  if(tab==='edit'&&name!=='edit'){releaseEditPhoto();$('editForm').hidden=true}if(tab==='browse'&&name!=='browse')stopCrewTalk();
  tab=name;for(const n of ['home','create','edit','browse'])$(n).hidden=n!==name;
  for(const b of document.querySelectorAll('nav [data-tab]'))if(b.dataset.tab===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
- if(name==='home'){showStats();renderQuick('home');renderMission(true);renderCrew()}if(name==='create'){syncDraftUI();renderQuick('create')}if(name==='browse')renderTree();if(name==='edit')renderEditList();
+ if(name==='home'){showStats();renderQuick('home');renderMission(true);renderCrew();renderLegacyQR()}if(name==='create'){syncDraftUI();renderQuick('create')}if(name==='browse')renderTree();if(name==='edit')renderEditList();
  if(!keepScroll)window.scrollTo(0,0);
 }
 async function goFresh(name){if(!ready)return;try{await refresh();if(name==='browse')clearDetail();go(name)}catch(e){message('global',err(e),true)}}
@@ -10592,7 +10603,7 @@ async function openItem(id,justSaved=false){
  const ticket=detailToken;
  const b=byId(data.bin,x.bin);if(b){openCab.add(b.cab);openBin.add(b.id);renderTree()}
  detail.append(node('span',x.id,'pill'),node('h2',x.name),node('p',pathFor(x),'path'));if(justSaved)detail.append(node('p','입고 완료 · '+x.id,'status'));
- const text=[x.model?'모델 '+x.model:'','수량 '+x.qty+'개',x.loc?'상세 위치: '+x.loc:'',x.memo?'메모: '+x.memo:''].filter(Boolean);
+ const text=[x.legacyCode&&x.legacyCode!==x.id?'이전 관리번호: '+x.legacyCode:'',x.model?'모델 '+x.model:'','수량 '+x.qty+'개',x.loc?'상세 위치: '+x.loc:'',x.memo?'메모: '+x.memo:''].filter(Boolean);
  for(const l of text)detail.append(node('p',l,'hint'));
  const holder=node('div'),photo=node('img','','photo');photo.alt='저장된 물품 사진';photo.hidden=true;detail.append(photo,holder);
  const controls=node('div','','row actions');
@@ -10646,7 +10657,7 @@ async function openRecord(type,id,{ref,showLabel=false}={}){
  const cabinet=type==='cab'?x:byId(data.cab,x.cab);if(cabinet)openCab.add(cabinet.id);if(type==='bin')openBin.add(id);
  go('browse');if(type==='cab')renderTree(id);
  const box=$('detail');box.hidden=false;
- box.append(node('span',id,'pill'),node('h2',x.name),node('p',pathOf(type,x),'hint path'));
+ box.append(node('span',id,'pill'),node('h2',x.name),node('p',pathOf(type,x),'hint path'));if(x.legacyNote)box.append(node('p',x.legacyNote,'hint'));
  const list=type==='cab'?ordered(data.bin.filter(b=>b.cab===id)):ordered(data.item.filter(b=>b.bin===id)),childType=type==='cab'?'bin':'item';
  box.append(node('h3',kinds[childType]+' '+list.length+'개'));
  for(const child of list){
@@ -10724,12 +10735,12 @@ function renderQR(type,item,host){
 function parseReference(raw){
  const value=String(raw||'').trim();let id=value.toUpperCase(),qr=false,serial=0;
  if(/^https?:\/\//i.test(value)){
-  try{const u=new URL(value);if(u.searchParams.get('sg_v')!=='2')return null;
+  try{const u=new URL(value);if(!u.searchParams.has('sg_v'))return prevQr(String(u.searchParams.get('sg_item')||'').toUpperCase());if(u.searchParams.get('sg_v')!=='2')return null;
    id=String(u.searchParams.get('sg_item')||'').toUpperCase();qr=true;
    const v=u.searchParams.get('sg_q');if(v!==null&&!/^[1-9]\d{0,11}$/.test(v))return null;serial=v===null?0:Number(v);
   }catch(_){return null}
  }
- return typeFor(id)?{id,type:typeFor(id),qr,serial}:null;
+ return typeFor(id)?{id,type:typeFor(id),qr,serial}:prevQr(id);
 }
 $('lookupForm').onsubmit=e=>{e.preventDefault();const ref=parseReference($('lookup').value);if(ref){message('browseStatus');openRecord(ref.type,ref.id,{ref})}else message('browseStatus','서랍장·중간보관함·물품 관리번호 또는 이 앱의 QR 주소를 입력해 주세요.',true)};
 async function scan(file){
@@ -10741,7 +10752,7 @@ async function scan(file){
    for(const size of [1200,2000]){const c=canvasFor(img,size);const p=c.getContext('2d').getImageData(0,0,c.width,c.height);raw=jsQR(p.data,p.width,p.height,{inversionAttempts:'attemptBoth'})?.data||'';if(raw)break}
   }
   if(!raw)throw Error('QR을 못 읽었어요. 라벨을 밝은 곳에서 정면으로 찍어 주세요.');
-  const ref=parseReference(raw);if(!ref?.qr)throw Error('이 앱의 서랍장·보관함·물품 QR이 아니에요.');
+  const ref=parseReference(raw);if(!ref?.qr&&!ref?.legacy)throw Error('이 앱의 서랍장·보관함·물품 QR이 아니에요. 이전 QR이면 원래 백업을 먼저 복원해 주세요.');
   $('lookup').value=ref.id;message('browseStatus');await openRecord(ref.type,ref.id,{ref})
  }catch(e){message('browseStatus',err(e),true)}
 }
@@ -10950,9 +10961,270 @@ function editPhotoControls(form,before){
 }
 function releaseEditPhoto(){if(editPhotoDispose){editPhotoDispose();editPhotoDispose=null}}
 
+const backupKind='smart-qr-v2-backup',maxBackup=100*1024*1024;
+let preparedBackup=null,stagedRestore=null,backupBusy=false;
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const nonnegative=x=>Number.isSafeInteger(x)&&x>=0;
+const limited=(x,max=1200)=>typeof x==='string'?x.slice(0,max):'';
+const seqOf=id=>Number(id.match(/-(\d+)/)?.[1])||0;
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const dictionary=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
+const dateCode=k=>/^\d{4}-\d\d-\d\d$/.test(k);
+const oldCode=k=>/^(?:SG|LOC)-\d{4,12}$/.test(k);
+function readSnapshot(){
+ return dbp.then(db=>new Promise((ok,fail)=>{
+ const t=db.transaction(['state','photos'],'readonly'),s=t.objectStore('state').get('current'),list=[];
+ const cursor=t.objectStore('photos').openCursor();
+ cursor.onsuccess=()=>{const c=cursor.result;if(c){list.push([c.key,c.value]);c.continue()}};
+ t.oncomplete=()=>ok({data:s.result||empty(),list});t.onabort=t.onerror=()=>fail(t.error||Error('저장한 목록을 읽지 못했어요.'))
+ }));
+}
+function asDataUrl(blob){
+ return new Promise((ok,fail)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=()=>fail(f.error||Error('사진을 읽지 못했어요.'));f.readAsDataURL(blob)})
+}
+function imageBlob(value){
+ const m=String(value||'').match(/^data:(image\/(?:png|jpe?g|webp|gif|heic|heif|avif));base64,([A-Za-z0-9+/=]+)$/i);
+ if(!m)throw Error('읽을 수 없는 사진 형식이 포함돼 있어요.');
+ let raw;try{raw=atob(m[2])}catch{throw Error('백업 사진이 손상됐어요.')}
+ if(!raw.length||raw.length>25*1024*1024)throw Error('백업 사진 크기를 확인해 주세요.');
+ const bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+ return new Blob([bytes],{type:m[1].toLowerCase()});
+}
+function busyBackup(value){
+ backupBusy=value;for(const id of ['backupPrepare','backupSave','backupShare','restorePick','restoreApply','restoreCancel'])$(id).disabled=value
+}
+function forgetPreview(){stagedRestore=null;$('restorePreview').hidden=true}
+$('backupPrepare').onclick=async()=>{
+ if(backupBusy||!ready)return;
+ busyBackup(true);$('backupReady').hidden=true;preparedBackup=null;message('backupStatus','사진과 목록을 백업 파일로 묶는 중…');
+ try{
+ const {data:s,list}=await readSnapshot(),photos=[];
+ for(const [key,blob] of list){if(!(blob instanceof Blob))throw Error('이 기기의 사진 일부를 읽을 수 없어요. 백업을 중지했어요.');photos.push({key,data:await asDataUrl(blob)})}
+ const file=new File([JSON.stringify({format:backupKind,version:1,createdAt:now(),state:s,photos})],'smart-qr-v2-backup-'+currentDate()+'.json',{type:'application/json'});
+ if(file.size>maxBackup)throw Error('사진을 포함한 백업이 100 MB를 넘어 한 파일로 저장할 수 없어요. 원래 기록은 변경하지 않았어요.');
+ preparedBackup=file;$('backupReady').hidden=false;message('backupStatus',s.item.length+'개 물품 · 사진 '+photos.length+'장. ‘백업 파일 저장’을 눌러 파일 앱에 보관하세요.');
+ }catch(e){message('backupStatus',err(e),true)}finally{busyBackup(false)}
+};
+$('backupSave').onclick=()=>{if(preparedBackup)download(preparedBackup,preparedBackup.name)};
+$('backupShare').onclick=async()=>{
+ if(!preparedBackup)return;
+ try{if(navigator.canShare?.({files:[preparedBackup]})&&navigator.share){await navigator.share({files:[preparedBackup]});return}}catch(e){if(e.name==='AbortError')return}
+ download(preparedBackup,preparedBackup.name);
+};
+function checkedLabel(x,type){
+ if(x.label===undefined)return type==='item'?{active:true,serial:0,title:''}:{active:false,serial:0,title:''};
+ const q=x.label;
+ if(!dictionary(q)||typeof q.active!=='boolean'||!nonnegative(q.serial)||q.serial>999999999999)throw Error('같은 QR을 보존할 수 없는 라벨 기록이 있어요.');
+ return {active:q.active,serial:q.serial,title:limited(q.title,80)}
+}
+function checkedNative(input){
+ const s=input.state,photos=new Map(),ids=new Set(),numbers=new Set();
+ if(input.version!==1||!dictionary(s)||!['cab','bin','item'].every(k=>Array.isArray(s[k]))||!Array.isArray(input.photos))throw Error('지원하지 않는 백업 버전이에요.');
+ const clean=empty();
+ for(const k of ['cab','bin','item']){
+  if(s[k].length>25000)throw Error('백업의 항목이 너무 많아요.');
+  for(const x of s[k]){
+   if(!dictionary(x)||typeof x.id!=='string'||x.id.length>30||typeFor(x.id)!==k||ids.has(x.id)||!Number.isSafeInteger(x.no)||x.no<1||!limited(x.name,120).trim())throw Error('관리번호 또는 이름이 잘못된 항목이 있어요.');
+   ids.add(x.id);
+   const v={id:x.id,no:x.no,name:limited(x.name,120),label:checkedLabel(x,k)};
+   if(k==='cab')v.binNext=nonnegative(x.binNext)?x.binNext:0;
+   if(k==='bin'){v.cab=x.cab;v.itemNext=nonnegative(x.itemNext)?x.itemNext:0;if(!byId(clean.cab,v.cab)||!x.id.startsWith(v.cab+'-B'))throw Error('상위 서랍장이 없는 보관함이 있어요.')}
+   if(k==='item'){
+    v.bin=x.bin;if(!byId(clean.bin,v.bin)||!nonnegative(x.qty))throw Error('보관 위치 또는 수량이 잘못된 물품이 있어요.');
+    Object.assign(v,{model:limited(x.model,80),qty:x.qty,loc:limited(x.loc,160),memo:limited(x.memo,1200),photo:x.photo===true,updatedAt:limited(x.updatedAt,40)});
+   }
+   const key=k+':'+(v.cab||v.bin||'')+':'+v.no;if(numbers.has(key))throw Error('같은 위치에 순번이 겹친 항목이 있어요.');numbers.add(key);
+   for(const [f,n] of [['legacyCode',25],['legacyOrigin',220],['legacyNote',1200]])if(typeof x[f]==='string')v[f]=limited(x[f],n);
+   clean[k].push(v)
+  }
+ }
+ const crew=crewCfg(s);clean.crew={voice:crew.voice===true,list:[]};
+ if(!Array.isArray(crew.list)||crew.list.length>100)throw Error('캐릭터 사진 목록이 잘못됐어요.');
+ const picKeys=new Set(clean.item.filter(x=>x.photo).map(x=>x.id)),crewIds=new Set();
+ for(const c of crew.list){
+  if(!dictionary(c)||typeof c.id!=='string'||!/^[A-Za-z0-9_-]{1,80}$/.test(c.id)||crewIds.has(c.id))throw Error('캐릭터 사진 번호가 잘못됐어요.');
+  crewIds.add(c.id);clean.crew.list.push({id:c.id,name:limited(c.name,60)||'친구'});picKeys.add('crew:'+c.id)
+ }
+ for(const p of input.photos){
+  if(!p||typeof p.key!=='string'||photos.has(p.key))throw Error('사진 번호가 잘못됐어요.');
+  if(picKeys.has(p.key))photos.set(p.key,imageBlob(p.data));
+ }
+ for(const k of picKeys)if(!photos.has(k))throw Error('백업에 필요한 사진 일부가 빠져 있어 복원하지 않았어요.');
+ clean.cabNext=Math.max(nonnegative(s.cabNext)?s.cabNext:0,...clean.cab.map(x=>seqOf(x.id)),0);
+ clean.itemNext=Math.max(nonnegative(s.itemNext)?s.itemNext:0,...clean.item.map(x=>seqOf(x.id)),0);
+ for(const c of clean.cab)c.binNext=Math.max(c.binNext,...clean.bin.filter(x=>x.cab===c.id).map(x=>Math.max(x.no,Number(x.id.split('-B').pop()))),0);
+ for(const b of clean.bin)b.itemNext=Math.max(b.itemNext,...clean.item.filter(x=>x.bin===b.id).map(x=>x.no),0);
+ const m=mission(s);clean.mission={days:{},goals:{},cab:typeof m.cab==='string'?m.cab:'',bins:1<=m.bins&&m.bins<=999&&Number.isInteger(m.bins)?m.bins:10,per:1<=m.per&&m.per<=999&&Number.isInteger(m.per)?m.per:10};
+ for(const [k,n] of Object.entries(m.days||{}))if(dateCode(k)&&nonnegative(n))clean.mission.days[k]=n;
+ for(const [k,n] of Object.entries(m.goals||{}))if(dateCode(k)&&Number.isInteger(n)&&n>=1&&n<=999)clean.mission.goals[k]=n;
+ clean.legacyAliases={};
+ for(const [key,v] of Object.entries(s.legacyAliases||{}))if(oldCode(key)&&typeof v==='string'&&ids.has(v))clean.legacyAliases[key]=v;
+ clean.legacyQr=generalRecords(s.legacyQr||[]);
+ return {kind:'native',title:'스마트 QR 통합 백업',s:clean,photos}
+}
+function generalRecords(rows){
+ if(!Array.isArray(rows)||rows.length>25000)throw Error('일반 QR 목록 형식을 확인해 주세요.');
+ const out=[];
+ for(const x of rows){
+  if(!dictionary(x)||!own(x,'id')||!['string','number'].includes(typeof x.id))throw Error('이전 일반 QR의 번호가 잘못됐어요.');
+  const id=String(x.id).slice(0,150);if(!id)throw Error('번호가 없는 일반 QR이 있어요.');
+  out.push({id,name:limited(x.name,120)||'제목 없는 QR',type:limited(x.type,40),details:limited(x.details,16000),fields:dictionary(x.fields)?Object.fromEntries(Object.entries(x.fields).filter(([k,v])=>k.length<80&&typeof v==='string').map(([k,v])=>[k,limited(v,16000)])):{}});
+ }
+ return out
+}
+function checkedLegacy(input){
+ let places=[],items=[],general=[],invalidPictures=0,notes='';
+ if(Array.isArray(input)){
+  const codeMap=new Set();const binKeys=new Map();
+  general=generalRecords(input.filter(x=>x?.type!=='inventory'));
+  for(const x of input.filter(x=>x?.type==='inventory')){
+   const f=dictionary(x.fields)?x.fields:{},name=limited(f.itemName||x.name,120),placeName=limited(f.storage,120);
+   const id=limited(x.inventoryCode,25).toUpperCase();let key=placeName;
+   if(key&&!binKeys.has(key)){binKeys.set(key,'LOC-'+String(binKeys.size+1).padStart(4,'0'));places.push({code:binKeys.get(key),name:key,kind:'cabinet'})}
+   if(id&&codeMap.has(id))throw Error('일반 QR 백업에 같은 물품 번호가 여러 번 들어 있어요.');
+   codeMap.add(id);items.push({code:id,name,place:binKeys.get(key)||'',location:f.location,qty:f.qty,memo:f.memo,photo:x.photo,createdAt:x.createdAt,updatedAt:x.updatedAt})
+  }
+  notes='이 파일은 일반 QR 목록이에요. 별도로 저장한 물품 사진·보관 위치가 더 있다면 물품관리 백업도 확인해 주세요.';
+ }else if(dictionary(input)&&Array.isArray(input.items)&&Array.isArray(input.places)){items=input.items;places=input.places}
+ else throw Error('이 앱의 JSON 백업 파일이 아니에요. 엑셀이나 QR 사진은 복원할 수 없어요.');
+ if(places.length+items.length+general.length>25000)throw Error('백업의 항목이 너무 많아요.');
+ const keys=new Set(),safePlaces=[];
+ for(const x of places){
+  const key=limited(x?.code,25).toUpperCase();
+  if(!/^LOC-\d{4,12}$/.test(key)||keys.has(key)||!limited(x?.name,120).trim())throw Error('이전 보관 장소의 번호나 이름을 확인해 주세요.');
+  keys.add(key);safePlaces.push({key,name:limited(x.name,120),bin:x.kind==='bin'||!!x.parent,parent:limited(x.parent,25).toUpperCase(),note:limited(x.note,1200)});
+ }
+ const safeItems=[];
+ for(const [i,x] of items.entries()){
+  const k=limited(x?.code,25).toUpperCase(),name=limited(x?.name,120),q=x?.qty===''||x?.qty==null?1:Number(x.qty),key=k||'NO-ID-'+(i+1);
+  if((k&&!/^SG-\d{4,12}$/.test(k))||keys.has(key)||!name.trim()||!nonnegative(q))throw Error('이전 물품의 관리번호·이름·수량을 확인해 주세요.');
+  keys.add(key);let photo=null;
+  if(x.photo)try{photo=imageBlob(x.photo)}catch{invalidPictures++}
+  safeItems.push({key,k,name,place:limited(x.place,25).toUpperCase(),qty:q,loc:limited(x.location,160),memo:limited(x.memo,1200),model:limited(x.model,80),updatedAt:limited(x.updatedAt||x.createdAt,40),photo,origin:limited(x.createdAt||x.name,120)});
+ }
+ return {kind:'legacy',title:Array.isArray(input)?'이전 일반 QR 백업':'이전 물품관리 백업',places:safePlaces,items:safeItems,general,invalidPictures,notes}
+}
+function blend(d,plan,store=null){
+ const result={cab:0,bin:0,item:0,qr:0,photos:0,skip:0,conflicts:0};
+ const photos=(blob,key)=>{if(blob){store?.put(blob,key);result.photos++}};
+ const aliases=d.legacyAliases??={};const qr=d.legacyQr??=[];
+ function addGeneral(list){for(const x of list){const prev=qr.find(y=>y.id===x.id);if(!prev){qr.push(x);result.qr++}else if(same(prev,x))result.skip++;else result.conflicts++}}
+ if(plan.kind==='native'){
+  const s=plan.s,blocked=new Set(),existing=(k,x)=>byId(d[k],x.id);
+  for(const k of ['cab','bin','item'])for(const x of s[k]){
+   const parent=x.cab||x.bin,old=existing(k,x);
+   if(parent&&blocked.has(parent)){blocked.add(x.id);result.conflicts++;continue}
+   if(old){
+    const changed=(k==='cab'&&old.name!==x.name)||(k==='bin'&&(old.name!==x.name||old.cab!==x.cab));
+    if(changed){blocked.add(x.id);result.conflicts++;}
+    else if(k==='item'&&(old.name!==x.name||old.bin!==x.bin||!same(getLabel(old,k),getLabel(x,k)))){blocked.add(x.id);result.conflicts++;}
+    else result.skip++;
+    continue
+   }
+   const rows=d[k].filter(r=>(r.cab||r.bin||'')===(parent||''));
+   if(rows.some(y=>y.no===x.no)){blocked.add(x.id);result.conflicts++;continue}
+   d[k].push({...x});result[k]++;if(k==='item')photos(plan.photos.get(x.id),x.id);
+  }
+  for(const c of d.cab){const old=byId(s.cab,c.id);if(old&&!blocked.has(c.id))c.binNext=Math.max(c.binNext||0,old.binNext)}
+  for(const b of d.bin){const old=byId(s.bin,b.id);if(old&&!blocked.has(b.id))b.itemNext=Math.max(b.itemNext||0,old.itemNext)}
+  d.cabNext=Math.max(d.cabNext||0,s.cabNext);d.itemNext=Math.max(d.itemNext||0,s.itemNext);
+  const m=mutableMission(d);for(const kind of ['days','goals'])for(const [k,n] of Object.entries(s.mission[kind]))if(!own(m[kind],k))m[kind][k]=n;
+  if(!m.cab&&s.mission.cab&&!blocked.has(s.mission.cab)&&byId(d.cab,s.mission.cab))Object.assign(m,{cab:s.mission.cab,bins:s.mission.bins,per:s.mission.per});
+  const hadCrew=!!d.crew,c=mutableCrew(d);if(!hadCrew)c.voice=s.crew.voice;
+  for(const x of s.crew.list){if(!byId(c.list,x.id)&&c.list.length<100){c.list.push(x);photos(plan.photos.get('crew:'+x.id),'crew:'+x.id)}}
+  for(const [key,id] of Object.entries(s.legacyAliases))if(!own(aliases,key)&&!blocked.has(id)&&byId(d[typeFor(id)]||[],id))aliases[key]=id;
+  addGeneral(s.legacyQr);
+ }else{
+  const locations=new Map(),binsForCab=new Map();
+  const reserveItem=Math.max(d.itemNext||0,...plan.items.map(x=>x.k?seqOf(x.k):0),0);
+  d.itemNext=reserveItem;
+  const makeCab=(name,key,note='')=>{
+   let row=d.cab.find(x=>x.legacyOrigin===key);
+   if(!row){const n=++d.cabNext;row={id:code('C',n),no:n,name,binNext:0,label:freshLabel(),legacyOrigin:key,legacyNote:note};d.cab.push(row);result.cab++}
+   return row
+  };
+  const makeBin=(cab,name,key,note='')=>{
+   let row=d.bin.find(x=>x.legacyOrigin===key);
+   if(!row){const n=++cab.binNext;row={id:cab.id+'-B'+n,no:n,name,cab:cab.id,itemNext:0,label:freshLabel(),legacyOrigin:key,legacyNote:note};d.bin.push(row);result.bin++}
+   return row
+  };
+  for(const x of plan.places.filter(p=>!p.bin)){
+   const c=makeCab(x.name,x.key+':'+x.name,x.note);locations.set(x.key,c);
+   if(!own(aliases,x.key))aliases[x.key]=c.id
+  }
+  for(const x of plan.places.filter(p=>p.bin)){
+   const parent=locations.get(x.parent)||makeCab('복원한 서랍장','legacy-fallback-cab'),b=makeBin(parent,x.name,x.key+':'+x.name,x.note);
+   locations.set(x.key,b);if(!own(aliases,x.key))aliases[x.key]=b.id
+  }
+  for(const x of plan.items){
+   const key='legacy-item:'+x.key+':'+x.origin,row=d.item.find(v=>v.legacyOrigin===key);
+   if(row){result.skip++;continue}
+   let b=locations.get(x.place);
+   if(!b?.cab){
+    const c=b||makeCab('복원한 서랍장','legacy-fallback-cab');
+    b=binsForCab.get(c.id+':'+x.place)||makeBin(c,x.place&&!locations.has(x.place)?'보관함 미지정 ('+x.place+')':'보관함 미지정','legacy-unassigned:'+c.id+':'+x.place);
+    binsForCab.set(c.id+':'+x.place,b);
+   }
+   let id=x.k;
+   if(!id||byId(d.item,id))id=code('SG',++d.itemNext);
+   const n=++b.itemNext;d.item.push({id,no:n,bin:b.id,name:x.name,qty:x.qty,model:x.model,loc:x.loc,memo:x.memo,photo:!!x.photo,updatedAt:x.updatedAt,label:freshLabel(),legacyOrigin:key,legacyCode:x.k});
+   if(x.k&&!own(aliases,x.k))aliases[x.k]=id;else if(x.k&&aliases[x.k]!==id)result.conflicts++;
+   photos(x.photo,id);result.item++
+  }
+  addGeneral(plan.general)
+ }
+ return result
+}
+function describe(r){return '서랍장 '+r.cab+'개 · 중간보관함 '+r.bin+'개 · 물품 '+r.item+'개 · 사진 '+r.photos+'장'+(r.qr?' · 일반 QR '+r.qr+'개':'')}
+function previewRestore(){
+ const p=stagedRestore,r=blend(JSON.parse(JSON.stringify(data)),p);
+ $('restoreSummary').textContent=p.title+' · '+p.name+'\n추가 예정: '+describe(r);
+ $('restoreNotes').textContent=[r.skip?'이미 있는 '+r.skip+'개는 유지해요.':'',r.conflicts?'번호나 위치가 충돌한 '+r.conflicts+'건이 있어요. 현재 항목과 QR을 우선 보존해요.':'',p.invalidPictures?'이전 사진 '+p.invalidPictures+'장은 읽지 못했어요. 해당 물품의 이름과 위치는 복원할 수 있어요.':'',p.notes||'','복원한 물품은 오늘 새로 정리한 개수에 포함되지 않아요.'].filter(Boolean).join(' ');
+ $('restorePreview').hidden=false
+}
+$('restorePick').onclick=()=>$('restoreFile').click();
+$('restoreCancel').onclick=()=>{forgetPreview();message('backupStatus','복원을 취소했어요. 현재 내용은 그대로예요.')};
+$('restoreFile').onchange=async event=>{
+ const file=event.target.files?.[0];event.target.value='';if(!file||backupBusy)return;
+ busyBackup(true);forgetPreview();message('backupStatus','백업 파일을 확인하는 중…');
+ try{
+ if(file.size>maxBackup)throw Error('100 MB 이하의 JSON 백업 파일을 선택해 주세요.');
+ let raw;try{raw=JSON.parse((await file.text()).replace(/^\uFEFF/,''))}catch{throw Error('읽을 수 있는 JSON 백업 파일을 선택해 주세요.')}
+ const checked=raw?.format===backupKind?checkedNative(raw):checkedLegacy(raw);
+ await refresh();stagedRestore={...checked,name:file.name};previewRestore();message('backupStatus','아직 복원하지 않았어요. 추가될 항목을 확인해 주세요.');
+ }catch(e){forgetPreview();message('backupStatus',err(e),true)}finally{busyBackup(false)}
+};
+$('restoreApply').onclick=async()=>{
+ if(!stagedRestore||backupBusy)return;
+ const plan=stagedRestore;busyBackup(true);
+ try{
+ const r=await write((d,p)=>blend(d,plan,p));forgetPreview();syncDraftUI();showStats();renderMission(true);renderCrew();renderLegacyQR();
+ message('backupStatus','복원 완료 · '+describe(r)+(r.conflicts?' · 충돌 '+r.conflicts+'건은 현재 목록을 유지했어요.':''));
+ }catch(e){message('backupStatus',err(e),true)}finally{busyBackup(false)}
+};
+function renderLegacyQR(){
+ const list=data.legacyQr||[],root=$('oldQrList');$('oldQrPanel').hidden=!list.length;
+ root.replaceChildren();
+ if(!$('oldQrPanel').open)return;
+ for(const x of list){
+  const row=node('div','','cardline'),host=node('div');row.append(btn(x.name,()=>{
+   if(host.childElementCount){host.replaceChildren();return}
+   if(!x.details){host.append(node('p','백업에 원래 QR 내용이 없어요.','hint'));return}
+   try{const c=qrCanvas(x.details);c.className='qr';host.append(c,btn('QR PNG 저장',()=>download(pngBlob(c),'복원_QR.png'),'small-btn'))}
+   catch(e){host.append(node('p','내용이 길어 QR을 만들지 못했어요.','hint'))}
+   const value=node('textarea');value.readOnly=true;value.value=x.details;value.setAttribute('aria-label','복원한 QR 내용');host.append(value)
+  },'listbtn'),host);root.append(row)
+ }
+}
+$('oldQrPanel').addEventListener('toggle',renderLegacyQR);
+function prevQr(key){
+ if(!oldCode(key))return null;
+ const id=data.legacyAliases?.[key];return id&&typeFor(id)&&byId(data[typeFor(id)],id)?{id,type:typeFor(id),qr:false,legacy:true}:null
+}
+
 $('versionBtn').onclick=()=>{const log=$('versionLog');log.hidden=!log.hidden;$('versionBtn').setAttribute('aria-expanded',String(!log.hidden))};
 (async()=>{
- try{await refresh();ready=true;syncDraftUI();go('home');const params=new URLSearchParams(location.search),raw=params.get('sg_item'),ref=raw&&parseReference(location.href);if(ref)await openRecord(ref.type,ref.id,{ref});else if(raw){go('browse');message('browseStatus','이 주소는 이전 버전용 QR이에요. 새 버전에서 만든 물품 QR을 사용해 주세요.',true)}}
+ try{await refresh();ready=true;syncDraftUI();go('home');const params=new URLSearchParams(location.search),raw=params.get('sg_item'),ref=raw&&parseReference(location.href);if(ref)await openRecord(ref.type,ref.id,{ref});else if(raw){go('browse');message('browseStatus','이 주소에 해당하는 기록이 없어요. 이전 버전의 라벨이라면 홈 → 백업 · 복원에서 원래 물품관리 백업을 먼저 불러와 주세요.',true)}}
  catch(e){message('global','저장을 사용할 수 없어요. '+err(e),true)}
 })();
 
