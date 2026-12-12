@@ -1,45 +1,36 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f9dbe9"><title>상근이의 스마트 QR 생성기</title><link rel="apple-touch-icon" href="./icon.png"><link rel="icon" href="./icon.png"><style>
-:root{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;color:#493345;background:#fff5fa}*{box-sizing:border-box}body{margin:0;padding:18px 14px 105px}main{max-width:680px;margin:auto}h1{font-size:23px;margin:8px 0}h2{font-size:18px;margin:4px 0 14px}small,.hint{color:#806b7a;font-size:12px;line-height:1.6}.panel{background:#fff;border:1px solid #f1d2e0;border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 4px 16px #e7a9c322}input,textarea,select,button{font:inherit;width:100%;border-radius:12px;padding:12px;border:1px solid #e7bbd0;margin:5px 0;background:white;color:#493345}textarea{min-height:90px;resize:vertical}button{background:#e8a6c7;font-weight:700;cursor:pointer}button.secondary{background:#f9e4ee}button:disabled{opacity:.5}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}.item{border-bottom:1px solid #f2dce6;padding:13px 0;overflow-wrap:anywhere}.item:last-child{border:0}.preview{width:210px;max-width:100%;display:block;margin:12px auto;background:#fff;padding:10px;border:1px solid #eee;border-radius:12px}#qrPreview{display:flex;justify-content:center;min-height:12px}#qrPreview img,#qrPreview canvas{width:210px!important;height:210px!important;max-width:100%}nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #f2d3e1;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:5}nav button{flex:1;border:0;background:transparent;margin:0;font-size:13px;padding:8px 2px}nav button.active{color:#b02e77;background:#fce5f0}section[hidden],div[hidden]{display:none!important}.tag{display:inline-block;background:#fbe5ef;border-radius:99px;padding:3px 9px;font-size:12px}.typegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.typegrid button{font-size:13px;padding:12px 3px}.typegrid button.active{background:#d985b0;color:#fff}.empty{text-align:center;color:#8a7483;padding:24px 0}#homeSearchResult:not(:empty){padding:8px 0 14px;border-bottom:1px solid #f2dce6}#homeSearchResult .item{padding:8px 0}#home .homeListTitle{margin-top:20px}#invSearchBar{position:sticky;top:0;z-index:4;background:#fff;padding:9px 5px;border:1px solid #f1d2e0;border-radius:14px;box-shadow:0 3px 12px #e7a9c333}#invSearchBar h2{margin:0 0 5px}#invSearchBar input{margin:2px 0}#invSearchBar .row button{padding:9px 3px;font-size:13px}label{display:block;font-size:13px;font-weight:650;margin-top:10px}#status{font-size:13px;color:#7b5068;min-height:20px}
-
-/* v1.4.2: 검색 결과를 검색창 바로 아래에 유지하고 목록과 분리 */
-#homeSearchDock{position:sticky;top:0;z-index:4;background:#fff;border:1px solid #f1d2e0;border-radius:14px;padding:6px 8px;box-shadow:0 3px 12px #e7a9c333}
-#homeSearchDock input{margin:2px 0}
-#homeSearchResult:not(:empty){max-height:min(42dvh,340px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 0 6px;border-bottom:0}
-#homeSearchResult .item{padding:7px 0}
-#homeSearchResult .item .row button{padding:8px 5px}
-
-#naverScanPanel{margin:7px 0 9px}#naverScanPanel button{margin:0;padding:11px;background:#f9e4ee;border:1px solid #e7bbd0}#homeSearchDock{max-height:min(72dvh,650px);overflow-y:auto;overscroll-behavior:contain}
-</style><style>.sg-easy-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.sg-easy-grid button{min-height:83px;background:#fae1ee;font-size:15px}.sg-easy-grid button.active{background:#d88eb5;color:white}.sg-easy-pane{border:1px solid #edc4d8;border-radius:16px;padding:14px;margin:12px 0;background:#fffafd}.sg-easy-pane label{margin-top:10px}.sg-easy-pane button{margin-top:9px}.sg-easy-pane .row button{font-size:13px}.sg-easy-pane .sg-result{padding:9px 0;border-bottom:1px solid #f0d8e4}.sg-easy-pane img{max-width:125px;max-height:125px;object-fit:contain;border-radius:9px}.sg-easy-pane .hint{overflow-wrap:anywhere}#sgAdvanced{margin-top:15px}#sgAdvanced summary{cursor:pointer;padding:14px;background:#f9e5ef;border-radius:12px;font-weight:700}#sgLegacy>.panel{margin:12px 0}#sgEasyCounts{margin:10px 0}.sg-section-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:12px 0}.sg-section-tabs button{font-size:12px;padding:10px 2px;background:#f9e4ee}.sg-section-tabs button.active{background:#d88eb5;color:#fff}.sg-dashboard{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}.sg-dashboard div{padding:15px 8px;border-radius:12px;background:#fce8f1;text-align:center}.sg-dashboard strong{display:block;font-size:22px;margin:4px}#sgGeneralQR summary{padding:13px;background:#f9e4ee;border-radius:12px;cursor:pointer;font-weight:700}#sgQuickManage .sg-result{padding:10px 0;border-bottom:1px solid #f0d8e4}</style><style id="sg-flow-184">
-[hidden]{display:none!important}
-#sgEasy .sg-easy-grid,#sgQuickManage,#sgLegacyImport,#sgLegacy>#sgStorageGuide,#sgLegacy>.row,#sgLegacy>h2:first-child,#sgLegacy>h2:first-child+p,#sgLegacy>p:has(+h2),#invForm>label[for],#invForm #invQRImport,#invForm #invCameraTop,#invForm #invPhotoPick,#invForm #invQRReset,#invForm #invQRTextApply,#invForm #invQRText,#invForm #invQRStatus,#invForm #invQRPreviewPanel,#invForm #invDecoded{display:none!important}
-#invForm>.row:has(#invCameraTop),#invForm>.row:has(#invQRTextApply),#invForm>label:first-child,#invForm>p.hint:first-of-type,#invForm>p.hint:nth-of-type(2){display:none!important}
-#sgLegacy>p.hint:first-of-type,#sgLegacy>p.hint:nth-of-type(2){display:none}
-#invForm{border:1px solid #edc4d8;border-radius:12px;padding:10px;margin:10px 0}
-#invSearchBar{position:static}
-#sgDrawerShowcase{scroll-margin-top:10px}
-#sgScannedDetail{background:#fff8fc;border-color:#df9abc}
-#sgScannedDetail h2{margin-bottom:8px}
-@media(max-width:440px){body{padding-inline:8px}.panel{padding:11px}.sg-section-tabs button{font-size:11px}#qrPreview img,#qrPreview canvas{height:auto!important;aspect-ratio:1}}
-</style></head><body><main><header><small>v1.8.4 · 새문서에서 등록 · 편집에서 정정 · 물품관리에서 조회 · 기기별 로컬 저장</small><h1>🏷️ 상근이의 스마트 QR 생성기</h1><p class="hint">물건, 웹주소, 연락처 등 다양한 QR코드를 만들고 관리해요.</p></header>
-<section id="home" class="panel"><h2>🏠 스마트 QR · 전체 현황</h2><div id="sgDashboard" class="sg-dashboard" aria-live="polite"></div><div class="sg-easy-grid"><button type="button" data-go="register">➕ 물품 신규 등록</button><button type="button" data-go="search">🔎 등록 물품 검색</button><button type="button" data-go="manage">✏️ 편집 · QR 저장</button><button type="button" data-go="create">🏷️ 일반 QR 만들기</button></div><details id="sgGeneralQR"><summary>🔗 일반 QR 검색 · 목록 펼치기</summary><h2>🔗 일반 QR 검색</h2><div id="homeSearchDock"><input id="search" placeholder="QR 제목 또는 내용 검색" aria-label="QR 검색"><div id="naverScanPanel"><button type="button" id="naverScan" class="secondary">📷 네이버 스마트렌즈 실행</button></div><div id="homeSearchResult" aria-live="polite"></div></div><h2 class="homeListTitle">📋 QR 목록</h2><div id="count" class="hint"></div><div id="list"></div></details></section>
-
-<section id="create" class="panel" hidden><h2 id="formTitle">➕ 새 QR코드</h2><div class="typegrid" id="types"></div><div id="createPhotoBox" hidden><label for="createPhoto">📷 물품 사진 (촬영 또는 사진 보관함에서 선택)</label><input id="createPhoto" type="file" accept="image/*"><img id="createPhotoPreview" alt="선택한 물품 사진" style="display:none;max-width:180px;max-height:180px;object-fit:contain;border-radius:10px"><p class="hint">원본을 사진 보관함에도 남기려면 기본 카메라로 먼저 찍고 아래에서 선택하세요. 바로 촬영해 앱에 첨부할 수도 있어요. 제품 글자를 읽은 뒤 빠진 항목은 직접 입력하세요.</p></div><label for="name">QR코드 제목</label><input id="name" placeholder="예: 회사 홈페이지"><div id="fields"></div><div class="row"><button id="generate">QR 생성 · 미리보기</button><button id="reset" class="secondary">초기화</button></div><div id="status" role="status"></div><div id="qrPreview"></div><div class="row"><button id="save">💾 목록에 저장</button><button id="download" class="secondary" disabled>🖼️ QR 이미지 저장</button></div><p class="hint">QR 이미지 생성에 외부 자바스크립트 라이브러리를 불러옵니다. QR 내용은 기기 안에서 처리되며 생성 서비스로 전송하지 않습니다. 인터넷 연결이 필요할 수 있습니다.</p></section>
-<section id="edit" class="panel" hidden><h2>✏️ 편집 · 관리</h2><p class="hint">저장된 물품과 일반 QR을 수정하거나 삭제하는 곳이에요.</p><div id="sgEditFormAnchor"></div><input id="editSearch" placeholder="물품명 · 관리번호 · 일반 QR 검색"><div id="editCount" class="hint"></div><div id="editList"></div><div id="editInventoryList"></div><hr><h2>📦 백업 · 복원</h2><button id="backup" class="secondary">📁 폴더 선택 · JSON 백업</button><label for="restore">백업 파일 복원</label><input id="restore" type="file" accept="application/json,.json"><p class="hint">복원하면 현재 목록이 교체됩니다. 복원 전 백업을 권장합니다.</p></section>
-<section id="inventory" class="panel" hidden>
-<div id="sgEasy" class="sg-easy"><h2>📦 물품관리</h2><div class="sg-section-tabs" role="group" aria-label="물품관리 메뉴"><button type="button" data-sg-section="register">🗄️ 보관 목록</button><button type="button" data-sg-section="search">🔎 물품 검색</button><button type="button" data-sg-section="manage">⚙️ 내보내기</button></div><p class="hint">새문서에서 저장한 물품을 서랍장과 보관함별로 확인하세요.</p><div class="sg-easy-grid"><button type="button" data-easy="cabinet">🗄️<br>서랍장 등록</button><button type="button" data-easy="bin">📦<br>중간보관함 등록</button><button type="button" data-easy="item">📷<br>물품 빠른 등록</button><button type="button" data-easy="find">🔎<br>검색 · QR 조회</button></div><div id="sgEasyCounts" class="hint"></div><div id="sgQuickManage" class="sg-easy-pane"><strong>✏️ 등록 항목 바로 수정 · 삭제</strong><p class="hint">이름 수정은 바로 저장되고, 삭제할 때는 이름과 관리번호를 확인합니다.</p><input id="sgManageSearch" placeholder="서랍장 · 보관함 · 물품 검색"><div id="sgManageList"></div></div><div id="sgEasyPane" class="sg-easy-pane" hidden></div><details id="sgAdvanced"><summary>⚙️ 물품관리 내보내기 · 백업 · 복원</summary><div id="sgLegacy"></div></details></div><h2>📦 스마트 물품관리</h2><p class="hint">물품과 보관 장소에 고유번호를 부여하고 QR 스티커를 만들어요. 자료는 현재 기기에 저장됩니다.</p>
-<div id="invSearchBar"><h2>🔎 물품 · 장소 찾기</h2><input id="invSearch" placeholder="품명, 관리번호, 보관 위치 검색"><div class="row"><button type="button" id="invCamera" class="secondary">📷 QR 실시간 촬영</button><button type="button" id="invLookup" class="secondary">🔎 관리번호 조회</button></div><video id="invVideo" playsinline muted style="display:none;width:100%;max-height:240px;border-radius:12px"></video><button type="button" id="invStop" class="secondary" hidden>촬영 종료</button><div id="invResult" role="status" class="hint"></div></div>
-<div class="row"><button type="button" id="invItemMode">📦 물품 등록</button><button type="button" class="secondary" id="invPlaceMode">📍 장소 등록</button></div>
-<div class="panel" id="sgStorageGuide" style="background:#fff9fc;padding:12px"><strong>🗄️ 물품보관함 등록 순서</strong><p class="hint">① 서랍장 등록 → ② 중간 보관함 등록(예: 전자기기 1) → ③ 물품 등록 후 보관함 선택. 각 보관함의 QR 저장 버튼으로 스티커를 만들 수 있어요.</p><button type="button" class="secondary" id="sgQuickBin">📦 중간 보관함 바로 등록</button></div><div class="row"><button type="button" id="sgCabinetMode" class="secondary">① 서랍장 등록</button><button type="button" id="sgBinMode" class="secondary">② 중간 보관함 등록</button></div>
-<p class="hint">① 서랍장 → ② 중간 보관함 → ③ 물품. 기존 장소는 그대로 유지됩니다. 중간 보관함에 물품을 지정할 수 있습니다. QR 조회는 등록된 동일 기기·앱 저장소에서 가능합니다.</p>
-<div id="invForm"><label>📷 QR 촬영 또는 이미지 불러오기</label><div class="row"><button type="button" id="invCameraTop">📷 카메라 QR 인식</button><button type="button" class="secondary" id="invPhotoPick">🖼️ 사진 불러오기</button></div><input id="invQRImport" type="file" accept="image/*"><div id="invQRPreviewPanel" class="panel" hidden><strong>🖼️ 선택한 QR 이미지 미리보기</strong><div class="row" style="align-items:flex-start;flex-wrap:wrap"><img id="invQRPreviewImg" alt="선택한 QR 이미지" style="width:145px;max-width:45%;object-fit:contain;border:1px solid #edd0df;border-radius:10px;background:white"><div style="flex:1;min-width:160px"><p id="invQRPreviewDetails" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.7;margin:4px 0">이미지 분석 중...</p></div></div><button type="button" id="invQRChooseAgain" class="secondary">🔄 다른 QR 이미지 선택</button><p class="hint">QR 이미지와 인식된 물품 정보를 확인한 뒤 아래 등록 / 수정 저장 버튼을 눌러주세요.</p></div><input id="invCapture" type="file" accept="image/*" capture="environment" hidden><div id="invDecoded" class="panel" hidden><strong>🔎 QR 인식 결과</strong><p id="invDecodedText" style="overflow-wrap:anywhere;white-space:pre-wrap"></p><a id="invDecodedLink" href="#" target="_blank" rel="noopener noreferrer" hidden>🔗 웹주소 열기</a></div><p class="hint" id="invQRStatus">새문서 → 물품보관함 QR 생성 → 이미지 저장 → 여기서 선택하세요. QR 인식 라이브러리는 최초 연결이 필요할 수 있습니다.</p><label>📋 QR 인식 문자 붙여넣기 (이미지 인식 실패 시)</label><textarea id="invQRText" placeholder="카메라로 QR을 인식한 뒤 표시된 SG-INVENTORY-V1: 내용을 복사해 붙여넣으세요."></textarea><div class="row"><button type="button" id="invQRTextApply" class="secondary">QR 문자로 자동 입력</button><button type="button" id="invQRReset" class="secondary">🧹 입력 초기화</button></div><p class="hint">네이버 QR 결과 화면을 캡처했다면 사진 앱의 라이브 텍스트로 SG-INVENTORY-V1: 전체 내용을 복사해 붙여넣으세요. URL 주소가 아닌 코드정보를 복사해야 합니다.</p><label>관리번호 (기본값 제공 · 직접 수정 가능)</label><input id="invCode" maxlength="40" autocomplete="off" placeholder="예: SG-0001"><p class="hint">원하는 관리번호로 바꿀 수 있어요. 중복 번호는 저장되지 않습니다.</p><label id="invNameLabel">이름 (서랍장·장소명 / 물품명)</label><input id="invName" placeholder="예: USB-C 케이블"><div id="invItemFields"><label>보관 장소</label><select id="invPlace"><option value="">직접 입력 / 미지정</option></select><label>상세 위치</label><input id="invLocation" placeholder="예: 거실 서랍장 2번째 칸"><label>수량</label><input id="invQty" type="number" min="0" step="1" value="1"><label>메모</label><textarea id="invMemo" placeholder="규격, 용도 등"></textarea><label>사진 (선택)</label><input id="invPhoto" type="file" accept="image/*"><img id="invPhotoPreview" style="display:none;max-width:160px;border-radius:10px" alt="물품 사진"></div><div id="invPlaceFields" hidden><div id="sgParentWrap" hidden><label>상위 서랍장</label><select id="sgParent"><option value="">서랍장 선택</option></select></div><div id="sgCategoryBinControls" hidden><label>중간 보관함 분류</label><input id="sgBinCategory" list="sgBinCategoryHistory" placeholder="예: 전자기기"><datalist id="sgBinCategoryHistory"></datalist><label>분류별 번호 (자동 추천 · 수정 가능)</label><input id="sgBinNumber" type="number" min="1" step="1" placeholder="예: 1"><p class="hint">예: 전자기기 1, 전자기기 2</p></div><label>장소 설명</label><input id="invPlaceNote" placeholder="예: 거실 서랍장 왼쪽 두 번째 칸"></div>
-<div class="row"><button type="button" id="invSave">💾 등록 / 수정 저장</button><button type="button" class="secondary" id="invClear">새로 입력</button></div></div>
-<div id="invList"></div>
-
-<div id="sgLegacyImport" hidden><h2>🔗 장바구니 공통 파일 불러오기</h2><p class="hint">상품별로 물품을 등록합니다. 동일 상품 ID 재가져오기는 건너뛰고, QR은 생성 라이브러리가 준비되면 자동 생성됩니다.</p><input type="file" id="sgLinkQRFile" accept=".json,application/json"><button type="button" id="sgLinkQRImport" class="secondary">공통 파일 검사 · 물품 가져오기</button><p id="sgLinkQRStatus" class="hint">파일을 선택해 주세요.</p></div><h2>📊 엑셀 · 백업</h2><p class="hint">QR 이미지와 등록된 물품 사진이 셀에 포함된 엑셀(XLSX)을 저장해 노트북에서 열고, 화면의 QR을 아이폰 카메라로 촬영하거나 스티커로 인쇄할 수 있어요. 저장 시 인터넷 연결이 필요할 수 있습니다.</p><button type="button" id="invXLSX">📊 QR · 물품 사진 포함 엑셀(XLSX) 저장</button><p class="hint" id="invExcelStatus" role="status"></p><button type="button" id="invCSV" class="secondary">📄 CSV 내보내기 (이미지 제외)</button><button type="button" id="invBackup" class="secondary">📁 물품관리 JSON 백업</button><label>물품관리 백업 복원</label><input id="invRestore" type="file" accept=".json,application/json"><p class="hint">기존 QR 목록과 물품 목록은 서로 별도로 보관됩니다. 복원 전 백업을 권장해요.</p>
-</section><div id="sgQRModal" hidden role="dialog" aria-modal="true" aria-label="QR 이미지 미리보기" style="position:fixed;inset:0;background:#23121ac9;z-index:100;display:flex;align-items:center;justify-content:center;padding:15px"><div style="background:#fff;border-radius:18px;padding:18px;width:min(100%,390px);max-height:90dvh;overflow:auto;text-align:center"><h2 id="sgQRModalTitle">🏷️ QR 미리보기</h2><p id="sgQRModalCode" class="hint"></p><img id="sgQRModalImage" alt="QR 이미지" style="width:240px;max-width:100%;height:auto;background:#fff;padding:8px;border:1px solid #ddd;border-radius:10px"><p class="hint">사진 앱에 저장하려면 아래 공유 메뉴에서 ‘이미지 저장’을 선택하세요. 기기·브라우저에 따라 메뉴가 다를 수 있습니다.</p><button type="button" id="sgQRShare">🖼️ 사진에 저장 · 공유 메뉴</button><button type="button" id="sgQRFile" class="secondary">📁 파일 앱에 저장</button><button type="button" id="sgQRClose" class="secondary">닫기</button></div></div></main>
-<nav aria-label="하단 메뉴"><button data-tab="home" class="active">🏠<div>홈</div></button><button data-tab="create">➕<div>새문서</div></button><button data-tab="edit">✏️<div>편집</div></button><button data-tab="inventory">📦<div>물품관리</div></button></nav>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f4eaff"><title>11. 상근이의 스마트 QR코드 관리</title><link rel="icon" href="./icon.png"><link rel="apple-touch-icon" href="./icon.png">
+<style>
+:root{font:16px/1.5 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',system-ui,sans-serif;color:#34254a;background:#f8f3ff;--ink:#34254a;--accent:#6031a9;--muted:#685d76;--border:#e1d4f3;--surface:#fff}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}main{max-width:850px;margin:auto;padding:clamp(12px,3vw,24px) clamp(10px,3vw,20px) calc(90px + env(safe-area-inset-bottom))}header{margin:0 0 16px}h1,h2,h3,p{margin:0 0 9px}h1{font-size:clamp(23px,5vw,34px);line-height:1.18}h2{font-size:21px}h3{font-size:17px}
+small,.hint{color:var(--muted)}.hint{font-size:.89rem}.panel{border:1px solid var(--border);border-radius:18px;padding:clamp(12px,3vw,20px);margin:12px 0;background:var(--surface)}.row,.tiles{display:flex;flex-wrap:wrap;gap:8px}.row>*{flex:1 1 140px;min-width:0}.tiles>*{flex:1 1 110px}.tile{margin:0;text-align:left}.tile strong{display:block;font-size:22px}
+label{display:block;margin-top:11px;font-weight:650}button,input,select,textarea{font:inherit;color:inherit}input,select,textarea{width:100%;min-width:0;margin:4px 0 0;padding:10px;border:1px solid #c9b7df;border-radius:10px;background:#fff}textarea{min-height:72px;resize:vertical}button{border:1px solid transparent;border-radius:11px;padding:9px 12px;min-height:44px;cursor:pointer;background:#ede2fb;color:#4b2879;font-weight:750;white-space:normal}button.primary,nav button[aria-current=page]{background:var(--accent);color:#fff}button.danger{background:#fce7ee;color:#8b244e}button:disabled{opacity:.53;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #965dff;outline-offset:2px}.actions{margin-top:12px}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;display:flex;gap:4px;justify-content:center;padding:7px 7px calc(7px + env(safe-area-inset-bottom));border-top:1px solid var(--border);background:#fff}nav button{width:min(24%,175px);font-size:14px;padding:8px 2px}
+.status:not(:empty){padding:8px 10px;margin-top:8px;border-radius:10px;background:#efe7ff}.status[data-error=true]{color:#8c2150;background:#fff0f4}.pill{display:inline-block;border-radius:30px;padding:3px 9px;background:#efe7ff;color:#492780;font-weight:700;font-size:.86rem}.path{overflow-wrap:anywhere}.photo{display:block;max-width:min(225px,100%);max-height:185px;object-fit:contain;border-radius:12px;background:#f0e8f9;margin:8px 0}.qr{width:min(245px,100%);height:auto;image-rendering:pixelated;display:block;margin:12px auto}.cardline{border-top:1px solid var(--border);padding:10px 0}.cardline:first-child{border:0}.listbtn{text-align:left;width:100%}.sub{margin:8px 0 0 12px;padding-left:9px;border-left:2px solid #e3d5fb}.workflow{background:#faf6ff}.workflow legend{font-weight:800;padding:0 7px}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px}.find{margin-bottom:12px}
+.door{width:100%;text-align:left;position:relative;isolation:isolate;overflow:hidden;min-height:53px;background:linear-gradient(120deg,#ead8fd,#fff2f7);border:1px solid #d6beed}.door[aria-expanded=true]{border-color:#a373d3}
+.sprout{display:inline-flex;position:absolute;bottom:4px;right:13px;align-items:center;justify-content:center;width:45px;height:40px;border-radius:49%;background:#fff4c9;color:#643d86;box-shadow:0 3px 9px #50268840;font-size:24px;pointer-events:none;animation:sprout .68s cubic-bezier(.18,.86,.28,1.22) both}.sprout::before{content:'🌱';position:absolute;top:-12px;font-size:18px;transform:rotate(-12deg)}.door.pop{padding-right:63px}@keyframes sprout{0%{opacity:0;transform:translateY(40px) scale(.65)}55%{opacity:1;transform:translateY(-6px) scale(1.08)}100%{opacity:1;transform:translateY(0) scale(1)}}@media(prefers-reduced-motion:reduce){.sprout{animation:none}}@media(max-width:360px){nav button{font-size:12px}.row>*{flex-basis:110px}}
+</style></head><body><main>
+<header><p><span class="pill">11 · v2.0.0</span> <small>상근이의 보급창</small></p><h1>스마트 QR코드 관리</h1><p class="hint">서랍장 → 중간보관함 → 물품</p><p id="global" class="status" role="status"></p></header>
+<section id="home"><div class="panel"><h2>보급창 현황</h2><div id="stats" class="tiles"></div><div class="row actions"><button type="button" data-go="create" class="primary">➕ 새로 등록</button><button type="button" data-go="browse">🔎 물품 찾기</button></div></div><p class="hint">이 버전은 빈 목록에서 시작합니다. 구버전 데이터에 손대지 않아요. 물품과 사진은 등록한 브라우저 안에 저장돼요.</p></section>
+<section id="create" hidden>
+<h2>새문서 <small>· 입고 접수</small></h2>
+<form id="cabForm" class="panel workflow"><h3>① 서랍장</h3><label for="cab">서랍장 선택</label><select id="cab"></select><label for="cname">새 서랍장 이름 (선택)</label><input id="cname" placeholder="예: TV 밑 왼쪽 첫 번째 서랍장" maxlength="100"><p class="hint">비워두면 ‘서랍장 1’처럼 순서대로 이름을 붙여요.</p><button id="addCab" type="submit" class="actions">＋ 서랍장 추가</button></form>
+<form id="binForm" class="panel workflow"><h3>② 중간보관함</h3><label for="bin">선택한 서랍장의 보관함</label><select id="bin"></select><label for="bname">새 중간보관함 이름 (선택)</label><input id="bname" placeholder="예: 전자기기" maxlength="100"><button id="addBin" type="submit" class="actions">＋ 중간보관함 추가</button></form>
+<form id="itemForm" class="panel workflow"><h3>③ 물품 등록</h3><p id="draftPath" class="path hint"></p>
+<div class="row"><button type="button" id="take">📷 물건 사진 찍기</button><button type="button" id="pick">🖼️ 사진 보관함에서 선택</button></div><input id="takeFile" accept="image/*" capture="environment" type="file" hidden><input id="pickFile" accept="image/*" type="file" hidden>
+<p class="hint">사진 보관함에도 남기려면 기본 카메라로 먼저 찍은 뒤 여기서 선택하세요.</p><img id="draftPhoto" class="photo" alt="물품 사진" hidden><div id="ocrState" class="status" role="status"></div><details id="ocrMore" hidden><summary>인식된 글자 보기</summary><div id="ocrText"></div></details>
+<label for="iname">물품명</label><input id="iname" required maxlength="120" placeholder="예: 라벨 프린터">
+<div class="pair"><div><label for="model">모델명 (선택)</label><input id="model" maxlength="80" placeholder="예: B21 Pro"></div><div><label for="qty">수량</label><input id="qty" type="number" min="0" step="1" value="1" required></div></div>
+<label for="loc">상세 위치 (선택)</label><input id="loc" maxlength="160" placeholder="예: TV 밑 서랍장 앞쪽"><label for="memo">메모 (선택)</label><textarea id="memo" maxlength="1200"></textarea>
+<button class="primary actions" id="saveItem" type="submit">💾 QR 생성 · 물품 저장</button><p id="createStatus" class="status" role="status"></p></form>
+</section>
+<section id="edit" hidden><h2>편집 <small>· 보급대장 정정</small></h2><div class="panel"><label for="editSearch">저장한 항목 검색</label><input id="editSearch" type="search" placeholder="이름, 위치, 관리번호"><div id="editList"></div></div><form id="editForm" class="panel" hidden></form><p id="editStatus" class="status" role="status"></p></section>
+<section id="browse" hidden><h2>물품관리 <small>· 보급창</small></h2><div id="detail" class="panel" hidden></div><div class="panel find"><div class="row"><button type="button" id="scanCamera">📷 QR 촬영</button><button type="button" id="scanPhoto">🖼️ QR 사진으로 조회</button></div><input id="scanCameraFile" accept="image/*" capture="environment" type="file" hidden><input id="scanPhotoFile" accept="image/*" type="file" hidden>
+<form id="lookupForm"><label for="lookup">관리번호 또는 QR 주소</label><div class="row"><input type="search" id="lookup" placeholder="예: SG-0001"><button type="submit">조회</button></div></form>
+<label for="search">물품명·보관 위치 검색</label><input id="search" type="search" placeholder="예: 라벨 프린터"><p id="browseStatus" class="status" role="status"></p></div><div id="browseTree"></div></section>
+</main><nav aria-label="하단 메뉴"><button type="button" data-tab="home">홈</button><button type="button" data-tab="create">새문서</button><button type="button" data-tab="edit">편집</button><button type="button" data-tab="browse">물품관리</button></nav>
 <script>// QR Code Generator for JavaScript 1.4.4, Copyright (c) 2009 Kazuhiko Arase. MIT License: https://opensource.org/license/mit
-var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(l=4*u+17),e(0,0),e(l-7,0),e(0,l-7),i(),o(),v(t,r),7<=u&&h(t),null==n&&(n=w(u,f,c)),d(n,r)}var u=t,f=y[r],g=null,l=0,n=null,c=[],s={},e=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||l<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||l<=r+n||(g[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},o=function(){for(var t=8;t<l-8;t+=1)null==g[t][6]&&(g[t][6]=t%2==0);for(var r=8;r<l-8;r+=1)null==g[6][r]&&(g[6][r]=r%2==0)},i=function(){for(var t=B.getPatternPosition(u),r=0;r<t.length;r+=1)for(var e=0;e<t.length;e+=1){var n=t[r],o=t[e];if(null==g[n][o])for(var i=-2;i<=2;i+=1)for(var a=-2;a<=2;a+=1)g[n+i][o+a]=-2==i||2==i||-2==a||2==a||0==i&&0==a}},h=function(t){for(var r=B.getBCHTypeNumber(u),e=0;e<18;e+=1){var n=!t&&1==(r>>e&1);g[Math.floor(e/3)][e%3+l-8-3]=n}for(e=0;e<18;e+=1){n=!t&&1==(r>>e&1);g[e%3+l-8-3][Math.floor(e/3)]=n}},v=function(t,r){for(var e=f<<3|r,n=B.getBCHTypeInfo(e),o=0;o<15;o+=1){var i=!t&&1==(n>>o&1);o<6?g[o][8]=i:o<8?g[o+1][8]=i:g[l-15+o][8]=i}for(o=0;o<15;o+=1){i=!t&&1==(n>>o&1);o<8?g[8][l-o-1]=i:o<9?g[8][15-o-1+1]=i:g[8][15-o-1]=i}g[l-8][8]=!t},d=function(t,r){for(var e=-1,n=l-1,o=7,i=0,a=B.getMaskFunction(r),u=l-1;0<u;u-=2)for(6==u&&(u-=1);;){for(var f=0;f<2;f+=1)if(null==g[n][u-f]){var c=!1;i<t.length&&(c=1==(t[i]>>>o&1)),a(n,u-f)&&(c=!c),g[n][u-f]=c,-1==(o-=1)&&(i+=1,o=7)}if((n+=e)<0||l<=n){n-=e,e=-e;break}}},w=function(t,r,e){for(var n=b.getRSBlocks(t,r),o=M(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=C(i[u],l.getLength()-1).mod(l);a[u]=new Array(l.getLength()-1);for(g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=0<=s?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};s.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=x(t);break;case"Alphanumeric":e=m(t);break;case"Byte":e=L(t);break;case"Kanji":e=D(t);break;default:throw"mode:"+r}c.push(e),n=null},s.isDark=function(t,r){if(t<0||l<=t||r<0||l<=r)throw t+","+r;return g[t][r]},s.getModuleCount=function(){return l},s.make=function(){if(u<1){for(var t=1;t<40;t++){for(var r=b.getRSBlocks(t,f),e=M(),n=0;n<c.length;n++){var o=c[n];e.put(o.getMode(),4),e.put(o.getLength(),B.getLengthInBits(o.getMode(),t)),o.write(e)}var i=0;for(n=0;n<r.length;n++)i+=r[n].dataCount;if(e.getLengthInBits()<=8*i)break}u=t}a(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){a(!0,e);var n=B.getLostPoint(s);(0==e||n<t)&&(t=n,r=e)}return r}())},s.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<s.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<s.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=s.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},s.createSvgTag=function(t,r,e,n){var o={};"object"==typeof t&&(t=(o=t).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,f,c=s.getModuleCount()*t+2*r,g="";for(f="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",g+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',g+=o.scalable?"":' width="'+c+'px" height="'+c+'px"',g+=' viewBox="0 0 '+c+" "+c+'" ',g+=' preserveAspectRatio="xMinYMin meet"',g+=n.text||e.text?' role="img" aria-labelledby="'+p([n.id,e.id].join(" ").trim())+'"':"",g+=">",g+=n.text?'<title id="'+p(n.id)+'">'+p(n.text)+"</title>":"",g+=e.text?'<description id="'+p(e.id)+'">'+p(e.text)+"</description>":"",g+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',g+='<path d="',a=0;a<s.getModuleCount();a+=1)for(u=a*t+r,i=0;i<s.getModuleCount();i+=1)s.isDark(a,i)&&(g+="M"+(i*t+r)+","+u+f);return g+='" stroke="transparent" fill="black"/>',g+="</svg>"},s.createDataURL=function(o,t){o=o||2,t=void 0===t?4*o:t;var r=s.getModuleCount()*o+2*t,i=t,a=r-t;return I(r,r,function(t,r){if(i<=t&&t<a&&i<=r&&r<a){var e=Math.floor((t-i)/o),n=Math.floor((r-i)/o);return s.isDark(n,e)?0:1}return 1})},s.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=s.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=s.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=p(e),o+='"'),o+="/>"};var p=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return s.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*s.getModuleCount()+2*t,u=t,f=a-t,c={"██":"█","█ ":"▀"," █":"▄","  ":" "},g={"██":"▀","█ ":"▀"," █":" ","  ":" "},l="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<f&&u<=r&&r<f&&s.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<f&&u<=r+1&&r+1<f&&s.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",l+=t<1&&f<=r+1?g[i]:c[i];l+="\n"}return a%2&&0<t?l.substring(0,l.length-a-1)+Array(1+a).join("▀"):l.substring(0,l.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=s.getModuleCount()*t+2*r,u=r,f=a-r,c=Array(t+1).join("██"),g=Array(t+1).join("  "),l="",h="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),h="",n=0;n<a;n+=1)i=1,u<=n&&n<f&&u<=e&&e<f&&s.isDark(o,Math.floor((n-u)/t))&&(i=0),h+=i?c:g;for(o=0;o<t;o+=1)l+=h+"\n"}return l.substring(0,l.length-1)},s.renderTo2dContext=function(t,r){r=r||2;for(var e=s.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=s.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},s}i.stringToBytes=(i.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,i.createStringToBytes=function(u,f){var i=function(){function t(){var t=r.read();if(-1==t)throw"eof";return t}for(var r=S(u),e=0,n={};;){var o=r.read();if(-1==o)break;var i=t(),a=t()<<8|t();n[String.fromCharCode(o<<8|i)]=a,e+=1}if(e!=f)throw e+" != "+f;return n}(),a="?".charCodeAt(0);return function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);if(n<128)r.push(n);else{var o=i[t.charAt(e)];"number"==typeof o?(255&o)==o?r.push(o):(r.push(o>>>8),r.push(255&o)):r.push(a)}}return r}};var r,t,a=1,u=2,o=4,f=8,y={L:1,M:0,Q:3,H:2},e=0,n=1,c=2,g=3,l=4,h=5,s=6,v=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],(t={}).getBCHTypeInfo=function(t){for(var r=t<<10;0<=d(r)-d(1335);)r^=1335<<d(r)-d(1335);return 21522^(t<<10|r)},t.getBCHTypeNumber=function(t){for(var r=t<<12;0<=d(r)-d(7973);)r^=7973<<d(r)-d(7973);return t<<12|r},t.getPatternPosition=function(t){return r[t-1]},t.getMaskFunction=function(t){switch(t){case e:return function(t,r){return(t+r)%2==0};case n:return function(t,r){return t%2==0};case c:return function(t,r){return r%3==0};case g:return function(t,r){return(t+r)%3==0};case l:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case h:return function(t,r){return t*r%2+t*r%3==0};case s:return function(t,r){return(t*r%2+t*r%3)%2==0};case v:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},t.getErrorCorrectPolynomial=function(t){for(var r=C([1],0),e=0;e<t;e+=1)r=r.multiply(C([1,w.gexp(e)],0));return r},t.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case o:case f:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case o:return 16;case f:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case o:return 16;case f:return 12;default:throw"mode:"+t}}},t.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);5<i&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},t);function d(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r}var w=function(){for(var r=new Array(256),e=new Array(256),t=0;t<8;t+=1)r[t]=1<<t;for(t=8;t<256;t+=1)r[t]=r[t-4]^r[t-5]^r[t-6]^r[t-8];for(t=0;t<255;t+=1)e[r[t]]=t;var n={glog:function(t){if(t<1)throw"glog("+t+")";return e[t]},gexp:function(t){for(;t<0;)t+=255;for(;256<=t;)t-=255;return r[t]}};return n}();function C(n,o){if(void 0===n.length)throw n.length+"/"+o;var r=function(){for(var t=0;t<n.length&&0==n[t];)t+=1;for(var r=new Array(n.length-t+o),e=0;e<n.length-t;e+=1)r[e]=n[e+t];return r}(),i={getAt:function(t){return r[t]},getLength:function(){return r.length},multiply:function(t){for(var r=new Array(i.getLength()+t.getLength()-1),e=0;e<i.getLength();e+=1)for(var n=0;n<t.getLength();n+=1)r[e+n]^=w.gexp(w.glog(i.getAt(e))+w.glog(t.getAt(n)));return C(r,0)},mod:function(t){if(i.getLength()-t.getLength()<0)return i;for(var r=w.glog(i.getAt(0))-w.glog(t.getAt(0)),e=new Array(i.getLength()),n=0;n<i.getLength();n+=1)e[n]=i.getAt(n);for(n=0;n<t.getLength();n+=1)e[n]^=w.gexp(w.glog(t.getAt(n))+r);return C(e,0).mod(t)}};return i}function p(){var e=[],o={writeByte:function(t){e.push(255&t)},writeShort:function(t){o.writeByte(t),o.writeByte(t>>>8)},writeBytes:function(t,r,e){r=r||0,e=e||t.length;for(var n=0;n<e;n+=1)o.writeByte(t[n+r])},writeString:function(t){for(var r=0;r<t.length;r+=1)o.writeByte(t.charCodeAt(r))},toByteArray:function(){return e},toString:function(){var t="";t+="[";for(var r=0;r<e.length;r+=1)0<r&&(t+=","),t+=e[r];return t+="]"}};return o}var k,A,b=(k=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],(A={}).getRSBlocks=function(t,r){var e=function(t,r){switch(r){case y.L:return k[4*(t-1)+0];case y.M:return k[4*(t-1)+1];case y.Q:return k[4*(t-1)+2];case y.H:return k[4*(t-1)+3];default:return}}(t,r);if(void 0===e)throw"bad rs block @ typeNumber:"+t+"/errorCorrectionLevel:"+r;for(var n,o,i=e.length/3,a=[],u=0;u<i;u+=1)for(var f=e[3*u+0],c=e[3*u+1],g=e[3*u+2],l=0;l<f;l+=1)a.push((n=g,o=void 0,(o={}).totalCount=c,o.dataCount=n,o));return a},A),M=function(){var e=[],n=0,o={getBuffer:function(){return e},getAt:function(t){var r=Math.floor(t/8);return 1==(e[r]>>>7-t%8&1)},put:function(t,r){for(var e=0;e<r;e+=1)o.putBit(1==(t>>>r-e-1&1))},getLengthInBits:function(){return n},putBit:function(t){var r=Math.floor(n/8);e.length<=r&&e.push(0),t&&(e[r]|=128>>>n%8),n+=1}};return o},x=function(t){var r=a,n=t,e={getMode:function(){return r},getLength:function(t){return n.length},write:function(t){for(var r=n,e=0;e+2<r.length;)t.put(o(r.substring(e,e+3)),10),e+=3;e<r.length&&(r.length-e==1?t.put(o(r.substring(e,e+1)),4):r.length-e==2&&t.put(o(r.substring(e,e+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return e},m=function(t){var r=u,n=t,e={getMode:function(){return r},getLength:function(t){return n.length},write:function(t){for(var r=n,e=0;e+1<r.length;)t.put(45*o(r.charAt(e))+o(r.charAt(e+1)),11),e+=2;e<r.length&&t.put(o(r.charAt(e)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return e},L=function(t){var r=o,e=i.stringToBytes(t),n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=0;r<e.length;r+=1)t.put(e[r],8)}};return n},D=function(t){var r=f,e=i.stringToBytesFuncs.SJIS;if(!e)throw"sjis not supported.";!function(){var t=e("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=e(t),n={getMode:function(){return r},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return n},S=function(t){var e=t,n=0,o=0,i=0,r={read:function(){for(;i<8;){if(n>=e.length){if(0==i)return-1;throw"unexpected end of file./"+i}var t=e.charAt(n);if(n+=1,"="==t)return i=0,-1;t.match(/^\s$/)||(o=o<<6|a(t.charCodeAt(0)),i+=6)}var r=o>>>i-8&255;return i-=8,r}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return r},I=function(t,r,e){for(var n=function(t,r){var n=t,o=r,l=new Array(t*r),e={setPixel:function(t,r,e){l[r*n+t]=e},write:function(t){t.writeString("GIF87a"),t.writeShort(n),t.writeShort(o),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(n),t.writeShort(o),t.writeByte(0);var r=i(2);t.writeByte(2);for(var e=0;255<r.length-e;)t.writeByte(255),t.writeBytes(r,e,255),e+=255;t.writeByte(r.length-e),t.writeBytes(r,e,r.length-e),t.writeByte(0),t.writeString(";")}},i=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,o=h(),i=0;i<r;i+=1)o.add(String.fromCharCode(i));o.add(String.fromCharCode(r)),o.add(String.fromCharCode(e));var a=p(),u=function(t){var e=t,n=0,o=0,r={write:function(t,r){if(t>>>r!=0)throw"length over";for(;8<=n+r;)e.writeByte(255&(t<<n|o)),r-=8-n,t>>>=8-n,n=o=0;o|=t<<n,n+=r},flush:function(){0<n&&e.writeByte(o)}};return r}(a);u.write(r,n);var f=0,c=String.fromCharCode(l[f]);for(f+=1;f<l.length;){var g=String.fromCharCode(l[f]);f+=1,o.contains(c+g)?c+=g:(u.write(o.indexOf(c),n),o.size()<4095&&(o.size()==1<<n&&(n+=1),o.add(c+g)),c=g)}return u.write(o.indexOf(c),n),u.write(e,n),u.flush(),a.toByteArray()},h=function(){var r={},e=0,n={add:function(t){if(n.contains(t))throw"dup key:"+t;r[t]=e,e+=1},size:function(){return e},indexOf:function(t){return r[t]},contains:function(t){return void 0!==r[t]}};return n};return e}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=p();n.write(a);for(var u=function(){function e(t){a+=String.fromCharCode(r(63&t))}var n=0,o=0,i=0,a="",t={},r=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return t.writeByte=function(t){for(n=n<<8|255&t,o+=8,i+=1;6<=o;)e(n>>>o-6),o-=6},t.flush=function(){if(0<o&&(e(n<<6-o),o=n=0),i%3!=0)for(var t=3-i%3,r=0;r<t;r+=1)a+="="},t.toString=function(){return a},t}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return i}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||57344<=n?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});</script><script>/* jsQR 1.4.0 · Apache License 2.0
+var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(l=4*u+17),e(0,0),e(l-7,0),e(0,l-7),i(),o(),v(t,r),7<=u&&h(t),null==n&&(n=w(u,f,c)),d(n,r)}var u=t,f=y[r],g=null,l=0,n=null,c=[],s={},e=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||l<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||l<=r+n||(g[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},o=function(){for(var t=8;t<l-8;t+=1)null==g[t][6]&&(g[t][6]=t%2==0);for(var r=8;r<l-8;r+=1)null==g[6][r]&&(g[6][r]=r%2==0)},i=function(){for(var t=B.getPatternPosition(u),r=0;r<t.length;r+=1)for(var e=0;e<t.length;e+=1){var n=t[r],o=t[e];if(null==g[n][o])for(var i=-2;i<=2;i+=1)for(var a=-2;a<=2;a+=1)g[n+i][o+a]=-2==i||2==i||-2==a||2==a||0==i&&0==a}},h=function(t){for(var r=B.getBCHTypeNumber(u),e=0;e<18;e+=1){var n=!t&&1==(r>>e&1);g[Math.floor(e/3)][e%3+l-8-3]=n}for(e=0;e<18;e+=1){n=!t&&1==(r>>e&1);g[e%3+l-8-3][Math.floor(e/3)]=n}},v=function(t,r){for(var e=f<<3|r,n=B.getBCHTypeInfo(e),o=0;o<15;o+=1){var i=!t&&1==(n>>o&1);o<6?g[o][8]=i:o<8?g[o+1][8]=i:g[l-15+o][8]=i}for(o=0;o<15;o+=1){i=!t&&1==(n>>o&1);o<8?g[8][l-o-1]=i:o<9?g[8][15-o-1+1]=i:g[8][15-o-1]=i}g[l-8][8]=!t},d=function(t,r){for(var e=-1,n=l-1,o=7,i=0,a=B.getMaskFunction(r),u=l-1;0<u;u-=2)for(6==u&&(u-=1);;){for(var f=0;f<2;f+=1)if(null==g[n][u-f]){var c=!1;i<t.length&&(c=1==(t[i]>>>o&1)),a(n,u-f)&&(c=!c),g[n][u-f]=c,-1==(o-=1)&&(i+=1,o=7)}if((n+=e)<0||l<=n){n-=e,e=-e;break}}},w=function(t,r,e){for(var n=b.getRSBlocks(t,r),o=M(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=C(i[u],l.getLength()-1).mod(l);a[u]=new Array(l.getLength()-1);for(g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=0<=s?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};s.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=x(t);break;case"Alphanumeric":e=m(t);break;case"Byte":e=L(t);break;case"Kanji":e=D(t);break;default:throw"mode:"+r}c.push(e),n=null},s.isDark=function(t,r){if(t<0||l<=t||r<0||l<=r)throw t+","+r;return g[t][r]},s.getModuleCount=function(){return l},s.make=function(){if(u<1){for(var t=1;t<40;t++){for(var r=b.getRSBlocks(t,f),e=M(),n=0;n<c.length;n++){var o=c[n];e.put(o.getMode(),4),e.put(o.getLength(),B.getLengthInBits(o.getMode(),t)),o.write(e)}var i=0;for(n=0;n<r.length;n++)i+=r[n].dataCount;if(e.getLengthInBits()<=8*i)break}u=t}a(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){a(!0,e);var n=B.getLostPoint(s);(0==e||n<t)&&(t=n,r=e)}return r}())},s.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<s.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<s.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=s.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},s.createSvgTag=function(t,r,e,n){var o={};"object"==typeof t&&(t=(o=t).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,f,c=s.getModuleCount()*t+2*r,g="";for(f="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",g+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',g+=o.scalable?"":' width="'+c+'px" height="'+c+'px"',g+=' viewBox="0 0 '+c+" "+c+'" ',g+=' preserveAspectRatio="xMinYMin meet"',g+=n.text||e.text?' role="img" aria-labelledby="'+p([n.id,e.id].join(" ").trim())+'"':"",g+=">",g+=n.text?'<title id="'+p(n.id)+'">'+p(n.text)+"</title>":"",g+=e.text?'<description id="'+p(e.id)+'">'+p(e.text)+"</description>":"",g+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',g+='<path d="',a=0;a<s.getModuleCount();a+=1)for(u=a*t+r,i=0;i<s.getModuleCount();i+=1)s.isDark(a,i)&&(g+="M"+(i*t+r)+","+u+f);return g+='" stroke="transparent" fill="black"/>',g+="</svg>"},s.createDataURL=function(o,t){o=o||2,t=void 0===t?4*o:t;var r=s.getModuleCount()*o+2*t,i=t,a=r-t;return I(r,r,function(t,r){if(i<=t&&t<a&&i<=r&&r<a){var e=Math.floor((t-i)/o),n=Math.floor((r-i)/o);return s.isDark(n,e)?0:1}return 1})},s.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=s.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=s.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=p(e),o+='"'),o+="/>"};var p=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return s.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*s.getModuleCount()+2*t,u=t,f=a-t,c={"██":"█","█ ":"▀"," █":"▄","  ":" "},g={"██":"▀","█ ":"▀"," █":" ","  ":" "},l="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<f&&u<=r&&r<f&&s.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<f&&u<=r+1&&r+1<f&&s.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",l+=t<1&&f<=r+1?g[i]:c[i];l+="\n"}return a%2&&0<t?l.substring(0,l.length-a-1)+Array(1+a).join("▀"):l.substring(0,l.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=s.getModuleCount()*t+2*r,u=r,f=a-r,c=Array(t+1).join("██"),g=Array(t+1).join("  "),l="",h="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),h="",n=0;n<a;n+=1)i=1,u<=n&&n<f&&u<=e&&e<f&&s.isDark(o,Math.floor((n-u)/t))&&(i=0),h+=i?c:g;for(o=0;o<t;o+=1)l+=h+"\n"}return l.substring(0,l.length-1)},s.renderTo2dContext=function(t,r){r=r||2;for(var e=s.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=s.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},s}i.stringToBytes=(i.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,i.createStringToBytes=function(u,f){var i=function(){function t(){var t=r.read();if(-1==t)throw"eof";return t}for(var r=S(u),e=0,n={};;){var o=r.read();if(-1==o)break;var i=t(),a=t()<<8|t();n[String.fromCharCode(o<<8|i)]=a,e+=1}if(e!=f)throw e+" != "+f;return n}(),a="?".charCodeAt(0);return function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);if(n<128)r.push(n);else{var o=i[t.charAt(e)];"number"==typeof o?(255&o)==o?r.push(o):(r.push(o>>>8),r.push(255&o)):r.push(a)}}return r}};var r,t,a=1,u=2,o=4,f=8,y={L:1,M:0,Q:3,H:2},e=0,n=1,c=2,g=3,l=4,h=5,s=6,v=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],(t={}).getBCHTypeInfo=function(t){for(var r=t<<10;0<=d(r)-d(1335);)r^=1335<<d(r)-d(1335);return 21522^(t<<10|r)},t.getBCHTypeNumber=function(t){for(var r=t<<12;0<=d(r)-d(7973);)r^=7973<<d(r)-d(7973);return t<<12|r},t.getPatternPosition=function(t){return r[t-1]},t.getMaskFunction=function(t){switch(t){case e:return function(t,r){return(t+r)%2==0};case n:return function(t,r){return t%2==0};case c:return function(t,r){return r%3==0};case g:return function(t,r){return(t+r)%3==0};case l:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case h:return function(t,r){return t*r%2+t*r%3==0};case s:return function(t,r){return(t*r%2+t*r%3)%2==0};case v:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},t.getErrorCorrectPolynomial=function(t){for(var r=C([1],0),e=0;e<t;e+=1)r=r.multiply(C([1,w.gexp(e)],0));return r},t.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case o:case f:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case o:return 16;case f:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case o:return 16;case f:return 12;default:throw"mode:"+t}}},t.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);5<i&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},t);function d(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r}var w=function(){for(var r=new Array(256),e=new Array(256),t=0;t<8;t+=1)r[t]=1<<t;for(t=8;t<256;t+=1)r[t]=r[t-4]^r[t-5]^r[t-6]^r[t-8];for(t=0;t<255;t+=1)e[r[t]]=t;var n={glog:function(t){if(t<1)throw"glog("+t+")";return e[t]},gexp:function(t){for(;t<0;)t+=255;for(;256<=t;)t-=255;return r[t]}};return n}();function C(n,o){if(void 0===n.length)throw n.length+"/"+o;var r=function(){for(var t=0;t<n.length&&0==n[t];)t+=1;for(var r=new Array(n.length-t+o),e=0;e<n.length-t;e+=1)r[e]=n[e+t];return r}(),i={getAt:function(t){return r[t]},getLength:function(){return r.length},multiply:function(t){for(var r=new Array(i.getLength()+t.getLength()-1),e=0;e<i.getLength();e+=1)for(var n=0;n<t.getLength();n+=1)r[e+n]^=w.gexp(w.glog(i.getAt(e))+w.glog(t.getAt(n)));return C(r,0)},mod:function(t){if(i.getLength()-t.getLength()<0)return i;for(var r=w.glog(i.getAt(0))-w.glog(t.getAt(0)),e=new Array(i.getLength()),n=0;n<i.getLength();n+=1)e[n]=i.getAt(n);for(n=0;n<t.getLength();n+=1)e[n]^=w.gexp(w.glog(t.getAt(n))+r);return C(e,0).mod(t)}};return i}function p(){var e=[],o={writeByte:function(t){e.push(255&t)},writeShort:function(t){o.writeByte(t),o.writeByte(t>>>8)},writeBytes:function(t,r,e){r=r||0,e=e||t.length;for(var n=0;n<e;n+=1)o.writeByte(t[n+r])},writeString:function(t){for(var r=0;r<t.length;r+=1)o.writeByte(t.charCodeAt(r))},toByteArray:function(){return e},toString:function(){var t="";t+="[";for(var r=0;r<e.length;r+=1)0<r&&(t+=","),t+=e[r];return t+="]"}};return o}var k,A,b=(k=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],(A={}).getRSBlocks=function(t,r){var e=function(t,r){switch(r){case y.L:return k[4*(t-1)+0];case y.M:return k[4*(t-1)+1];case y.Q:return k[4*(t-1)+2];case y.H:return k[4*(t-1)+3];default:return}}(t,r);if(void 0===e)throw"bad rs block @ typeNumber:"+t+"/errorCorrectionLevel:"+r;for(var n,o,i=e.length/3,a=[],u=0;u<i;u+=1)for(var f=e[3*u+0],c=e[3*u+1],g=e[3*u+2],l=0;l<f;l+=1)a.push((n=g,o=void 0,(o={}).totalCount=c,o.dataCount=n,o));return a},A),M=function(){var e=[],n=0,o={getBuffer:function(){return e},getAt:function(t){var r=Math.floor(t/8);return 1==(e[r]>>>7-t%8&1)},put:function(t,r){for(var e=0;e<r;e+=1)o.putBit(1==(t>>>r-e-1&1))},getLengthInBits:function(){return n},putBit:function(t){var r=Math.floor(n/8);e.length<=r&&e.push(0),t&&(e[r]|=128>>>n%8),n+=1}};return o},x=function(t){var r=a,n=t,e={getMode:function(){return r},getLength:function(t){return n.length},write:function(t){for(var r=n,e=0;e+2<r.length;)t.put(o(r.substring(e,e+3)),10),e+=3;e<r.length&&(r.length-e==1?t.put(o(r.substring(e,e+1)),4):r.length-e==2&&t.put(o(r.substring(e,e+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return e},m=function(t){var r=u,n=t,e={getMode:function(){return r},getLength:function(t){return n.length},write:function(t){for(var r=n,e=0;e+1<r.length;)t.put(45*o(r.charAt(e))+o(r.charAt(e+1)),11),e+=2;e<r.length&&t.put(o(r.charAt(e)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return e},L=function(t){var r=o,e=i.stringToBytes(t),n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=0;r<e.length;r+=1)t.put(e[r],8)}};return n},D=function(t){var r=f,e=i.stringToBytesFuncs.SJIS;if(!e)throw"sjis not supported.";!function(){var t=e("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=e(t),n={getMode:function(){return r},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return n},S=function(t){var e=t,n=0,o=0,i=0,r={read:function(){for(;i<8;){if(n>=e.length){if(0==i)return-1;throw"unexpected end of file./"+i}var t=e.charAt(n);if(n+=1,"="==t)return i=0,-1;t.match(/^\s$/)||(o=o<<6|a(t.charCodeAt(0)),i+=6)}var r=o>>>i-8&255;return i-=8,r}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return r},I=function(t,r,e){for(var n=function(t,r){var n=t,o=r,l=new Array(t*r),e={setPixel:function(t,r,e){l[r*n+t]=e},write:function(t){t.writeString("GIF87a"),t.writeShort(n),t.writeShort(o),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(n),t.writeShort(o),t.writeByte(0);var r=i(2);t.writeByte(2);for(var e=0;255<r.length-e;)t.writeByte(255),t.writeBytes(r,e,255),e+=255;t.writeByte(r.length-e),t.writeBytes(r,e,r.length-e),t.writeByte(0),t.writeString(";")}},i=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,o=h(),i=0;i<r;i+=1)o.add(String.fromCharCode(i));o.add(String.fromCharCode(r)),o.add(String.fromCharCode(e));var a=p(),u=function(t){var e=t,n=0,o=0,r={write:function(t,r){if(t>>>r!=0)throw"length over";for(;8<=n+r;)e.writeByte(255&(t<<n|o)),r-=8-n,t>>>=8-n,n=o=0;o|=t<<n,n+=r},flush:function(){0<n&&e.writeByte(o)}};return r}(a);u.write(r,n);var f=0,c=String.fromCharCode(l[f]);for(f+=1;f<l.length;){var g=String.fromCharCode(l[f]);f+=1,o.contains(c+g)?c+=g:(u.write(o.indexOf(c),n),o.size()<4095&&(o.size()==1<<n&&(n+=1),o.add(c+g)),c=g)}return u.write(o.indexOf(c),n),u.write(e,n),u.flush(),a.toByteArray()},h=function(){var r={},e=0,n={add:function(t){if(n.contains(t))throw"dup key:"+t;r[t]=e,e+=1},size:function(){return e},indexOf:function(t){return r[t]},contains:function(t){return void 0!==r[t]}};return n};return e}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=p();n.write(a);for(var u=function(){function e(t){a+=String.fromCharCode(r(63&t))}var n=0,o=0,i=0,a="",t={},r=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return t.writeByte=function(t){for(n=n<<8|255&t,o+=8,i+=1;6<=o;)e(n>>>o-6),o-=6},t.flush=function(){if(0<o&&(e(n<<6-o),o=n=0),i%3!=0)for(var t=3-i%3,r=0;r<t;r+=1)a+="="},t.toString=function(){return a},t}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return i}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||57344<=n?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});</script>
+<script>/* jsQR 1.4.0 · Apache License 2.0
                                  Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/
@@ -10345,799 +10336,296 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 
 /***/ })
 /******/ ])["default"];
-});</script><script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script><script>
-(()=>{'use strict';const KEY='smart-qr-generator-v1', $=id=>document.getElementById(id);let items=[],editing=null,currentType='text',lastPayload='',lastImage='',createPhotoData='';try{const data=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(data))items=data}catch(e){}$('naverScan').onclick=()=>{window.location.href='https://m.naver.com/'};const types=[['text','📝 텍스트'],['url','🔗 웹주소'],['phone','📞 전화'],['email','✉️ 이메일'],['wifi','📶 와이파이'],['contact','👤 연락처'],['inventory','📦 물품보관함']];const definitions={text:[['details','QR 내용','textarea']],url:[['details','웹주소 (https://...)','url']],phone:[['details','전화번호','tel']],email:[['details','이메일 주소','email'],['subject','메일 제목','text'],['body','메일 본문','textarea']],wifi:[['ssid','와이파이 이름(SSID)','text'],['password','와이파이 비밀번호','text'],['security','보안 방식','select']],contact:[['person','이름','text'],['phone','전화번호','tel'],['email','이메일','email'],['company','회사/소속','text']],inventory:[['itemName','물품명','text'],['storage','보관 장소','text'],['location','상세 위치','text'],['qty','수량','number'],['memo','메모','textarea']]};const labels=Object.fromEntries(types);function show(tab){if((tab==='edit'||tab==='inventory')&&window.__sgRefreshInventory)window.__sgRefreshInventory();for(const t of ['home','create','edit','inventory'])$(t).hidden=t!==tab;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));render();window.scrollTo(0,0)}document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(b.dataset.tab==='create'){reset();setType('inventory')}show(b.dataset.tab)});function invalidateQR(){lastPayload='';lastImage='';$('qrPreview').replaceChildren();$('download').disabled=true}
-$('create').addEventListener('input',e=>{if(e.target.matches('#fields input,#fields textarea,#fields select,#name'))invalidateQR()});
-function setType(t){invalidateQR();currentType=t;$('name').hidden=t==='inventory';document.querySelector('label[for="name"]').hidden=t==='inventory';$('save').textContent=t==='inventory'?'💾 물품과 QR 저장':'💾 목록에 저장';$('download').textContent=t==='inventory'?'🖼️ 저장한 QR 이미지 내보내기':'🖼️ QR 이미지 저장';$('createPhotoBox').hidden=t!=='inventory';$('types').innerHTML='';types.forEach(([id,label])=>{const b=document.createElement('button');b.textContent=label;b.className=id===t?'active':'secondary';b.onclick=()=>setType(id);$('types').append(b)});$('fields').innerHTML='';definitions[t].forEach(([id,label,kind])=>{const lab=document.createElement('label');lab.htmlFor='f_'+id;lab.textContent=label;let field;if(kind==='textarea')field=document.createElement('textarea');else if(kind==='select'){field=document.createElement('select');[['WPA','WPA/WPA2'],['WEP','WEP'],['nopass','암호 없음']].forEach(([value,text])=>field.add(new Option(text,value)))}else{field=document.createElement('input');field.type=kind}field.id='f_'+id;field.placeholder=label;field.oninput=invalidate;field.onchange=invalidate;$('fields').append(lab,field)});invalidate()}function invalidate(){lastPayload='';lastImage='';$('qrPreview').innerHTML='';$('download').disabled=true;$('status').textContent=''}function values(){const obj={};definitions[currentType].forEach(([id])=>obj[id]=$('f_'+id).value.trim());return obj}function populateStorageChoices(){
-  const field=$('f_storage');if(!field)return;
-  const node=document.createElement('select');node.id='sgStorageChoices';node.setAttribute('aria-label','등록된 보관함 선택');
-  node.add(new Option('기존 보관함 선택 또는 아래에 직접 입력',''));
-  try{const d=JSON.parse(localStorage.getItem('smart-qr-inventory-v1')||'{}');(d.places||[]).forEach(p=>node.add(new Option(p.name+' · '+p.code,p.code)))}catch(_){}
-  node.onchange=()=>{if(node.value){field.value=node.value;invalidateQR()}};
-  field.before(node);field.placeholder='예: TV 밑';const detail=$('f_location');if(detail)detail.placeholder='예: 서랍장 3개 중 왼쪽 첫 번째';
-}
-new MutationObserver(()=>{if(currentType==='inventory'&&!$('sgStorageChoices'))populateStorageChoices()}).observe($('fields'),{childList:true});
-function payload(){const v=values(),required=(id)=>{if(!v[id])throw Error('필수 항목을 입력해 주세요: '+id);return v[id]};if(currentType==='inventory'){required('itemName');const code=window.__sgNextInventoryCode?.(editing)||'SG-0001';return window.__sgItemURL?.(code)||code;}if(currentType==='text')return required('details');if(currentType==='url'){let s=required('details');if(!/^https?:\/\//i.test(s))s='https://'+s;try{new URL(s)}catch(e){throw Error('올바른 웹주소를 입력해 주세요')}return s}if(currentType==='phone')return 'tel:'+required('details');if(currentType==='email')return 'mailto:'+required('details')+'?subject='+encodeURIComponent(v.subject)+'&body='+encodeURIComponent(v.body);if(currentType==='wifi'){const esc=s=>s.replace(/([\\;,:" ])/g,'\\$1');return 'WIFI:T:'+v.security+';S:'+esc(required('ssid'))+';P:'+esc(v.password)+';;'}if(currentType==='contact'){return ['BEGIN:VCARD','VERSION:3.0','FN:'+required('person'),'TEL:'+v.phone,'EMAIL:'+v.email,'ORG:'+v.company,'END:VCARD'].join('\n')}return ''}function qrCanvasPNG(qr){const count=qr.getModuleCount(),unit=7,quiet=4;const c=document.createElement('canvas');c.width=c.height=(count+quiet*2)*unit;const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#000';for(let y=0;y<count;y++)for(let x=0;x<count;x++)if(qr.isDark(y,x))ctx.fillRect((x+quiet)*unit,(y+quiet)*unit,unit,unit);return c.toDataURL('image/png')}
-function generate(){try{const s=payload();if(typeof qrcode==='undefined')throw Error('QR 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');const qr=qrcode(0,'M');if(qrcode.stringToBytesFuncs&&qrcode.stringToBytesFuncs['UTF-8'])qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];qr.addData(s,'Byte');qr.make();const data=qrCanvasPNG(qr);$('qrPreview').innerHTML='';const img=document.createElement('img');img.src=data;img.alt='생성된 QR코드';$('qrPreview').append(img);lastPayload=s;lastImage=data;$('download').disabled=currentType==='inventory';$('status').textContent='QR 생성 완료 · 카메라로 인식 테스트해 보세요.';return s}catch(e){lastPayload='';lastImage='';$('download').disabled=true;$('status').textContent='⚠️ '+e.message;return null}}$('generate').onclick=generate;function reset(){editing=null;createPhotoData='';$('createPhoto').value='';$('createPhotoPreview').style.display='none';$('createPhotoPreview').removeAttribute('src');window.__sgResetOCR?.();$('name').value='';$('formTitle').textContent='➕ 새 QR코드';setType('text')}$('reset').onclick=reset;function downloadBlob(blob,filename){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}function qrPNG(){return lastImage||''}async function saveFile(blob,name){if(window.showSaveFilePicker){try{const h=await window.showSaveFilePicker({suggestedName:name,types:[{description:name.endsWith('.xlsx')?'Excel 통합 문서':name.endsWith('.csv')?'CSV 파일':name.endsWith('.png')?'PNG 이미지':'JSON 백업',accept:name.endsWith('.xlsx')?{'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':['.xlsx']}:name.endsWith('.csv')?{'text/csv':['.csv']}:name.endsWith('.png')?{'image/png':['.png']}:{'application/json':['.json']}}]});const w=await h.createWritable();await w.write(blob);await w.close();alert('선택한 위치에 저장했습니다.');return}catch(e){if(e.name==='AbortError')return}}if(navigator.canShare&&navigator.share){const f=new File([blob],name,{type:blob.type});try{if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e.name==='AbortError')return}}downloadBlob(blob,name);alert('다운로드가 시작됩니다. iPhone에서는 파일 앱의 다운로드 폴더에서 이동할 수 있습니다.')}function dataBlob(data){const a=data.split(','),mime=(a[0].match(/data:(.*?);/)||[])[1]||'image/png',bin=atob(a[1]),buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);return new Blob([buf],{type:mime})}async function attachCreatePhoto(f){if(!f)return;try{const url=URL.createObjectURL(f);try{const im=new Image();await new Promise((ok,fail)=>{im.onload=ok;im.onerror=fail;im.src=url});const c=document.createElement('canvas'),scale=Math.min(1,900/Math.max(im.naturalWidth,im.naturalHeight));c.width=Math.max(1,Math.round(im.naturalWidth*scale));c.height=Math.max(1,Math.round(im.naturalHeight*scale));c.getContext('2d').drawImage(im,0,0,c.width,c.height);createPhotoData=c.toDataURL('image/jpeg',.72);$('createPhotoPreview').src=createPhotoData;$('createPhotoPreview').style.display='block'}finally{URL.revokeObjectURL(url)}}catch(e){createPhotoData='';$('createPhotoPreview').style.display='none';throw Error('물품 사진을 불러오지 못했습니다')}}$('createPhoto').onchange=()=>attachCreatePhoto($('createPhoto').files?.[0]).catch(e=>alert(e.message));window.__sgAttachCreatePhoto=attachCreatePhoto;
-$('download').onclick=async()=>{if(currentType==='inventory')return;if(!lastPayload&&!generate())return;const data=qrPNG();if(!data)return alert('QR 이미지를 생성할 수 없습니다');await saveFile(dataBlob(data),($('name').value.trim()||'QR코드').replace(/[\/:*?"<>|]/g,'_')+'.png')};function persist(next){localStorage.setItem(KEY,JSON.stringify(next));items=next}window.__sgReloadQRList=()=>{const fresh=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(fresh))throw Error('QR 목록 형식 오류');items=fresh;render()};function itemType(x){return x.type||'text'}$('save').onclick=()=>{const v=values();
- if(currentType==='inventory'){
-  const name=String(v.itemName||'').trim();if(!name)return alert('물품명을 입력해 주세요.');
-  if(!generate())return;
-  const done=window.__sgSaveFromCreate(v,createPhotoData,lastPayload,lastImage);
-  if(!done)return;reset();showItemAfterSave(done);return;
- }
- const name=$('name').value.trim();if(!name)return alert('QR코드 제목을 입력해 주세요');const p=payloadSafe();if(!p)return;
- const old=items.find(x=>String(x.id)===String(editing)),id=editing??('qr-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)),now=new Date().toISOString();
- const item={...(old||{}),id,name,type:currentType,fields:v,details:p,createdAt:old?.createdAt||now,updatedAt:now};
- try{persist(editing!=null?items.map(x=>String(x.id)===String(editing)?item:x):[item,...items]);reset();show('home');alert('QR 저장 완료')}catch(e){alert('저장 공간이 부족하거나 저장이 차단되어 있습니다.')}
-};function showItemAfterSave(c){window.__sgOpenItemFromQR(c,true)}
-function payloadSafe(){try{return payload()}catch(e){alert(e.message);return null}}function editItem(x){editing=x.id;$('name').value=x.name||'';$('formTitle').textContent='✏️ QR 수정';setType(itemType(x));const vals=x.fields||{details:x.details||''};definitions[currentType].forEach(([id])=>{if($('f_'+id))$('f_'+id).value=vals[id]??''});if(currentType==='inventory'){createPhotoData=x.photo||'';if(createPhotoData){$('createPhotoPreview').src=createPhotoData;$('createPhotoPreview').style.display='block'}else $('createPhotoPreview').style.display='none'}if(currentType==='inventory'&&window.__sgFindInventory){const match=window.__sgFindInventory(vals);if(match){$('f_qty').value=String(match.qty??1);$('f_storage').value=match.storage;$('f_location').value=match.location; $('status').textContent='물품보관함 최신 정보(수량 포함)를 불러왔어요. 저장하면 QR 정보에도 반영됩니다.';}}show('create')}function makeItem(x,editable){const d=document.createElement('div');d.className='item';const strong=document.createElement('strong');strong.textContent=x.name||'제목 없음';d.append(strong);const badge=document.createElement('span');badge.className='tag';badge.style.marginLeft='8px';badge.textContent=labels[itemType(x)]||'기존 QR';d.append(badge);const p=document.createElement('p');p.className='hint';p.textContent=(x.details||'').slice(0,180);d.append(p);const buttons=document.createElement('div');buttons.className='row';const open=document.createElement('button');open.textContent=editable?'수정':'QR 보기';open.onclick=()=>x.type==='inventory'&&x.inventoryCode?(editable?window.__sgEditInventoryByCode(x.inventoryCode):window.__sgStickerByCode(x.inventoryCode)):(editable?editItem(x):viewItem(x));buttons.append(open);if(editable){const del=document.createElement('button');del.className='secondary';del.textContent='삭제';del.onclick=()=>{if(!confirm('이 QR을 삭제할까요?'))return;try{persist(items.filter(z=>String(z.id)!==String(x.id)));render()}catch(e){alert('삭제 저장 실패')}};buttons.append(del)}d.append(buttons);return d}function viewItem(x){editItem(x);generate()}function render(){const general=items.filter(x=>x.type!=='inventory');const q=$('search').value.toLowerCase(),eq=$('editSearch').value.toLowerCase();const sr=$('homeSearchResult');sr.innerHTML='';if(q.trim()){const matched=general.filter(x=>((x.name||'')+' '+(x.details||'')).toLowerCase().includes(q));const h=document.createElement('p');h.className='hint';h.textContent='🔎 검색결과 '+matched.length+'개';sr.append(h);matched.forEach(x=>sr.append(makeItem(x,false)));if(!matched.length){const p=document.createElement('p');p.className='hint';p.textContent='검색 결과가 없어요.';sr.append(p)}}$('count').textContent='일반 QR '+general.length+'개';$('editCount').textContent='일반 QR '+general.length+'개 · 아래에는 저장된 물품 목록이 표시됩니다.';for(const [target,filter,editable] of [['list','',false],['editList',eq,true]]){const el=$(target);el.innerHTML='';const found=general.filter(x=>((x.name||'')+' '+(x.details||'')).toLowerCase().includes(filter));if(!found.length){const p=document.createElement('p');p.className='empty';p.textContent='저장된 QR코드가 없어요.';el.append(p)}found.forEach(x=>el.append(makeItem(x,editable)))}}$('search').oninput=render;$('editSearch').oninput=()=>{render();if(!$('edit').hidden)window.__sgRefreshInventory?.()};$('backup').onclick=async()=>await saveFile(new Blob([JSON.stringify(items,null,2)],{type:'application/json'}),'smart-qr-generator-backup.json');$('restore').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data)||!data.every(x=>x&&typeof x==='object'&&'id'in x))throw Error('올바른 QR 백업 목록이 아닙니다');if(confirm('현재 QR 목록을 백업 내용으로 교체할까요?')){persist(data);render();alert('복원 완료')}}catch(err){alert('복원 실패: '+err.message)}finally{e.target.value=''}};function initInventory(){
-const IK='smart-qr-inventory-v1';let db={items:[],places:[],seqItem:0,seqPlace:0},mode='item',selected=null,photo='',stream=null,scanTimer=null;
-try{const raw=JSON.parse(localStorage.getItem(IK)||'null');if(raw&&Array.isArray(raw.items)&&Array.isArray(raw.places))db={...db,...raw}}catch(e){}
-const el=id=>$(id);const code=(prefix,n)=>prefix+'-'+String(n).padStart(4,'0');const next=()=>{const prefix=mode==='item'?'SG':'LOC';let n=(mode==='item'?db.seqItem:db.seqPlace)+1;while([...db.items,...db.places].some(x=>x.code===code(prefix,n)))n++;return code(prefix,n)};
-function store(){localStorage.setItem(IK,JSON.stringify(db))}
-
-el('sgLinkQRImport').onclick=async()=>{
- const input=el('sgLinkQRFile'),status=el('sgLinkQRStatus');
- if(!input.files?.[0])return alert('공통 JSON 파일을 선택해 주세요.');
- try{
-  const data=JSON.parse(await input.files[0].text());
-  if(data.format!=='sanggeun.smart_link'||data.version!=='1.0'||!Array.isArray(data.purchases))throw Error('공통 연동 파일 v1.0이 아닙니다.');
-  const pending=[];let skipped=0;
-  for(const p of data.purchases){
-   if(!p.purchase_id||!Array.isArray(p.items))throw Error('주문 정보가 누락되었습니다.');
-   for(const x of p.items){
-    if(x.register_as_asset===false)continue;
-    if(!x.item_id||!String(x.name||'').trim()||!Number.isInteger(Number(x.quantity))||Number(x.quantity)<1)throw Error('상품 정보가 잘못되었습니다.');
-    const source='smart_link:'+p.purchase_id+':'+x.item_id;
-    if(db.items.some(y=>y.sgLinkId===source)||pending.some(y=>y.sgLinkId===source)){skipped++;continue;}
-    pending.push({source,x,p});
-   }
-  }
-  if(!pending.length){status.textContent='새 물품 없음 · 중복 '+skipped+'건';return alert('이미 등록된 물품입니다.');}
-  if(!confirm('새 물품 '+pending.length+'개를 등록할까요? 기존 물품은 유지됩니다.'))return;
-  const before=JSON.stringify(db);let qrCount=0;
-  try{
-   for(const {source,x,p} of pending){
-    const oldMode=mode;mode='item';const c=next();mode=oldMode;db.seqItem=Number(c.split('-')[1]);let qrImage='';
-    if(typeof qrcode!=='undefined'){
-     try{const q=qrcode(0,'M');if(qrcode.stringToBytesFuncs?.['UTF-8'])qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];q.addData(itemURL(c),'Byte');q.make();qrImage=qrCanvasPNG(q);qrCount++}catch(e){}
-    }
-    const now=new Date().toISOString();
-    db.items.push({code:c,name:String(x.name).trim(),place:'',location:x.storage_detail||'',qty:Number(x.quantity),memo:'구매처: '+(p.merchant||'')+' · 구매일: '+(p.purchased_at||'')+' · 상품금액: '+Number(x.line_amount||0).toLocaleString('ko-KR')+'원',photo:typeof x.photo_data_url==='string'?x.photo_data_url:'',qrImage,sgLinkId:source,createdAt:now,updatedAt:now});
-   }
-   store();draw();status.textContent='물품 '+pending.length+'개 등록 · QR 이미지 '+qrCount+'개 · 중복 건너뜀 '+skipped+'개';input.value='';
-  }catch(e){db=JSON.parse(before);draw();throw e}
- }catch(e){status.textContent='오류: '+e.message;alert('물품 연동 실패: '+e.message)}
-};
-
-// QR contains an HTTPS app link plus the local inventory identifier, never private item data.
-function itemURL(c){const u=new URL(location.href);u.search='';u.searchParams.set('sg_item',c);u.hash='';return u.toString()}
-window.__sgItemURL=itemURL;
-window.__sgNextInventoryCode=(editing)=>{const linked=editing!=null?items.find(q=>String(q.id)===String(editing)):null;if(linked?.inventoryCode)return linked.inventoryCode;return next()};
-function placeName(id){return db.places.find(x=>x.code===id)?.name||''}
- function placePath(id){const p=db.places.find(x=>x.code===id);if(!p)return '';const parent=db.places.find(x=>x.code===p.parent);return (parent?parent.name+' / ':'')+p.name}
-function locationOf(x){return [placePath(x.place),x.location].filter(Boolean).join(' / ')||'미지정'}
-function matchingInventory(v){const name=String(v.itemName||'').trim();const storage=String(v.storage||'').trim();const location=String(v.location||'').trim();const matches=db.items.filter(x=>x.name===name&&x.location===location&&placeName(x.place)===storage);return matches.length===1?matches[0]:null}
-window.__sgFindInventory=v=>{const x=matchingInventory(v);return x?{qty:x.qty,storage:placeName(x.place),location:x.location}:null};
-window.__sgSyncInventory=v=>{const x=matchingInventory(v);if(!x)return true;const qty=Number(v.qty);if(!Number.isInteger(qty)||qty<0){alert('수량은 0 이상의 정수로 입력해 주세요.');return false}if(x.qty===qty&&x.memo===(v.memo||''))return true;if(!confirm('물품보관함 '+x.code+'의 수량 '+x.qty+'개를 '+qty+'개로 변경하고 QR 정보와 일치시킬까요?'))return false;const previous=JSON.stringify(db);try{x.qty=qty;x.memo=v.memo||'';x.updatedAt=new Date().toISOString();store();draw();return true}catch(e){db=JSON.parse(previous);alert('물품보관함 동기화 실패: '+e.message);return false}};
- window.__sgSaveFromCreate=(v,photoData,previewURL,previewImage)=>{
-   const name=String(v.itemName||'').trim(),raw=String(v.qty??'').trim(),qty=raw===''?1:Number(raw);
-   if(!name||!Number.isInteger(qty)||qty<0){alert('물품명과 수량(0 이상 정수)을 확인해 주세요.');return ''}
-   let beforeInv,beforeQR,wroteInv=false,wroteQR=false;
-   try{
-    beforeInv=localStorage.getItem(IK);beforeQR=localStorage.getItem(KEY);
-    const fresh=beforeInv===null?{items:[],places:[],seqItem:0,seqPlace:0}:JSON.parse(beforeInv);
-    const list=beforeQR===null?[]:JSON.parse(beforeQR);
-    if(!fresh||!Array.isArray(fresh.items)||!Array.isArray(fresh.places)||!Array.isArray(list))throw Error('기존 저장 목록을 읽지 못했습니다. 기존 기록은 변경하지 않았습니다.');
-    const used=new Set([...fresh.items,...fresh.places].map(x=>x.code));
-    function allocate(prefix,key){let n=Number(fresh[key])||0;do{n++}while(used.has(code(prefix,n)));fresh[key]=n;const result=code(prefix,n);used.add(result);return result}
-    const c=allocate('SG','seqItem'),url=itemURL(c);
-    if(url!==previewURL||!previewImage){db=fresh;invalidateQR();$('status').textContent='저장 목록이 바뀌었어요. 다시 저장을 누르면 새 번호로 QR을 만듭니다.';return ''}
-    const storage=String(v.storage||'').trim(),location=String(v.location||'').trim(),now=new Date().toISOString();
-    let place=fresh.places.find(p=>p.code===storage||p.name===storage||p.code+' · '+p.name===storage);
-    if(storage&&!place){place={code:allocate('LOC','seqPlace'),name:storage,kind:'cabinet',parent:'',note:'',createdAt:now,updatedAt:now};fresh.places.push(place)}
-    const entry={code:c,name,place:place?.code||'',location,qty,memo:v.memo||'',photo:photoData||'',qrImage:previewImage,createdAt:now,updatedAt:now};
-    const link={id:'item-'+c,name,type:'inventory',inventoryCode:c,fields:{itemName:name,storage:place?.name||'',location,qty:String(qty),memo:entry.memo},details:url,createdAt:now,updatedAt:now};
-    fresh.items.push(entry);list.unshift(link);
-    const inv=JSON.stringify(fresh),qr=JSON.stringify(list);
-    localStorage.setItem(IK,inv);wroteInv=true;localStorage.setItem(KEY,qr);wroteQR=true;
-    db=fresh;items=list;draw();window.dispatchEvent(new Event('sg-inventory-updated'));return c;
-   }catch(e){
-    let restored=true;
-    try{if(wroteInv){if(beforeInv===null)localStorage.removeItem(IK);else localStorage.setItem(IK,beforeInv)}if(wroteQR){if(beforeQR===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,beforeQR)}}catch(_){restored=false}
-    if(restored){try{window.__sgRefreshInventory();window.__sgReloadQRList()}catch(_){}}
-    alert('물품 저장 실패: '+e.message+(restored?'':' · 원래 목록 복구 상태를 확인해 주세요.'));return '';
-   }
- };
-function syncSavedQR(entry){const storage=placeName(entry.place);let changed=false;const updated=items.map(q=>{if(q.type!=='inventory'||!q.fields)return q;const f=q.fields;if(q.inventoryCode? q.inventoryCode!==entry.code : (f.itemName!==entry.name||f.storage!==storage||f.location!==entry.location))return q;changed=true;const fields={...f,itemName:entry.name,storage,location:entry.location,qty:String(entry.qty),memo:entry.memo||''};return {...q,name:entry.name,fields,photo:entry.photo||q.photo,details:itemURL(entry.code),updatedAt:new Date().toISOString()}});if(changed){localStorage.setItem(KEY,JSON.stringify(updated));items=updated;render()}}
-
-function fields(){el('invNameLabel').textContent=mode==='item'?'물품명':mode==='bin'?'중간 보관함 이름 (분류·번호 자동 입력)':mode==='place'?'장소 이름':'서랍장 이름';el('invName').placeholder=mode==='item'?'예: USB-C 케이블':mode==='bin'?'분류·번호 입력 시 자동 완성':mode==='place'?'예: 서산 사무실':'예: 1번 서랍장';el('invItemFields').hidden=mode!=='item';el('invPlaceFields').hidden=mode==='item';
- el('sgParentWrap').hidden=mode!=='bin';el('sgCategoryBinControls').hidden=mode!=='bin';const parent=el('sgParent'),oldParent=parent.value;
- parent.replaceChildren(new Option('상위 서랍장 선택',''));
- db.places.filter(p=>p.kind==='cabinet'||(!p.kind&&!p.parent)).forEach(p=>parent.add(new Option(p.code+' · '+p.name,p.code)));
- parent.value=oldParent;
- el('sgCabinetMode').className=mode==='cabinet'?'':'secondary';
- el('sgBinMode').className=mode==='bin'?'':'secondary';
- el('invItemMode').className=mode==='item'?'':'secondary';el('invPlaceMode').className=mode==='place'?'':'secondary';el('invCode').value=selected||next();const v=el('invPlace');const old=v.value;v.innerHTML='<option value="">장소 미선택</option>';db.places.forEach(p=>v.add(new Option(p.code+' · '+placePath(p.code),p.code)));v.value=old}
-function clear(){resetQRPreview();pendingPlace='';lockImported(false);selected=null;photo='';['invName','invLocation','invMemo','invPlaceNote','sgBinCategory','sgBinNumber'].forEach(id=>el(id).value='');el('invQty').value=1;el('invPhoto').value='';el('invPhotoPreview').style.display='none';fields()}
-let imported=false,pendingPlace='';
-function lockImported(locked){imported=locked;for(const id of ['invName','invLocation','invQty','invMemo','invPlace'])el(id).readOnly=locked;el('invPlace').disabled=locked;el('invQRStatus').textContent=locked?'QR 정보가 자동 입력되었습니다. 관리번호만 수정하고 저장하세요.':'QR 이미지를 선택하면 물품 정보가 자동 입력됩니다.'}
-
- // iOS Safari may not expose BarcodeDetector; try multiple trusted jsQR CDN endpoints.
- let qrDecoderPromise=null;
- function loadQRDecoder(){
-  if(typeof jsQR==='function')return Promise.resolve(true);
-  if(qrDecoderPromise)return qrDecoderPromise;
-  const sources=[
-   'https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js',
-   'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js',
-   'https://unpkg.com/jsqr@1.4.0/dist/jsQR.js'
-  ];
-  qrDecoderPromise=(async()=>{
-   for(const src of sources){
-    if(typeof jsQR==='function')return true;
-    try{await new Promise((resolve,reject)=>{
-     const script=document.createElement('script');let settled=false;
-     const finish=(err)=>{if(settled)return;settled=true;clearTimeout(timer);if(err){script.remove();reject(err)}else resolve()};
-     const timer=setTimeout(()=>finish(Error('timeout')),5000);
-     script.onload=()=>finish();script.onerror=()=>finish(Error('load failed'));
-     script.src=src;document.head.append(script);
-    });if(typeof jsQR==='function')return true}catch(e){}
-   }
-   return false;
-  })().finally(()=>{qrDecoderPromise=null});
-  return qrDecoderPromise;
- }
-async function decodeQRImage(file){
- await loadQRDecoder();
- const url=URL.createObjectURL(file);let img;
- try{img=new Image();await new Promise((ok,fail)=>{img.onload=ok;img.onerror=()=>fail(Error('이미지 파일을 열지 못했어요.'));img.src=url})}
- finally{URL.revokeObjectURL(url)}
- const width=img.naturalWidth,height=img.naturalHeight;
- if(!width||!height)throw Error('이미지 크기를 확인할 수 없습니다.');
- const attempts=[{size:1000,gray:false},{size:1800,gray:false},{size:1200,gray:true},{size:2400,gray:false}];
- const notes=[];
- for(const opt of attempts){
-  const scale=Math.min(opt.size/Math.max(width,height),2);
-  const canvas=document.createElement('canvas');
-  canvas.width=Math.max(1,Math.round(width*scale));canvas.height=Math.max(1,Math.round(height*scale));
-  const ctx=canvas.getContext('2d',{willReadFrequently:true});
-  ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
-  if(opt.gray){const data=ctx.getImageData(0,0,canvas.width,canvas.height);for(let i=0;i<data.data.length;i+=4){const y=data.data[i]*.299+data.data[i+1]*.587+data.data[i+2]*.114;const v=y>145?255:0;data.data[i]=data.data[i+1]=data.data[i+2]=v}ctx.putImageData(data,0,0)}
-  if(typeof BarcodeDetector!=='undefined'){
-   try{const d=new BarcodeDetector({formats:['qr_code']});const found=await d.detect(canvas);if(found.length)return found[0].rawValue}catch(e){notes.push('기본 인식 미지원')}
-  }
-  if(typeof jsQR==='function'){
-   try{const data=ctx.getImageData(0,0,canvas.width,canvas.height);
-    for(const inversionAttempts of ['attemptBoth','invertFirst']){const result=jsQR(data.data,data.width,data.height,{inversionAttempts});if(result?.data)return result.data}
-   }catch(e){notes.push('보조 인식 오류')}
-  }
- }
- const extra=typeof jsQR!=='function'?'보조 QR 인식 기능을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.':'이미지의 QR 영역을 더 크게 잘라 다시 시도해 주세요.';
- throw Error('QR 이미지 해독 실패. '+extra+' 네이버 QR 결과의 코드정보를 복사해 붙여넣는 방법도 사용할 수 있어요.');
-}
-function showQRResult(raw){
- const text=String(raw||'');el('invDecoded').hidden=false;el('invDecodedText').textContent=text;
- const link=el('invDecodedLink');link.hidden=true;link.removeAttribute('href');
- try{const u=new URL(text);if(['https:','http:'].includes(u.protocol)){link.href=u.href;link.hidden=false}}catch(e){}
- el('invQRStatus').textContent='✅ 일반 QR 인식 완료 · 내용을 확인하세요.';
-}
-window.__sgLookupPhoto=async(file)=>{const raw=await decodeQRImage(file);if(!raw)throw Error('QR코드를 찾지 못했습니다.');lookup(raw)};
-function handleDecodedQR(raw){lookup(raw)}
-function extractInventoryText(raw){
- const text=String(raw||'').trim();
- const marker='SG-INVENTORY-V1:';
- const pos=text.indexOf(marker);
- if(pos<0)throw Error('물품 QR 데이터가 아닙니다. 앱 주소(URL)가 아니라 SG-INVENTORY-V1:로 시작하는 코드정보 전체를 복사해 주세요.');
- const remainder=text.slice(pos+marker.length).trim();
- const brace=remainder.indexOf('{');if(brace<0)throw Error('물품 정보 JSON이 없습니다.');
- let depth=0,inString=false,escaped=false,end=-1;
- for(let i=brace;i<remainder.length;i++){const ch=remainder[i];if(escaped){escaped=false;continue}if(ch==='\\'&&inString){escaped=true;continue}if(ch==='"'){inString=!inString;continue}if(!inString){if(ch==='{')depth++;if(ch==='}'&&--depth===0){end=i+1;break}}}
- if(end<0)throw Error('물품 정보가 끝까지 복사되지 않았습니다.');
- const json=remainder.slice(brace,end);
- try{return JSON.parse(json)}catch(e){throw Error('물품 정보의 문자 형식이 올바르지 않습니다. 화면 전체를 정확히 복사해 주세요.')}
-}
-function applyInventoryQR(raw){
- const v=extractInventoryText(raw);
- if(!v||typeof v.name!=='string'||!v.name.trim())throw Error('물품 이름이 없는 QR 데이터입니다.');
- mode='item';clear();
- el('invName').value=v.name;
- const place=String(v.storage||'').trim(),location=String(v.location||'').trim();
- const match=db.places.find(p=>p.name===place||p.code===place);
- if(match){el('invPlace').value=match.code;el('invLocation').value=location}
- else if(place){pendingPlace=place;const option=new Option(place+' · 저장 시 장소 자동 등록','__new_place__');el('invPlace').add(option);el('invPlace').value='__new_place__';el('invLocation').value=location}
- else el('invLocation').value=location;
- el('invQty').value=Number.isFinite(Number(v.qty))?Math.max(0,Number(v.qty)):1;
- el('invMemo').value=v.memo||'';
- lockImported(true);el('invCode').focus();
- el('invQRStatus').textContent='✅ 물품 정보 자동 입력 완료 · 관리번호 확인 후 저장하세요.';
-}
-let previewURL='';
-function resetQRPreview(){
- if(previewURL){URL.revokeObjectURL(previewURL);previewURL=''}
- el('invQRPreviewPanel').hidden=true;el('invQRPreviewImg').removeAttribute('src');el('invQRPreviewDetails').textContent='';
-}
-function displayQRPreview(file,raw){
- resetQRPreview();previewURL=URL.createObjectURL(file);el('invQRPreviewImg').src=previewURL;
- let summary='';
- if(String(raw).includes('SG-INVENTORY-V1:')){
-  try{const v=extractInventoryText(raw);summary='물품명: '+(v.name||'')+'\n보관 장소: '+(v.storage||'미지정')+'\n상세 위치: '+(v.location||'미지정')+'\n수량: '+(v.qty??1)+'\n메모: '+(v.memo||'없음')}catch(e){summary='인식한 물품 정보 확인 실패: '+e.message}
- }else summary='일반 QR 인식 결과:\n'+String(raw||'');
- el('invQRPreviewDetails').textContent=summary;el('invQRPreviewPanel').hidden=false;
-}
-el('invQRChooseAgain').onclick=()=>{el('invQRImport').value='';el('invQRImport').click()};
-function resetQRInput(){resetQRPreview();el('invDecoded').hidden=true;el('invQRText').value='';el('invQRImport').value='';el('invQRStatus').textContent='QR 이미지나 네이버 QR 결과의 코드정보를 선택해 주세요.'}
-el('invQRReset').onclick=resetQRInput;
- el('invPhotoPick').onclick=()=>el('invQRImport').click();
- el('invCapture').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{el('invQRStatus').textContent='촬영 이미지 인식 중...';const raw=await decodeQRImage(f);handleDecodedQR(raw);displayQRPreview(f,raw)}catch(err){el('invQRStatus').textContent='⚠️ '+err.message;alert(err.message)}finally{e.target.value=''}};
-el('invQRTextApply').onclick=()=>{
- try{applyInventoryQR(el('invQRText').value);el('invQRText').value=''}
- catch(e){resetQRInput();el('invQRStatus').textContent='⚠️ '+e.message;alert(e.message)}
-};
-el('invQRImport').onchange=async e=>{
- const file=e.target.files?.[0];if(!file)return;
- try{el('invQRStatus').textContent='QR 이미지 인식 중...';const raw=await decodeQRImage(file);handleDecodedQR(raw);displayQRPreview(file,raw)}
- catch(err){resetQRInput();el('invQRStatus').textContent='⚠️ '+err.message;alert(err.message)}
- finally{e.target.value=''}
-};
-el('invItemMode').onclick=()=>{mode='item';clear()};
- el('invPlaceMode').onclick=()=>{mode='place';clear()};
- el('sgCabinetMode').onclick=()=>{mode='cabinet';clear()};
- el('sgBinMode').onclick=()=>{mode='bin';clear()};el('sgQuickBin').onclick=()=>{mode='bin';clear();el('sgBinCategory').focus();el('invForm').scrollIntoView({behavior:'smooth',block:'start'})};el('invClear').onclick=()=>{clear();el('invForm').hidden=true};
-el('invPhoto').onchange=async()=>{const f=el('invPhoto').files[0];if(!f)return;try{const img=new Image();const url=URL.createObjectURL(f);await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url});const c=document.createElement('canvas');const scale=Math.min(1,700/Math.max(img.width,img.height));c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.65);URL.revokeObjectURL(url);el('invPhotoPreview').src=photo;el('invPhotoPreview').style.display='block'}catch(e){alert('사진을 읽지 못했습니다')}};
-el('invSave').onclick=()=>{
- if(!selected){alert('신규 물품은 새문서에서 등록해 주세요.');return}
- const c=selected,isItem=mode==='item',name=el('invName').value.trim(),q=el('invQty').value.trim(),qty=q===''?1:Number(q),place=el('invPlace').value;
- if(!name||(isItem&&(!Number.isInteger(qty)||qty<0))){alert('이름과 0 이상의 정수 수량을 확인해 주세요.');return}
- let beforeInv,beforeQR,invWritten=false,qrWritten=false;
- try{
-  beforeInv=localStorage.getItem(IK);beforeQR=localStorage.getItem(KEY);
-  const fresh=JSON.parse(beforeInv||'null'),list=JSON.parse(beforeQR||'[]');
-  if(!fresh||!Array.isArray(fresh.items)||!Array.isArray(fresh.places)||!Array.isArray(list))throw Error('현재 목록을 다시 읽지 못했습니다.');
-  const x=(isItem?fresh.items:fresh.places).find(y=>y.code===c);if(!x)throw Error('저장된 항목을 찾지 못했습니다.');
-  if(isItem&&place&&!fresh.places.some(p=>p.code===place))throw Error('선택한 보관함이 더 이상 없습니다.');
-  const now=new Date().toISOString();
-  if(isItem){Object.assign(x,{name,place,qty,location:el('invLocation').value.trim(),memo:el('invMemo').value.trim(),photo:photo||x.photo||'',updatedAt:now})}
-  else{Object.assign(x,{name,note:el('invPlaceNote').value.trim(),updatedAt:now});if(x.kind==='bin'){const cat=el('sgBinCategory').value.trim(),num=Number(el('sgBinNumber').value),parent=el('sgParent').value;if(!cat||!Number.isInteger(num)||num<1||!fresh.places.some(p=>p.code===parent&&p.code!==c))throw Error('상위 서랍장과 보관함 번호를 확인해 주세요.');Object.assign(x,{name:cat+' '+num,category:cat,categoryNumber:num,parent})}}
-  const updated=list.map(y=>isItem&&y.inventoryCode===c?{...y,name,fields:{...y.fields,itemName:name,storage:fresh.places.find(p=>p.code===place)?.name||'',location:x.location,qty:String(qty),memo:x.memo},details:itemURL(c),updatedAt:now}:y);
-  localStorage.setItem(IK,JSON.stringify(fresh));invWritten=true;localStorage.setItem(KEY,JSON.stringify(updated));qrWritten=true;
-  db=fresh;items=updated;clear();el('invForm').hidden=true;draw();render();window.dispatchEvent(new Event('sg-inventory-updated'));alert('저장 완료 · '+c)
- }catch(err){
-  try{if(invWritten){if(beforeInv===null)localStorage.removeItem(IK);else localStorage.setItem(IK,beforeInv)}
-      if(qrWritten){if(beforeQR===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,beforeQR)}window.__sgRefreshInventory();window.__sgReloadQRList()}catch(_){}
-  alert('저장 실패: '+err.message)
- }
-};
- const legacyForm=el('invForm');
- function openEditor(c,isItem){
-  window.__sgRefreshInventory();
-  const x=(isItem?db.items:db.places).find(y=>y.code===c);if(!x)return false;
-  el('sgEditFormAnchor').append(legacyForm);legacyForm.hidden=false;show('edit');edit(x,isItem);
-  el('invCode').readOnly=true;el('invClear').textContent='닫기';el('invSave').textContent='💾 변경 내용 저장';
-  return true;
- }
- window.__sgEditInventoryByCode=c=>openEditor(c,true);
-function edit(x,isItem){lockImported(false);mode=isItem?'item':(x.kind==='bin'?'bin':x.kind==='place'?'place':'cabinet');selected=x.code;fields();el('invCode').value=x.code;if(!isItem)el('sgParent').value=x.parent||'';if(!isItem&&mode==='bin'){el('sgBinCategory').value=x.category||x.name.replace(/\s+\d+$/,'');el('sgBinNumber').value=x.categoryNumber||x.name.match(/\s(\d+)$/)?.[1]||1;}el('invName').value=x.name||'';if(isItem){el('invPlace').value=x.place||'';el('invLocation').value=x.location||'';el('invQty').value=x.qty??1;el('invMemo').value=x.memo||'';photo=x.photo||'';el('invPhotoPreview').style.display=photo?'block':'none';if(photo)el('invPhotoPreview').src=photo}else el('invPlaceNote').value=x.note||'';el('invForm').scrollIntoView({behavior:'smooth'})}
-function payload(x,isItem){return itemURL(x.code)} // iPhone camera opens this app's local item lookup
-let sgPreviewBlob=null,sgPreviewName='';
-function closeSticker(){el('sgQRModal').hidden=true;sgPreviewBlob=null;el('sgQRModalImage').removeAttribute('src')}
-el('sgQRClose').onclick=closeSticker;
-el('sgQRModal').addEventListener('click',e=>{if(e.target===el('sgQRModal'))closeSticker()});
-el('sgQRShare').onclick=async()=>{if(!sgPreviewBlob)return;const file=new File([sgPreviewBlob],sgPreviewName,{type:'image/png'});try{if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){await navigator.share({files:[file],title:sgPreviewName});return}alert('이 실행 환경에서는 이미지 공유를 지원하지 않습니다. 파일 앱에 저장한 뒤 사진 앱으로 옮겨 주세요.')}catch(e){if(e.name!=='AbortError')alert('공유 메뉴를 열지 못했습니다: '+e.message)}};
-el('sgQRFile').onclick=async()=>{if(sgPreviewBlob)await saveFile(sgPreviewBlob,sgPreviewName)};
-async function sticker(x,isItem){if(typeof qrcode==='undefined')return alert('QR 생성 라이브러리 연결이 필요합니다. 인터넷 연결 후 다시 시도해 주세요');try{const qr=qrcode(0,'M');if(qrcode.stringToBytesFuncs?.['UTF-8'])qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];qr.addData(payload(x,isItem),'Byte');qr.make();const data=qrCanvasPNG(qr);sgPreviewBlob=dataBlob(data);sgPreviewName=(x.code+'_'+String(x.name||'QR').replace(/[\\/:*?"<>|]/g,'_')+'_QR.png');el('sgQRModalTitle').textContent=(isItem?'🏷️ 물품':x.kind==='cabinet'?'🗄️ 서랍장':x.kind==='bin'?'📦 중간보관함':'📍 장소')+' QR 미리보기';el('sgQRModalCode').textContent=x.name+' · '+x.code;el('sgQRModalImage').src=data;el('sgQRModal').hidden=false}catch(e){alert('QR 생성 실패: '+e.message)}}
-function safeDelete(targetCode,isItem){
- const arr=isItem?db.items:db.places, target=arr.find(z=>z.code===targetCode);
- if(!target)return alert('삭제할 항목을 찾을 수 없습니다. 목록을 새로고침해 주세요.');
- const children=isItem?[]:db.places.filter(z=>z.parent===targetCode);
- const direct=isItem?[]:db.items.filter(z=>z.place===targetCode);
- const descendant=children.flatMap(z=>db.items.filter(y=>y.place===z.code));
- if(children.length||direct.length||descendant.length){
-  const examples=[...children.map(z=>'보관함: '+z.name),...direct.map(z=>'물품: '+z.name),...descendant.map(z=>'하위 물품: '+z.name)].slice(0,8).join('\n');
-  return alert('삭제 불가 · '+target.name+' ('+target.code+')\n연결된 보관함 '+children.length+'개 / 물품 '+(direct.length+descendant.length)+'개\n\n'+examples+'\n\n하위 물품을 다른 곳으로 이동하거나 개별 삭제한 후 다시 시도해 주세요.');
- }
- const label=(isItem?'물품':'보관장소')+' 「'+target.name+'」 ('+target.code+')';
- if(!confirm('정말 삭제할까요?\n'+label+'\n\n이 작업은 되돌릴 수 없습니다.'))return;
- const current=arr.findIndex(z=>z.code===targetCode);if(current<0)return alert('삭제 대상이 변경되었습니다.');
- const previous=JSON.stringify(db);const qrBefore=localStorage.getItem(KEY);
- try{
-  arr.splice(current,1);
-  // A linked QR entry must never silently remain pointing to a deleted item.
-  if(isItem){const linked=items.filter(q=>q.type==='inventory'&&q.inventoryCode===targetCode);
-   if(linked.length){if(!confirm('이 물품에 연결된 QR 목록 '+linked.length+'개도 함께 삭제할까요?\n취소하면 물품 삭제도 취소됩니다.')){db=JSON.parse(previous);return}
-    const updated=items.filter(q=>!(q.type==='inventory'&&q.inventoryCode===targetCode));localStorage.setItem(KEY,JSON.stringify(updated));items=updated;render();
-   }
-  }
-  store();draw();window.dispatchEvent(new Event('sg-inventory-updated'));alert('삭제 완료 · '+label);
- }catch(e){db=JSON.parse(previous);try{if(qrBefore===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,qrBefore)}catch(_){}alert('삭제 저장 실패: '+e.message)}
-}
-window.__sgSafeDeleteInventory=safeDelete;window.__sgStickerByCode=c=>{const x=db.items.find(z=>z.code===c)||db.places.find(z=>z.code===c);if(!x)return alert("항목을 찾을 수 없습니다.");return sticker(x,db.items.includes(x))};
-window.__sgEditPlaceByCode=c=>openEditor(c,false);
-function draw(){const q=el('invSearch').value.trim().toLowerCase(),root=el('invList');root.innerHTML='';const all=[...db.items.map(x=>({x,isItem:true})),...db.places.map(x=>({x,isItem:false}))];const found=all.filter(({x,isItem})=>[x.code,x.name,x.note,x.memo,x.location,isItem?locationOf(x):''].join(' ').toLowerCase().includes(q));el('invResult').textContent='물품 '+db.items.length+'개 · 장소 '+db.places.length+'개';const editRoot=el('editInventoryList');editRoot.innerHTML='';const title=document.createElement('h3');title.textContent='📦 물품보관소 등록 '+db.items.length+'개 (QR 목록과 별도)';editRoot.append(title);const note=document.createElement('p');note.className='hint';note.textContent='QR 목록과 물품보관소는 서로 다른 저장 목록입니다. 아래에서 저장된 물품의 내용을 수정할 수 있어요.';editRoot.append(note);db.items.filter(x=>[x.code,x.name,x.location].join(' ').toLowerCase().includes(el('editSearch').value.trim().toLowerCase())).forEach(x=>{const d=document.createElement('div');d.className='item';const label=document.createElement('strong');label.textContent=x.code+' · '+x.name+' · 수량 '+x.qty+'개';d.append(label);const detail=document.createElement('p');detail.className='hint';detail.textContent='보관: '+locationOf(x)+' · 수량: '+x.qty+'개'+(x.memo?' · 메모: '+x.memo:'');d.append(detail);if(x.photo){const pic=document.createElement('img');pic.src=x.photo;pic.alt=x.name;pic.style='width:95px;max-height:95px;object-fit:contain;border-radius:8px;margin-right:8px';d.append(pic)}if(x.qrImage){const pic=document.createElement('img');pic.src=x.qrImage;pic.alt='QR';pic.style='width:95px;max-height:95px;object-fit:contain';d.append(pic)}const b=document.createElement('button');b.className='secondary';b.textContent='물품 상세 수정';b.onclick=()=>{window.__sgEditInventoryByCode(x.code)};d.append(b);const del=document.createElement('button');del.type='button';del.className='secondary';del.textContent='물품 삭제';del.onclick=()=>safeDelete(x.code,true);d.append(del);editRoot.append(d)});if(!found.length){root.textContent='검색 결과가 없어요.';return}for(const {x,isItem} of found){const d=document.createElement('div');d.className='item';const h=document.createElement('strong');h.textContent=(isItem?'📦 ':'🗄️ ')+x.code+' · '+x.name;d.append(h);const p=document.createElement('p');p.className='hint';p.textContent=isItem?'보관: '+locationOf(x)+' · 수량: '+x.qty+(x.memo?' · '+x.memo:''):(x.note||'보관 장소');d.append(p);if(x.qrImage&&isItem){const qrimg=document.createElement('img');qrimg.src=x.qrImage;qrimg.alt='저장된 QR 이미지';qrimg.style='width:80px;max-height:80px;object-fit:contain;border-radius:9px;margin-right:8px';d.append(qrimg)}if(x.photo&&isItem){const img=document.createElement('img');img.src=x.photo;img.style='width:80px;max-height:80px;object-fit:cover;border-radius:9px';d.append(img)}const actions=document.createElement('div');actions.className='row';for(const [label,fn] of [['수정',()=>openEditor(x.code,isItem)],['QR 보기 · 저장',()=>sticker(x,isItem)],['삭제',()=>safeDelete(x.code,isItem)]]){const b=document.createElement('button');b.className='secondary';b.textContent=label;b.onclick=fn;actions.append(b)}d.append(actions);root.append(d)}}
-el('invSearch').oninput=draw;
- function lookup(v){const raw=String(v||'').trim();let c=raw;try{const u=new URL(raw);c=u.searchParams.get('sg_item')||''}catch(_){const m=raw.match(/(?:SG|LOC)-\d{4,}/i);if(m)c=m[0]}c=c.trim().toUpperCase();if(/^[A-Z0-9가-힣_-]{1,40}$/.test(c))showItemFromQR(c);else el('invResult').textContent='물품 QR 또는 관리번호를 입력해 주세요.'}
-el('invLookup').onclick=()=>{const s=prompt('관리번호 또는 QR에서 읽은 내용을 입력해 주세요 (예: SG-0001)');if(s!==null)lookup(s)};
-function showItemFromQR(c,justSaved=false){window.__sgRefreshInventory?.();const x=db.items.find(y=>y.code===c),p=db.places.find(y=>y.code===c);show('inventory');el('invSearch').value=c;draw();let panel=document.getElementById('sgScannedDetail');if(!panel){panel=document.createElement('section');panel.id='sgScannedDetail';panel.className='panel';el('sgDrawerShowcase')?.before(panel);if(!panel.isConnected)el('sgEasy').prepend(panel)}panel.replaceChildren();const heading=document.createElement('h2');heading.textContent='🔎 QR 물품 상세조회';panel.append(heading);if(justSaved){const note=document.createElement('p');note.setAttribute('role','status');note.textContent='입고 완료 · '+c;panel.append(note)}if(!x&&!p){const msg=document.createElement('p');msg.textContent=c+' 관리번호의 저장된 정보가 이 아이폰에서 발견되지 않았어요. 이 화면에 저장된 물품이 없어요. 등록했던 앱에서 물품관리 → QR 촬영을 사용하세요.';panel.append(msg)}else{const title=document.createElement('h3');title.textContent=(x||p).name+' · '+c;panel.append(title);if(x){const details=document.createElement('p');details.style.whiteSpace='pre-wrap';details.textContent='보관장소: '+locationOf(x)+'\n수량: '+x.qty+'개\n메모: '+(x.memo||'없음');panel.append(details);if(x.photo){const img=new Image();img.src=x.photo;img.alt=x.name;img.style='width:180px;max-width:100%;border-radius:12px;object-fit:contain';panel.append(img)}const btn=document.createElement('button');btn.textContent='✏️ 이 물품 수정';btn.onclick=()=>openEditor(c,true);panel.append(btn);const saveQR=document.createElement('button');saveQR.type='button';saveQR.className='secondary';saveQR.textContent='🖼️ QR 보기 · 저장';saveQR.onclick=()=>sticker(x,true);panel.append(saveQR)}else{const details=document.createElement('p');details.textContent=(p.kind==='bin'?'중간 보관함':'서랍장')+' · '+(p.note||'설명 없음');panel.append(details);
- const bins=db.places.filter(y=>y.parent===c);
- if(bins.length){const h=document.createElement('h3');h.textContent='📦 하위 보관함 '+bins.length+'개';panel.append(h);
- bins.forEach(b=>{const btn=document.createElement('button');btn.className='secondary';btn.textContent=b.code+' · '+b.name+' · 물품 '+db.items.filter(z=>z.place===b.code).length+'종';btn.onclick=()=>showItemFromQR(b.code);panel.append(btn)})}
- const contents=db.items.filter(y=>y.place===c);
- if(contents.length){const h=document.createElement('h3');h.textContent='🏷️ 보관 물품 '+contents.length+'종';panel.append(h);
- contents.forEach(i=>{const btn=document.createElement('button');btn.className='secondary';btn.textContent=i.code+' · '+i.name+' ('+i.qty+'개)';btn.onclick=()=>showItemFromQR(i.code);panel.append(btn)})}}}panel.scrollIntoView({behavior:'smooth',block:'start'})}
-window.__sgOpenItemFromQR=showItemFromQR;
-const requested=new URLSearchParams(location.search).get('sg_item');if(requested){const requestedCode=requested.trim().toUpperCase();if(/^[A-Z0-9가-힣_-]{1,40}$/.test(requestedCode))setTimeout(()=>showItemFromQR(requestedCode),150)}
-
-async function stop(){if(scanTimer){clearInterval(scanTimer);scanTimer=null}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}el('invVideo').style.display='none';el('invStop').hidden=true}
-el('invStop').onclick=stop;
-async function startCamera(){
- if(!navigator.mediaDevices?.getUserMedia){el('invCapture').click();return}
- try{
-  await stop();const decoderReady=await loadQRDecoder();
-  if(typeof BarcodeDetector==='undefined'&&!decoderReady){el('invCapture').click();return}
-  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}});
-  const video=el('invVideo');video.srcObject=stream;video.style.display='block';el('invStop').hidden=false;await video.play();
-  el('invQRStatus').textContent='카메라로 QR코드를 비춰 주세요.';
-  let busy=false;const canvas=document.createElement('canvas');const ctx=canvas.getContext('2d',{willReadFrequently:true});
-  scanTimer=setInterval(async()=>{
-   if(busy||video.readyState<2||!stream)return;busy=true;
-   try{
-    let raw='';
-    if(typeof BarcodeDetector!=='undefined'){
-     try{const codes=await new BarcodeDetector({formats:['qr_code']}).detect(video);if(codes.length)raw=codes[0].rawValue}catch(e){}
-    }
-    if(!raw&&typeof jsQR==='function'){
-     const w=video.videoWidth,h=video.videoHeight;if(w&&h){const scale=Math.min(1,1000/Math.max(w,h));canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);ctx.drawImage(video,0,0,canvas.width,canvas.height);const pixels=ctx.getImageData(0,0,canvas.width,canvas.height);raw=jsQR(pixels.data,pixels.width,pixels.height,{inversionAttempts:'attemptBoth'})?.data||''}
-    }
-    if(raw){await stop();handleDecodedQR(raw)}
-   }catch(err){el('invQRStatus').textContent='⚠️ '+err.message}finally{busy=false}
-  },400);
- }catch(e){await stop();el('invResult').textContent='실시간 카메라를 열지 못했어요. QR 사진 또는 관리번호로 조회해 주세요.'}
-}
-el('invCamera').onclick=startCamera;el('invCameraTop').onclick=startCamera;
-function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
-el('invCSV').onclick=async()=>{const rows=[['구분','관리번호','품명/장소명','보관장소번호','보관위치','수량','메모/설명','등록일'],...db.items.map(x=>['물품',x.code,x.name,x.place||'',locationOf(x),x.qty,x.memo,x.createdAt]),...db.places.map(x=>['장소',x.code,x.name,'','', '',x.note,x.createdAt])];const csv='\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');await saveFile(new Blob([csv],{type:'text/csv;charset=utf-8'}),'smart-qr-inventory.csv')};
-
-function qrDataForExcel(x,isItem){
- if(typeof qrcode==='undefined')throw Error('QR 생성 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');
- if(qrcode.stringToBytesFuncs?.['UTF-8'])qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
- const qr=qrcode(0,'M');
- qr.addData(payload(x,isItem),'Byte');qr.make();
- // qrcode-generator's data URL is a GIF; ExcelJS accepts PNG/JPEG only.
- const count=qr.getModuleCount(),unit=5,quiet=4;
- const c=document.createElement('canvas');c.width=c.height=(count+quiet*2)*unit;
- const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
- ctx.fillStyle='#000';
- for(let y=0;y<count;y++)for(let x0=0;x0<count;x0++)if(qr.isDark(y,x0))ctx.fillRect((x0+quiet)*unit,(y+quiet)*unit,unit,unit);
- return c.toDataURL('image/png');
-}
-el('invXLSX').onclick=async()=>{
- const btn=el('invXLSX'),status=el('invExcelStatus');
- if(typeof ExcelJS==='undefined'){alert('엑셀 생성 라이브러리를 불러오지 못했습니다. 인터넷 연결 후 다시 시도해 주세요.');return}
- if(typeof qrcode==='undefined'){alert('QR 생성 라이브러리를 불러오지 못했습니다.');return}
- btn.disabled=true;
- try{
-  status.textContent='엑셀과 QR 이미지를 만드는 중...';
-  const wb=new ExcelJS.Workbook();wb.creator='상근이의 스마트 QR 생성기';
-  const ws=wb.addWorksheet('물품관리',{views:[{state:'frozen',ySplit:1}]});
-  ws.columns=[
-   {header:'구분',key:'type',width:11},{header:'관리번호',key:'code',width:18},
-   {header:'물품명 / 장소명',key:'name',width:29},{header:'보관장소번호',key:'place',width:20},
-   {header:'보관 위치',key:'location',width:38},{header:'수량',key:'qty',width:12},
-   {header:'메모 / 설명',key:'memo',width:35},{header:'등록일',key:'created',width:23},
-   {header:'QR 이미지 (카메라 촬영)',key:'qr',width:29},
-   {header:'물품 사진',key:'photo',width:29}
-  ];
-  const head=ws.getRow(1);head.height=28;
-  head.eachCell(cell=>{cell.font={bold:true,color:{argb:'FFFFFFFF'}};cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFB75D91'}};cell.alignment={vertical:'middle',horizontal:'center'}});
-  ws.autoFilter={from:'A1',to:'J1'};
-  const records=[...db.items.map(x=>({x,isItem:true})),...db.places.map(x=>({x,isItem:false}))];
-  if(records.length>500)throw Error('한 번에 500개까지 내보낼 수 있습니다. 항목 수를 줄여 주세요.');
-  for(let i=0;i<records.length;i++){
-   const {x,isItem}=records[i];
-   const row=ws.addRow({type:isItem?'물품':'장소',code:x.code,name:x.name,place:isItem?x.place||'':'',location:isItem?locationOf(x):x.note||'',qty:isItem?Number(x.qty)||0:'',memo:isItem?x.memo||'':x.note||'',created:x.createdAt||'',qr:'',photo:''});
-   row.height=128;row.alignment={vertical:'middle',wrapText:true};
-   if(i%2===1)row.eachCell({includeEmpty:true},cell=>{cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFF5FA'}}});
-   const png=qrDataForExcel(x,isItem);
-   const imageId=wb.addImage({base64:png,extension:'png'});
-   ws.addImage(imageId,{tl:{col:8.10,row:row.number-1+0.08},ext:{width:155,height:155},editAs:'oneCell'});
-   // 저장된 물품 사진이 있을 때만 J열에 원본 비율을 유지한 미리보기 삽입
-   if(isItem&&typeof x.photo==='string'&&/^data:image\/(png|jpeg|jpg);base64,/i.test(x.photo)){
-    const photoFormat=/^data:image\/png/i.test(x.photo)?'png':'jpeg';
-    const photoId=wb.addImage({base64:x.photo,extension:photoFormat});
-    const photoImg=new Image();photoImg.src=x.photo;
-    let w=155,h=155;
-    try{await photoImg.decode();const ratio=Math.min(155/photoImg.naturalWidth,155/photoImg.naturalHeight);w=Math.round(photoImg.naturalWidth*ratio);h=Math.round(photoImg.naturalHeight*ratio)}catch(e){}
-    ws.addImage(photoId,{tl:{col:9.10,row:row.number-1+0.08},ext:{width:w,height:h},editAs:'oneCell'});
-   }
-   if(i%10===0)status.textContent=`QR 이미지 생성 중... ${i+1}/${records.length}`;
-  }
-  const bytes=await wb.xlsx.writeBuffer();
-  await saveFile(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),'smart-qr-inventory-with-qr-and-photos.xlsx');
-  status.textContent='엑셀 파일 생성 완료 · '+records.length+'개 항목 (QR 이미지 · 등록된 물품 사진 포함)';
- }catch(e){status.textContent='엑셀 저장 실패: '+e.message;alert('엑셀 저장 실패: '+e.message)}
- finally{btn.disabled=false}
-};
-el('invBackup').onclick=async()=>await saveFile(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),'smart-qr-inventory-backup.json');
-el('invRestore').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const v=JSON.parse(await f.text());if(!v||!Array.isArray(v.items)||!Array.isArray(v.places))throw Error('물품관리 백업 형식이 아닙니다');if(confirm('기존 물품관리 목록을 백업 내용으로 교체할까요?')){db={...db,...v};db.seqItem=Math.max(Number(db.seqItem)||0,...db.items.map(x=>Number((x.code||'').split('-')[1])||0),0);db.seqPlace=Math.max(Number(db.seqPlace)||0,...db.places.map(x=>Number((x.code||'').split('-')[1])||0),0);store();clear();draw();window.dispatchEvent(new Event('sg-inventory-updated'));alert('물품관리 복원 완료')}}catch(err){alert('복원 실패: '+err.message)}finally{e.target.value=''}};
-window.__sgRefreshInventory=()=>{const fresh=JSON.parse(localStorage.getItem(IK)||'null');if(fresh&&Array.isArray(fresh.items)&&Array.isArray(fresh.places))db={...db,...fresh};fields();draw()};fields();draw();}
-setType('text');render();initInventory();})();
-</script><style id="sg-qr-144-style">
-.sg-label-card{border:1px dashed #ba6e96;background:white;padding:10px;border-radius:12px;margin:8px 0;text-align:center}
-.sg-label-card img{width:130px;height:130px;object-fit:contain;display:block;margin:auto}
-@media print{body.sg-label-print>*{display:none!important}body.sg-label-print #sgLabelPrint{display:block!important;position:static!important}#sgLabelPrint .sg-label-card{break-inside:avoid}}
-</style>
-<script id="sg-qr-144-patch">
-(()=>{'use strict';
- const get=id=>document.getElementById(id);
- const list=document.createElement('datalist');list.id='sgInventoryNameHistory';document.body.append(list);get('invName').setAttribute('list',list.id);
- const loc=document.createElement('datalist');loc.id='sgInventoryLocationHistory';document.body.append(loc);get('invLocation').setAttribute('list',loc.id);
- function history(){try{const d=JSON.parse(localStorage.getItem('smart-qr-inventory-v1')||'{}');const items=Array.isArray(d.items)?d.items:[];const unique=(values,target)=>{target.replaceChildren();[...new Set(values.filter(Boolean).map(v=>String(v).trim()))].sort((a,b)=>a.localeCompare(b,'ko')).forEach(v=>target.append(new Option(v,v)))};unique(items.map(x=>x.name),list);unique(items.map(x=>x.location),loc)}catch(e){}}
- history();const inventory=get('inventory');if(inventory){new MutationObserver(history).observe(get('invList'),{childList:true});}
- const output=document.createElement('section');output.id='sgLabelPrint';output.hidden=true;document.body.append(output);
- const labelBtn=document.createElement('button');labelBtn.type='button';labelBtn.className='secondary';labelBtn.textContent='🏷️ 물품·보관함 라벨 미리보기 / 인쇄';get('invBackup').before(labelBtn);
- const close=document.createElement('button');close.textContent='닫기';close.type='button';close.onclick=()=>{output.hidden=true;document.body.classList.remove('sg-label-print')};
- labelBtn.onclick=()=>{try{const d=JSON.parse(localStorage.getItem('smart-qr-inventory-v1')||'{}');output.replaceChildren();const bar=document.createElement('div');bar.className='row';const print=document.createElement('button');print.textContent='🖨️ 라벨 인쇄';print.onclick=()=>{document.body.classList.add('sg-label-print');window.print();document.body.classList.remove('sg-label-print')};bar.append(print,close);output.append(bar);const records=[...(d.items||[]).map(x=>[x,'물품']),...(d.places||[]).map(x=>[x,'보관함'])];if(!records.length){output.append('등록된 물품/보관함이 없습니다.');output.hidden=false;return}for(const [x,type] of records){const card=document.createElement('div');card.className='sg-label-card';const title=document.createElement('strong');title.textContent=type+' · '+x.name+' · '+x.code;card.append(title);const qr=window.qrcode;if(typeof qr==='function'){const data=window.__sgItemURL(x.code);const generator=qr(0,'M');if(qr.stringToBytesFuncs?.['UTF-8'])qr.stringToBytes=qr.stringToBytesFuncs['UTF-8'];generator.addData(data,'Byte');generator.make();const img=new Image();img.src=generator.createDataURL(5,4);card.append(img)}output.append(card)}output.hidden=false;output.scrollIntoView({behavior:'smooth'})}catch(e){alert('라벨 미리보기 실패: '+e.message)}};
- window.addEventListener('afterprint',()=>document.body.classList.remove('sg-label-print'));
- const header=document.querySelector('header small');if(header)header.textContent='v1.8.4 · 새문서에서 등록 · 편집에서 정정 · 물품관리에서 조회 · 기기별 로컬 저장';
-})();
-</script><script id="sg-qr-145-patch">
-(()=>{'use strict';
- const $=id=>document.getElementById(id), IK='smart-qr-inventory-v1';
- const db=()=>{try{return JSON.parse(localStorage.getItem(IK)||'{}')}catch(e){return {}}};
- const safe=(v)=>String(v??'');
- // Reuse stored names, storage places and detailed locations in the new-QR form.
- const nameHistory=document.createElement('datalist');nameHistory.id='sgCreateNameHistory';document.body.append(nameHistory);
- const storageHistory=document.createElement('datalist');storageHistory.id='sgCreateStorageHistory';document.body.append(storageHistory);
- const locationHistory=document.createElement('datalist');locationHistory.id='sgCreateLocationHistory';document.body.append(locationHistory);
- function refreshHistory(){
-  const d=db(), records=d.items||[], places=d.places||[];
-  const fill=(el,vals)=>{el.replaceChildren();[...new Set(vals.map(safe).map(x=>x.trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko')).forEach(x=>el.append(new Option(x,x)))};
-  fill(nameHistory,records.map(x=>x.name));fill(storageHistory,places.map(x=>x.name));fill(locationHistory,records.map(x=>x.location));
-  const mappings=[['f_itemName',nameHistory.id],['f_storage',storageHistory.id],['f_location',locationHistory.id]];
-  mappings.forEach(([id,list])=>{const input=$(id);if(input)input.setAttribute('list',list)});
- }
- const types=$('types');if(types)new MutationObserver(refreshHistory).observe(types,{childList:true});
- const invList=$('invList');if(invList)new MutationObserver(refreshHistory).observe(invList,{childList:true});
- refreshHistory();
- // A cabinet lookup is linked to the items referencing its stored place code.
- const panel=document.createElement('div');panel.className='panel';panel.id='sgCabinetContents';panel.hidden=true;
- const heading=document.createElement('h2');heading.textContent='🗄️ 보관함 QR · 내부 물품 확인';
- const hint=document.createElement('p');hint.className='hint';hint.textContent='등록된 보관함을 선택하면 그 보관함에 연결된 물품을 확인할 수 있어요. QR 라벨의 장소번호(LOC-0001 등)로도 조회할 수 있습니다.';
- const chooser=document.createElement('select');chooser.id='sgCabinetChooser';chooser.setAttribute('aria-label','보관함 선택');
- const results=document.createElement('div');results.id='sgCabinetResults';
- const lookup=document.createElement('button');lookup.type='button';lookup.className='secondary';lookup.textContent='🔎 보관함 관리번호 조회';
- panel.append(heading,hint,chooser,lookup,results);$('invList').before(panel);
- function showContents(code){const d=db(),place=(d.places||[]).find(x=>x.code===code);results.replaceChildren();if(!place){results.textContent='보관함을 선택해 주세요.';return}const found=(d.items||[]).filter(x=>x.place===code);const title=document.createElement('p');title.textContent=`${place.name} (${code}) · 보관 물품 ${found.length}종`;results.append(title);if(!found.length){const empty=document.createElement('p');empty.className='hint';empty.textContent='이 보관함에 연결된 물품이 없습니다.';results.append(empty)}for(const x of found){const div=document.createElement('div');div.className='item';const label=document.createElement('strong');label.textContent=`${x.code} · ${x.name} · ${x.qty??0}개`;div.append(label);const detail=document.createElement('p');detail.className='hint';detail.textContent=[x.location,x.memo].filter(Boolean).join(' · ');div.append(detail);if(x.photo){const img=document.createElement('img');img.src=x.photo;img.alt=x.name;img.style='max-width:90px;max-height:90px;object-fit:contain';div.append(img)}results.append(div)}}
- function refreshPlaces(){const d=db(),selected=chooser.value;chooser.replaceChildren(new Option('보관함 선택',''));for(const x of d.places||[])chooser.add(new Option(`${x.code} · ${x.name}`,x.code));if((d.places||[]).some(x=>x.code===selected))chooser.value=selected;showContents(chooser.value)}
- chooser.onchange=()=>showContents(chooser.value);
- lookup.onclick=()=>{const raw=prompt('보관함 QR에서 읽은 장소번호를 입력해 주세요 (예: LOC-0001)');if(raw===null)return;const match=raw.toUpperCase().match(/LOC-\d{4,}/);if(!match)return alert('보관함 관리번호(LOC-0001 형식)를 확인해 주세요.');refreshPlaces();chooser.value=match[0];showContents(chooser.value);panel.scrollIntoView({behavior:'smooth'})};
- // Keep cabinet view current after inventory changes, without changing stored data.
- if(invList)new MutationObserver(refreshPlaces).observe(invList,{childList:true});
- refreshPlaces();panel.hidden=false;
- // QR image failure should not leave stale imported data in the input fields.
- const qrStatus=$('invQRStatus');if(qrStatus)new MutationObserver(()=>{if(qrStatus.textContent.trim().startsWith('⚠️')){const input=$('invQRText');if(input)input.value=''} }).observe(qrStatus,{childList:true,characterData:true,subtree:true});
-})();
-</script><script id="sg-qr-146-ocr">
-(()=>{'use strict';
- const $=id=>document.getElementById(id);
- const create=$('createPhotoBox');if(!create)return;
- const title=document.createElement('h3');title.textContent='🔎 제품 사진 문자 인식 (OCR)';
- const hint=document.createElement('p');hint.className='hint';hint.textContent='QR코드가 없는 제품 상자·라벨 사진을 선택하세요. 사진에서 제품명과 모델명을 읽어 물품명/메모에 초안을 입력합니다. 결과는 직접 확인·수정해 주세요. OCR 최초 실행에는 인터넷 연결이 필요합니다.';
- const pick=document.createElement('input');pick.type='file';pick.accept='image/*';pick.id='sgProductOCRPhoto';pick.setAttribute('aria-label','사진 보관함에서 선택');
- const camera=document.createElement('input');camera.type='file';camera.accept='image/*';camera.setAttribute('capture','environment');camera.id='sgCameraPhoto';camera.hidden=true;const shoot=document.createElement('button');shoot.type='button';shoot.textContent='📷 물건 사진 찍기 · 자동 인식';shoot.className='secondary';shoot.onclick=()=>camera.click();const run=document.createElement('button');run.type='button';run.textContent='🔎 제품 사진 문자 인식';
- const status=document.createElement('p');status.className='hint';status.setAttribute('role','status');
- const result=document.createElement('textarea');result.placeholder='인식된 문자를 확인하고 필요하면 수정하세요.';result.rows=5;
- const apply=document.createElement('button');apply.type='button';apply.className='secondary';apply.textContent='✍️ 인식 문자로 물품 정보 채우기';
- const wrapper=document.createElement('div');wrapper.className='panel';const libraryLabel=document.createElement('label');libraryLabel.htmlFor=pick.id;libraryLabel.textContent='🖼️ 사진 보관함에서 선택';wrapper.append(title,hint,shoot,camera,libraryLabel,pick,run,status,result,apply);create.prepend(wrapper);
- let photoData='';
- window.__sgResetOCR=()=>{photoData='';pick.value='';camera.value='';result.value='';status.textContent=''};
- function imageData(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('사진을 열 수 없습니다.'));reader.readAsDataURL(file)})}
- function loadOCR(){if(window.Tesseract)return Promise.resolve(window.Tesseract);return new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';script.onload=()=>window.Tesseract?resolve(window.Tesseract):reject(Error('OCR 라이브러리 오류'));script.onerror=()=>reject(Error('OCR 다운로드 실패 · 인터넷 연결을 확인해 주세요.'));document.head.append(script)})}
- pick.onchange=null;
- run.onclick=async()=>{if(!photoData){status.textContent='먼저 제품 사진을 선택해 주세요.';return}run.disabled=true;status.textContent='사진 문자 인식 중... (최초 실행 시 시간이 걸릴 수 있어요)';try{const t=await loadOCR();const output=await t.recognize(photoData,'eng+kor');result.value=(output.data?.text||'').trim();status.textContent=result.value?'인식 완료 · 내용을 확인한 후 정보 채우기를 눌러 주세요.':'문자를 찾지 못했습니다. 직접 입력하거나 더 선명한 사진으로 다시 시도해 주세요.'}catch(e){status.textContent='⚠️ '+e.message+' · 수기 입력은 계속 가능합니다.'}finally{run.disabled=false}};
- apply.onclick=()=>{
-  const lines=result.value.split(/\n/).map(x=>x.trim()).filter(Boolean);
-  if(!lines.length){status.textContent='인식된 문자가 없습니다.';return}
-  const useful=lines.filter(x=>/[A-Za-z가-힣]/.test(x)&&x.length>=3&&!/^(www\.|https?:|made in|warning|caution|barcode)/i.test(x));
-  const full=lines.join(' ');
-  const isClip=/soundcore\s*aero\s*clip\s*2|사운드\s*코어.{0,12}에어\s*로\s*클립\s*2|aero\s*clip\s*2/i.test(full);
-  const hasBrand=/\banker\b|앤\s*커/i.test(full);
-  let name='';
-  if(isClip)name=(hasBrand?'ANKER ':'')+'soundcore AeroClip 2';
-  else {
-    const candidates=useful.map(x=>x.replace(/^[^A-Za-z가-힣]+/,'').trim())
-      .filter(x=>x.length>=4 && !/^(ins|olf|tr|rc|ov|상품\s*상세|무료\s*배송|판매|리뷰|후기|장바구니|주문|가격)/i.test(x))
-      .filter(x=>/[A-Za-z가-힣]{3,}/.test(x) && !/^[0-9\s.,:/\-]+$/.test(x));
-    name=(candidates.filter(x=>{const ko=(x.match(/[가-힣]/g)||[]).length;const words=x.match(/[A-Za-z]{4,}/g)||[];const clean=x.replace(/[가-힣A-Za-z0-9\s-]/g,'').length/Math.max(1,x.length);return clean<0.13&&(ko>=5||words.length>=2||(/[A-Za-z]{3,}/.test(x)&&/\b[A-Za-z]{1,6}-?\d{2,}[A-Za-z0-9-]*\b/.test(x)))&&!/^(rr|taree|ees|olf|ins|ov)\b/i.test(x)}).sort((a,b)=>Number((b.match(/[가-힣]/g)||[]).length>=5)-Number((a.match(/[가-힣]/g)||[]).length>=5))[0]||'').slice(0,110);
-  }
-  if(!name){status.textContent='사진에 읽을 수 있는 제품명이 없거나 인식이 불확실해요. 임의의 글자를 입력하지 않았습니다. 물품명을 직접 입력해 주세요.';return}
-  const nameInput=$('f_itemName'),memo=$('f_memo'),qty=$('f_qty');
-  if(nameInput)nameInput.value=name;
-  if(memo && !memo.value.trim())memo.value=''; // OCR 원문은 위 입력창에 남기고 불필요한 글자는 메모에 자동 저장하지 않음
-  if(qty&&!qty.value)qty.value='1';
-  $('name').value=name;
-  status.textContent='제품명 초안을 입력했어요. OCR 원문은 위에 남아 있으며 메모에는 자동 복사하지 않았어요. 확인 후 저장해 주세요.';
- };
- let photoTicket=0;
- async function usePhoto(file){if(!file)return;const ticket=++photoTicket;shoot.disabled=true;pick.disabled=true;$('save').disabled=true;
-  try{result.value='';status.textContent='제품 사진을 첨부하고 있어요…';photoData=await imageData(file);if(ticket!==photoTicket)return;
-     await window.__sgAttachCreatePhoto(file);if(ticket!==photoTicket)return;
-     await run.onclick();if(ticket===photoTicket&&result.value.trim())apply.click();
-  }catch(e){if(ticket===photoTicket)status.textContent='⚠️ '+e.message+' · 수기 입력은 계속 가능합니다.'}
-  finally{if(ticket===photoTicket){shoot.disabled=false;pick.disabled=false;$('save').disabled=false;}}
- }
- const resetOCR=window.__sgResetOCR;window.__sgResetOCR=()=>{photoTicket++;resetOCR();shoot.disabled=false;pick.disabled=false;$('save').disabled=false;};
- pick.onchange=()=>usePhoto(pick.files?.[0]);camera.onchange=async()=>{await usePhoto(camera.files?.[0]);camera.value=''};
-
-})();
-</script><script id="sg-qr-151-multi-item">
-(()=>{'use strict';
- const $=id=>document.getElementById(id), source=$('sgProductOCRPhoto'),ocr=$('sgProductOCRPhoto')?.closest('.panel');if(!ocr)return;
- let saved=false;const area=document.createElement('div');area.className='panel';area.innerHTML='<h3>📦 사진 1장 · 여러 물품 등록</h3><p class="hint">위에서 사진을 불러와 OCR을 실행한 뒤 제품 구분을 누르세요. 주문 캡처의 인식 오류는 직접 수정할 수 있습니다. 저장 전 각 제품을 확인하세요.</p><button type="button" id="sgMultiParse" class="secondary">🔎 OCR 문자에서 제품 구분</button><button type="button" id="sgMultiAdd" class="secondary">➕ 제품 한 개 직접 추가</button><div id="sgMultiRows"></div><button type="button" id="sgMultiSave" hidden>💾 확인한 물품 모두 등록 · QR 생성</button><p id="sgMultiStatus" class="hint" role="status"></p>';
- ocr.append(area);const rows=$('sgMultiRows'),msg=$('sgMultiStatus'),save=$('sgMultiSave');
- function add(name='',qty=1,memo=''){
-  const div=document.createElement('div');div.className='panel sg-multi-row';
-  const heading=document.createElement('strong');heading.textContent='📦 물품 '+(rows.children.length+1);
-  const nm=document.createElement('input');nm.placeholder='물품명 (필수)';nm.value=name;
-  const q=document.createElement('input');q.type='number';q.min='0';q.step='1';q.value=qty;
-  const place=document.createElement('input');place.placeholder='보관 장소 (예: 서랍장 A)';place.value=$('f_storage')?.value||'';
-  const loc=document.createElement('input');loc.placeholder='상세 위치';loc.value=$('f_location')?.value||'';
-  const note=document.createElement('textarea');note.placeholder='메모 (선택)';note.value=memo;
-  const remove=document.createElement('button');remove.type='button';remove.className='secondary';remove.textContent='이 제품 제외';remove.onclick=()=>{div.remove();refresh()};
-  for(const [label,control] of [['물품명',nm],['수량',q],['보관 장소',place],['상세 위치',loc],['메모',note]]){const l=document.createElement('label');l.textContent=label;div.append(l,control)}div.prepend(heading);div.append(remove);rows.append(div);div._values=()=>({name:nm.value.trim(),qty:Number(q.value),storage:place.value.trim(),location:loc.value.trim(),memo:note.value.trim()});refresh();
- }
- function refresh(){if(rows.children.length)saved=false;save.hidden=!rows.children.length;[...rows.children].forEach((d,i)=>d.querySelector('strong').textContent='📦 물품 '+(i+1))}
- function parse(text){
-  const lines=text.split(/\n/).map(s=>s.replace(/\s+/g,' ').trim()).filter(Boolean);
-  const noise=/^(주문|결제|합계|총액|배송|쿠팡|장바구니|상품정보|구매|할인|판매자|수량|옵션|도착|무료|가격|카드|원$|원\s|₩|[\d,]+\s*원|\d{1,2}:\d{2})/i;
-  const useful=lines.filter(s=>/[가-힣A-Za-z]{2,}/.test(s)&&!noise.test(s)&&s.length>=5&&!/https?:|www\.|주문번호|배송지|전화번호/.test(s));
-  const names=[];for(const line of useful){if(names.some(x=>x===line||x.includes(line)&&line.length<15))continue;names.push(line)}
-  // A heuristic only: never silently save every OCR line as a separate item.
-  const likely=names.filter(s=>/(님봇|niimbot|b21|라벨|프린터|전자|모델|제품|세트|용지|감열|충전|케이블|공구)/i.test(s));
-  if(likely.length>=2){const a=likely.find(s=>/(프린터|b21|pro)/i.test(s));const b=likely.find(s=>/(라벨지|감열지|라벨 용지|40\s*[x×*]\s*30)/i.test(s)&&s!==a);if(a&&b)return [a,b]}
-  return [];
- }
- $('sgMultiParse').onclick=()=>{rows.replaceChildren();const text=$('sgProductOCRPhoto')?.closest('.panel')?.querySelector('textarea')?.value||'';const candidates=parse(text);if(candidates.length){candidates.forEach(n=>add(n));msg.textContent='제품 '+candidates.length+'개 후보를 찾았어요. 제품명과 수량을 확인하고 잘못된 후보는 수정하거나 제외하세요.'}else{add();add();msg.textContent='제품을 확실히 구분하지 못했어요. 2개 입력칸을 만들었으니 OCR 원문을 보며 제품명을 직접 입력해 주세요.'}};
- $('sgMultiAdd').onclick=()=>{add();msg.textContent='제품 입력칸을 추가했어요.'};
- function pngFor(url){if(typeof qrcode==='undefined')throw Error('QR 생성 라이브러리 연결이 필요합니다.');const qr=qrcode(0,'M');if(qrcode.stringToBytesFuncs?.['UTF-8'])qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];qr.addData(url,'Byte');qr.make();const count=qr.getModuleCount(),unit=5,c=document.createElement('canvas');c.width=c.height=(count+8)*unit;const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#000';for(let y=0;y<count;y++)for(let x=0;x<count;x++)if(qr.isDark(y,x))ctx.fillRect((x+4)*unit,(y+4)*unit,unit,unit);return c.toDataURL('image/png')}
- save.onclick=()=>{
-  if(saved){msg.textContent='이미 등록 완료된 물품입니다. 새 등록은 새문서에서 시작해 주세요.';return}
-  const values=[...rows.children].map(d=>d._values());if(!values.length)return;
-  if(values.some(v=>!v.name||!Number.isInteger(v.qty)||v.qty<0)){msg.textContent='⚠️ 물품명과 수량(0 이상 정수)을 확인해 주세요.';return}
-  const IK='smart-qr-inventory-v1',QK='smart-qr-generator-v1',beforeInv=localStorage.getItem(IK),beforeQR=localStorage.getItem(QK);
-  try{
-   const db=JSON.parse(beforeInv||'null')||{items:[],places:[],seqItem:0,seqPlace:0};if(!Array.isArray(db.items)||!Array.isArray(db.places))throw Error('물품관리 저장 데이터 형식이 올바르지 않습니다.');
-   const list=JSON.parse(beforeQR||'[]');if(!Array.isArray(list))throw Error('QR 목록 데이터 형식이 올바르지 않습니다.');
-   const codes=new Set([...db.items,...db.places].map(x=>x.code));let seq=db.seqItem||0,placeSeq=db.seqPlace||0;
-   const now=new Date().toISOString(),base=new URL(location.href);base.searchParams.delete('sg_item');base.hash='';
-   const photo=$('createPhotoPreview')?.getAttribute('src')||'';
-   for(const v of values){
-    let place=db.places.find(p=>p.name===v.storage||p.code===v.storage);
-    if(v.storage&&!place){let c;do{c='LOC-'+String(++placeSeq).padStart(4,'0')}while(codes.has(c));codes.add(c);place={code:c,name:v.storage,note:'',createdAt:now,updatedAt:now};db.places.push(place)}
-    let code;do{code='SG-'+String(++seq).padStart(4,'0')}while(codes.has(code));codes.add(code);
-    const url=new URL(base.href);url.searchParams.set('sg_item',code);const png=pngFor(url.href);
-    db.items.push({code,name:v.name,place:place?.code||'',location:v.location,qty:v.qty,memo:v.memo,photo,qrImage:png,createdAt:now,updatedAt:now});
-    list.unshift({id:Date.now()+seq,name:v.name,type:'inventory',inventoryCode:code,fields:{itemName:v.name,storage:v.storage,location:v.location,qty:String(v.qty),memo:v.memo},photo,details:url.href,qr:png,createdAt:now,updatedAt:now});
-   }
-   db.seqItem=seq;db.seqPlace=placeSeq;
-   const serializedInv=JSON.stringify(db),serializedQR=JSON.stringify(list);
-   localStorage.setItem(IK,serializedInv);localStorage.setItem(QK,serializedQR);
-   saved=true;rows.replaceChildren();refresh();saved=true;save.hidden=true;
-   window.__sgReloadQRList?.();window.__sgRefreshInventory?.();window.dispatchEvent(new Event('sg-inventory-updated'));
-   msg.textContent='✅ '+values.length+'개 물품과 QR 저장 완료. 물품관리 목록에 즉시 반영했습니다.';
-   document.querySelector('nav button[data-tab="inventory"]')?.click();
-   alert('물품 '+values.length+'개와 QR '+values.length+'개 저장 완료! 재실행 없이 물품관리 목록에서 확인하세요.');
-  }catch(e){try{if(beforeInv===null)localStorage.removeItem(IK);else localStorage.setItem(IK,beforeInv);if(beforeQR===null)localStorage.removeItem(QK);else localStorage.setItem(QK,beforeQR)}catch(_){}msg.textContent='⚠️ 저장 실패: '+e.message+' · 기존 데이터는 유지했어요.'}
- };
-})();
-</script>
-<script id="sg-three-level">
-(()=>{'use strict';
- const key='smart-qr-inventory-v1',root=document.getElementById('inventory');
- const section=document.createElement('div');section.className='panel';section.id='sgHierarchy';
- const title=document.createElement('h2');title.textContent='🗄️ 3단계 보관 구조';
- const tip=document.createElement('p');tip.className='hint';tip.textContent='서랍장 → 중간 보관함 → 물품을 눌러 펼쳐보세요. 각 항목의 QR 저장은 아래 물품 목록에서 할 수 있습니다.';
- const body=document.createElement('div');section.append(title,tip,body);
- document.getElementById('invList').before(section);
- const read=()=>{try{const d=JSON.parse(localStorage.getItem(key)||'{}');return {items:Array.isArray(d.items)?d.items:[],places:Array.isArray(d.places)?d.places:[]}}catch(e){return {items:[],places:[]}}};
- function draw(){const d=read();body.replaceChildren();
- const cabinets=d.places.filter(p=>p.kind==='cabinet'||(!p.kind&&!p.parent));
- const make=(name,indent,code)=>{const x=document.createElement('div');x.style.cssText='padding:7px 9px;margin:4px 0 4px '+indent+'px;border:1px solid #f1d2e0;border-radius:10px;background:#fff9fc;overflow-wrap:anywhere';x.textContent=name;return x};
- if(!cabinets.length&&!d.items.length)body.append(make('등록된 서랍장이나 물품이 없습니다.',0));
- cabinets.forEach(c=>{
-  const wrap=document.createElement('details');wrap.open=false;
-  const bins=d.places.filter(p=>p.parent===c.code),direct=d.items.filter(i=>i.place===c.code);
-  const h=document.createElement('summary');h.textContent='① 🗄️ '+c.name+' ('+c.code+') · 보관함 '+bins.length+'개';h.style.cssText='padding:9px;cursor:pointer;font-weight:700';wrap.append(h);
-  bins.forEach(b=>{const inner=document.createElement('details');inner.style.marginLeft='15px';const items=d.items.filter(i=>i.place===b.code);
-   const bh=document.createElement('summary');bh.textContent='② 📦 '+b.name+' ('+b.code+') · 물품 '+items.length+'종';bh.style.cssText='padding:8px;cursor:pointer';inner.append(bh);
-   items.forEach(i=>inner.append(make('③ 🏷️ '+i.name+' · '+i.code+' · '+i.qty+'개',18)));wrap.append(inner)});
-  direct.forEach(i=>wrap.append(make('③ 🏷️ '+i.name+' · '+i.code+' · '+i.qty+'개 (서랍장 직접 보관)',18)));
-  body.append(wrap);
- });
- const unassigned=d.items.filter(i=>!i.place||!d.places.some(p=>p.code===i.place));
- if(unassigned.length){const h=document.createElement('h3');h.textContent='미지정 물품 '+unassigned.length+'종';body.append(h);unassigned.forEach(i=>body.append(make('🏷️ '+i.name+' · '+i.code,0)))}
- }
- const original=document.getElementById('invList');
- new MutationObserver(draw).observe(original,{childList:true});
- draw();
-})();
-</script><script id="sg-qr-163-native-bin-controls">(()=>{'use strict';const $=id=>document.getElementById(id),KEY='smart-qr-inventory-v1';const category=$('sgBinCategory'),number=$('sgBinNumber'),history=$('sgBinCategoryHistory'),name=$('invName');function places(){try{return JSON.parse(localStorage.getItem(KEY)||'{}').places||[]}catch(e){return []}}function refresh(){history.replaceChildren();[...new Set(places().filter(p=>p.kind==='bin').map(p=>p.category||p.name.replace(/\s+\d+$/,'')).filter(Boolean))].sort().forEach(v=>history.append(new Option(v,v)))}function suggest(){const cat=category.value.trim(),parent=$('sgParent').value;if(!cat)return;const used=new Set(places().filter(p=>p.kind==='bin'&&p.parent===parent&&(p.category||p.name.replace(/\s+\d+$/,''))===cat).map(p=>Number(p.categoryNumber||p.name.match(/\s(\d+)$/)?.[1])));let n=1;while(used.has(n))n++;number.value=n;updateName()}function updateName(){if(category.value.trim()&&Number(number.value)>0)name.value=category.value.trim()+' '+Number(number.value)}category.addEventListener('input',suggest);number.addEventListener('input',updateName);$('sgParent').addEventListener('change',suggest);$('sgBinMode').addEventListener('click',()=>{refresh();name.placeholder='예: 전자기기 1';});$('sgCabinetMode').addEventListener('click',()=>{name.placeholder='예: 거실 서랍장';});$('invPlaceMode').addEventListener('click',()=>{name.placeholder='예: 거실 서랍장';});$('invList').addEventListener('click',e=>{if(e.target?.textContent?.trim()==='수정')queueMicrotask(refresh)});refresh();})();</script>
-<style id="sg-qr-166-style">
-#sgDupPanel{margin-top:16px;border:1px solid #ecc3d9;background:#fff9fc;border-radius:16px;padding:14px}
-#sgDupPanel h3{margin:0 0 8px;font-size:17px}
-.sg-dup-row{border-top:1px solid #f0dbe5;padding:10px 0}
-.sg-dup-meta{font-size:12px;color:#806b7a;line-height:1.6}
-.sg-dup-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:5px}
-.sg-dup-controls select{flex:1;min-width:130px;max-width:240px}
-.sg-dup-controls button{width:auto;padding:9px}
-.sg-dup-pill{display:inline-block;border-radius:30px;padding:3px 8px;background:#f7e3ee;font-size:12px;margin:3px}
-</style>
-<script id="sg-qr-166-duplicates">
-(()=>{'use strict';
-const IK='smart-qr-inventory-v1';
-const $=id=>document.getElementById(id);
-const statuses=['보관','이동','처분 예정','처분 완료'];
-const read=()=>{try{const d=JSON.parse(localStorage.getItem(IK)||'{}');return {items:Array.isArray(d.items)?d.items:[],places:Array.isArray(d.places)?d.places:[],...d}}catch(e){return {items:[],places:[]}}};
-const normalize=v=>String(v||'').normalize('NFKC').toLocaleLowerCase('ko').replace(/[\s\-_]+/g,'').trim();
-const path=(id,places)=>{const seen=new Set(),names=[];let p=places.find(x=>x.code===id);while(p&&!seen.has(p.code)){seen.add(p.code);names.unshift(p.name||p.code);p=places.find(x=>x.code===p.parent)}return names.join(' / ')||'미지정'};
-const panel=document.createElement('div');panel.id='sgDupPanel';
-const inv=$('inventory'),searchBar=$('invSearchBar');if(!inv||!searchBar)return;
-searchBar.after(panel);
-let query='',onlyDuplicates=false;
-function render(){
- const db=read(),items=db.items,places=db.places;
- const groups=new Map();
- for(const x of items){const k=normalize(x.name);if(!k)continue;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x)}
- const duplicateGroups=[...groups.values()].filter(g=>g.length>1).sort((a,b)=>a[0].name.localeCompare(b[0].name,'ko'));
- const displayed=[...groups.values()].filter(g=>(!onlyDuplicates||g.length>1)&&(!query||g.some(x=>[x.name,x.code,x.location,x.memo,path(x.place,places)].join(' ').toLocaleLowerCase('ko').includes(query.toLocaleLowerCase('ko'))))).sort((a,b)=>a[0].name.localeCompare(b[0].name,'ko'));
- panel.replaceChildren();
- const heading=document.createElement('h3');heading.textContent='🔍 중복 물품 검색 · 정리 관리';panel.append(heading);
- const desc=document.createElement('p');desc.className='hint';desc.textContent='같은 물품명(공백·하이픈 무시)으로 묶어 전체 수량과 위치를 보여줍니다. 중복이라고 자동 삭제하지 않으며 상태만 기록합니다.';panel.append(desc);
- const stat=document.createElement('p');stat.className='hint';stat.textContent=`등록 물품 ${items.length}종 · 중복 이름 ${duplicateGroups.length}그룹 · 처분 예정 ${items.filter(x=>x.organizeStatus==='처분 예정').length}건`;panel.append(stat);
- const input=document.createElement('input');input.placeholder='물품명·관리번호·보관위치 검색';input.value=query;input.setAttribute('aria-label','중복 물품 검색');input.oninput=()=>{query=input.value;render();const field=panel.querySelector('input');field?.focus();field?.setSelectionRange(query.length,query.length)};panel.append(input);
- const toggle=document.createElement('button');toggle.type='button';toggle.className='secondary';toggle.textContent=onlyDuplicates?'전체 물품 보기':'중복 물품만 보기';toggle.onclick=()=>{onlyDuplicates=!onlyDuplicates;render()};panel.append(toggle);
- const note=document.createElement('p');note.className='hint';note.textContent=`검색 결과 ${displayed.length}그룹`;panel.append(note);
- if(!displayed.length){const p=document.createElement('p');p.className='empty';p.textContent='해당 물품이 없습니다.';panel.append(p)}
- for(const group of displayed){
-  const row=document.createElement('div');row.className='sg-dup-row';
-  const title=document.createElement('strong');title.textContent=group[0].name+' · 전체 '+group.reduce((sum,x)=>sum+(Number(x.qty)||0),0)+'개'+(group.length>1?' · 중복 '+group.length+'건':'');row.append(title);
-  for(const x of group){
-   const detail=document.createElement('div');detail.className='sg-dup-meta';detail.textContent=`${x.code} · ${path(x.place,places)}${x.location?' / '+x.location:''} · ${Number(x.qty)||0}개`;row.append(detail);
-   const controls=document.createElement('div');controls.className='sg-dup-controls';
-   const sel=document.createElement('select');sel.setAttribute('aria-label',x.name+' 정리 상태');
-   for(const status of statuses)sel.add(new Option(status,status));
-   sel.value=statuses.includes(x.organizeStatus)?x.organizeStatus:'보관';
-   const save=document.createElement('button');save.type='button';save.className='secondary';save.textContent='상태 저장';
-   save.onclick=()=>{
-    const latest=read(),target=latest.items.find(y=>y.code===x.code);
-    if(!target)return alert('해당 물품을 찾지 못했습니다. 목록을 다시 확인해 주세요.');
-    const value=sel.value;
-    if(value==='처분 완료'&&!confirm('처분 완료로 표시할까요? 물품 데이터는 삭제하지 않고 기록을 보존합니다.'))return;
-    target.organizeStatus=value;target.organizeUpdatedAt=new Date().toISOString();
-    try{localStorage.setItem(IK,JSON.stringify(latest));render();alert('정리 상태 저장 완료 · '+target.name+' · '+value)}
-    catch(e){alert('저장 실패: 기존 기록을 유지했습니다. 저장 공간을 확인해 주세요.')}
-   };
-   controls.append(sel,save);row.append(controls);
-  }panel.append(row)
- }
- const foot=document.createElement('p');foot.className='hint';foot.textContent='💡 구매 전 이 화면에서 먼저 검색해 보세요. 실제 물건을 처분한 뒤에도 기록은 남으며, 필요하면 기존 물품관리 수정 메뉴에서 수량을 변경하세요.';panel.append(foot)
-}
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.tab==='inventory')setTimeout(render,0)}));
-window.addEventListener('focus',render);
-$('invSave')?.addEventListener('click',()=>setTimeout(render,0));
-$('invRestore')?.addEventListener('change',()=>setTimeout(render,350));
-render();
-})();
-</script>
+});</script>
 <script>
-(()=>{'use strict';
-const IK='smart-qr-inventory-v1', $=id=>document.getElementById(id), pane=$('sgEasyPane'), counts=$('sgEasyCounts');let tab='',lastPlace='',lastCabinet='',picture='';
-const read=()=>{try{const d=JSON.parse(localStorage.getItem(IK)||'null');return d&&Array.isArray(d.items)&&Array.isArray(d.places)?d:{items:[],places:[],seqItem:0,seqPlace:0}}catch(e){return {items:[],places:[],seqItem:0,seqPlace:0}}};
-function write(d){localStorage.setItem(IK,JSON.stringify(d));window.__sgRefreshInventory?.();refresh();window.dispatchEvent(new Event('sg-inventory-updated'))}
-const elem=(tag,attrs={},txt)=>{const e=document.createElement(tag);for(const [k,v] of Object.entries(attrs)){if(k==='className')e.className=v;else e.setAttribute(k,v)}if(txt!==undefined)e.textContent=txt;return e};
-function field(label,kind='text',placeholder=''){const wrap=elem('div'),lab=elem('label',{},label),input=elem(kind==='textarea'?'textarea':kind==='select'?'select':'input');if(!['textarea','select'].includes(kind))input.type=kind;input.placeholder=placeholder;wrap.append(lab,input);pane.append(wrap);return input}
-function button(label,fn,secondary=false){const b=elem('button',{type:'button',className:secondary?'secondary':''},label);b.onclick=fn;pane.append(b);return b}
-function newCode(d,prefix){let n=Math.max(prefix==='SG'?(Number(d.seqItem)||0):(Number(d.seqPlace)||0),0)+1;while([...d.items,...d.places].some(x=>x.code===prefix+'-'+String(n).padStart(4,'0')))n++;return prefix+'-'+String(n).padStart(4,'0')}
-function optionList(select,arr,blank){select.add(new Option(blank,''));arr.forEach(x=>select.add(new Option(x.label,x.value)))}
-function labelPlace(p,d){const parent=d.places.find(x=>x.code===p.parent);return (parent?parent.name+' / ':'')+p.name}
-function refresh(){const d=read();counts.textContent='🗄️ 서랍장 '+d.places.filter(x=>x.kind==='cabinet').length+'개 · 📦 중간보관함 '+d.places.filter(x=>x.kind==='bin').length+'개 · 🏷️ 물품 '+d.items.length+'개'}
-function message(s){const p=elem('p',{className:'hint'},s);pane.append(p)}
-function selectTab(t){tab=t;picture='';pane.hidden=false;pane.replaceChildren();document.querySelectorAll('[data-easy]').forEach(b=>b.classList.toggle('active',b.dataset.easy===t));const d=read();
-if(t==='cabinet'){
- pane.append(elem('h3',{},'🗄️ 서랍장 등록'));message('서랍장 이름만 입력하면 바로 등록됩니다.');const name=field('서랍장 이름','text','예: 거실 서랍장');const note=field('설명 (선택)','text','예: TV 옆');button('💾 서랍장 저장',()=>{const v=name.value.trim();if(!v)return alert('서랍장 이름을 입력해 주세요.');if(d.places.some(x=>x.kind==='cabinet'&&x.name===v))return alert('같은 이름의 서랍장이 이미 있습니다.');const c=newCode(d,'LOC');d.places.push({code:c,name:v,kind:'cabinet',parent:'',note:note.value.trim(),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});d.seqPlace=Math.max(Number(d.seqPlace)||0,Number(c.split('-')[1]));try{write(d);lastCabinet=c;alert('서랍장 등록 완료 · '+v);selectTab('bin')}catch(e){alert('저장 실패: '+e.message)}});}
-if(t==='bin'){
- pane.append(elem('h3',{},'📦 중간보관함 등록'));const cabinets=d.places.filter(x=>x.kind==='cabinet'||(!x.kind&&!x.parent));if(!cabinets.length){message('먼저 서랍장을 등록해야 해요. 아래 버튼을 누르면 바로 등록할 수 있습니다.');button('➕ 서랍장 먼저 등록하기',()=>selectTab('cabinet'));return}
- const parent=field('상위 서랍장','select');optionList(parent,cabinets.map(x=>({value:x.code,label:x.name})),'서랍장 선택');parent.value=cabinets.some(x=>x.code===lastCabinet)?lastCabinet:cabinets[0].code;const cat=field('보관함 분류','text','예: 전자기기');const num=field('번호 (자동 추천)','number');num.min=1;num.value='1';function suggest(){const used=d.places.filter(x=>x.kind==='bin'&&x.parent===parent.value&&x.category===cat.value.trim()).map(x=>Number(x.categoryNumber)||0);let n=1;while(used.includes(n))n++;num.value=n}cat.addEventListener('input',suggest);parent.addEventListener('change',suggest);
- button('💾 중간보관함 저장',()=>{const category=cat.value.trim(),n=Number(num.value);if(!parent.value||!category||!Number.isInteger(n)||n<1)return alert('서랍장, 분류, 번호를 확인해 주세요.');const name=category+' '+n;if(d.places.some(x=>x.parent===parent.value&&x.name===name))return alert('이미 등록된 보관함입니다.');const c=newCode(d,'LOC');d.places.push({code:c,name,kind:'bin',parent:parent.value,category,categoryNumber:n,note:'',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});d.seqPlace=Math.max(Number(d.seqPlace)||0,Number(c.split('-')[1]));try{write(d);lastPlace=c;lastCabinet=parent.value;alert('중간보관함 등록 완료 · '+name);selectTab('item')}catch(e){alert('저장 실패: '+e.message)}});}
-if(t==='item'){
- pane.append(elem('h3',{},'📷 물품 빠른 등록'));message('사진과 물품명만으로 등록 가능해요. 같은 보관함을 유지하며 연속 등록합니다.');const place=field('보관함 (선택)','select');optionList(place,d.places.map(x=>({value:x.code,label:labelPlace(x,d)})),'미지정 · 나중에 선택');place.value=d.places.some(x=>x.code===lastPlace)?lastPlace:'';if(!d.places.length)button('➕ 보관함 먼저 만들기 (선택)',()=>selectTab('cabinet'),true);const photo=field('물품 사진 (선택)','file');photo.accept='image/*';const preview=elem('img',{alt:'물품 사진 미리보기'});pane.append(preview);photo.onchange=async()=>{const f=photo.files?.[0];if(!f)return;try{const url=URL.createObjectURL(f);const img=new Image();await new Promise((ok,fail)=>{img.onload=ok;img.onerror=fail;img.src=url});const c=document.createElement('canvas'),scale=Math.min(1,650/Math.max(img.width,img.height));c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);picture=c.toDataURL('image/jpeg',.6);preview.src=picture;URL.revokeObjectURL(url)}catch(e){alert('사진 불러오기 실패')}};
- const name=field('물품명','text','예: USB-C 충전기');const qty=field('수량','number');qty.min=0;qty.step=1;qty.value=1;const detail=field('상세 위치 (선택)','text','예: 오른쪽 3번째 칸');button('💾 저장하고 다음 물품 등록',()=>{const n=name.value.trim(),q=Number(qty.value);if(!n||!Number.isInteger(q)||q<0)return alert('물품명과 수량을 확인해 주세요.');const c=newCode(d,'SG');d.items.push({code:c,name:n,place:place.value,location:detail.value.trim(),qty:q,memo:'',photo:picture,qrImage:'',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});d.seqItem=Math.max(Number(d.seqItem)||0,Number(c.split('-')[1]));try{write(d);lastPlace=place.value;const msg=elem('p',{className:'hint'},'✅ '+n+' 저장 완료 · '+c+' · 같은 보관함으로 계속 등록하세요.');pane.insertBefore(msg,pane.firstChild);name.value='';detail.value='';photo.value='';preview.removeAttribute('src');picture='';name.focus()}catch(e){d.items.pop();alert('저장 실패: '+e.message)}});message('QR 스티커는 아래 기존 상세 관리에서 물품별 QR 저장 버튼으로 만들 수 있어요.');}
-if(t==='find'){
- pane.append(elem('h3',{},'🔎 물품 · 보관함 조회'));const query=field('이름 · 관리번호 · 보관 위치 검색','search','예: 충전기 또는 SG-0001');
- const registered=field('📋 등록된 항목에서 선택','select');
- const populateRegistered=()=>{const data=read(),prior=registered.value;registered.replaceChildren(new Option('등록된 항목 선택 ('+(data.items.length+data.places.length)+'개)',''));const groupPlaces=elem('optgroup',{label:'🗄️ 서랍장 · 보관함'});const groupItems=elem('optgroup',{label:'📦 물품'});const byCode=(a,b)=>String(a.code||'').localeCompare(String(b.code||''),'ko',{numeric:true});data.places.slice().sort(byCode).forEach(x=>groupPlaces.append(new Option(x.name+' · '+x.code,x.code)));data.items.slice().sort(byCode).forEach(x=>groupItems.append(new Option(x.name+' · '+x.code,x.code)));if(data.places.length)registered.append(groupPlaces);if(data.items.length)registered.append(groupItems);if([...data.places,...data.items].some(x=>x.code===prior))registered.value=prior};
- populateRegistered();const results=elem('div');pane.append(results);const render=()=>{results.replaceChildren();const q=query.value.trim().toLowerCase();if(!q){results.append(elem('p',{className:'hint'},'검색어를 입력하면 물품과 보관함을 찾을 수 있어요.'));return}const data=read();const matched=[...data.items.map(x=>({x,item:true})),...data.places.map(x=>({x,item:false}))].filter(({x})=>([x.code,x.name,x.location,x.memo,x.note,labelPlace(data.places.find(p=>p.code===x.place)||{name:''},data)].join(' ')).toLowerCase().includes(q));results.append(elem('p',{className:'hint'},'검색 결과 '+matched.length+'건'));matched.slice(0,80).forEach(({x,item})=>{const row=elem('div',{className:'sg-result'});row.append(elem('strong',{},(item?'📦 ':'🗄️ ')+x.name+' · '+x.code));row.append(elem('p',{className:'hint'},item?'수량 '+x.qty+' · '+(data.places.find(p=>p.code===x.place)?labelPlace(data.places.find(p=>p.code===x.place),data):'위치 미지정')+' / '+(x.location||''):x.note||'보관함'));if(x.photo){const im=elem('img',{src:x.photo,alt:x.name});row.append(im)}const qr=elem("button",{type:"button",className:"secondary"},"🖼️ QR 보기 · 저장");qr.onclick=()=>window.__sgStickerByCode?.(x.code);row.append(qr);if(!item){const children=data.places.filter(p=>p.parent===x.code),goods=data.items.filter(g=>g.place===x.code||children.some(c=>c.code===g.place));row.append(elem("p",{className:"hint"},"하위 보관함 "+children.length+"개 · 포함 물품 "+goods.length+"개"));if(children.length||goods.length){const details=elem("details"),summary=elem("summary",{},"📂 내부 목록 펼치기");details.append(summary);children.forEach(c=>details.append(elem("p",{className:"hint"},"📦 "+c.name)));goods.forEach(g=>details.append(elem("p",{className:"hint"},"🏷️ "+g.name+" · "+g.code)));row.append(details)}}results.append(row)})};query.oninput=()=>{registered.value='';render()};registered.onchange=()=>{if(!registered.value)return;query.value=registered.value;render();query.blur()};render();button('📷 QR 카메라로 조회',()=>{const legacy=$('sgAdvanced');$('invCamera').click();$('invSearchBar').scrollIntoView({behavior:'smooth',block:'start'})},true);}
+'use strict';
+const $=id=>document.getElementById(id);
+const empty=()=>({cab:[],bin:[],item:[],cabNext:0,itemNext:0,qrNext:0,qr:[]});
+const dbp=new Promise((ok,fail)=>{
+ try {
+  const q=indexedDB.open('sanggeun-smart-qr-v2',1);
+  q.onupgradeneeded=()=>{q.result.createObjectStore('state');q.result.createObjectStore('photos')};
+  q.onsuccess=()=>{q.result.onversionchange=()=>q.result.close();ok(q.result)};
+  q.onerror=()=>fail(q.error);q.onblocked=()=>fail(Error('다른 창을 닫은 뒤 다시 열어 주세요.'));
+ } catch(e){fail(e)}
+});
+let data=empty(),ready=false,cabId='',binId='',tab='home',draftPhoto=null,ocrJob=0,photoBusy=false,detailToken=0,detailURL='',draftURL='';
+const openCab=new Set(),openBin=new Set();
+const now=()=>new Date().toISOString();
+function message(id,text='',error=false){const e=$(id);e.textContent=text;e.dataset.error=String(error)}
+function node(tag,text='',cls=''){const el=document.createElement(tag);if(text)el.textContent=text;if(cls)el.className=cls;return el}
+function btn(label,run,cls=''){const b=node('button',label,cls);b.type='button';b.onclick=run;return b}
+function err(e){return e?.name==='QuotaExceededError'?'저장 공간이 부족합니다. 기존 기록은 변경하지 않았어요.':(e?.message||'작업을 완료하지 못했습니다.')}
+function byId(list,id){return list.find(e=>e.id===id)}
+function pathFor(item){const b=byId(data.bin,item.bin),c=b&&byId(data.cab,b.cab);return [c&&caption(c,'서랍장'),b&&caption(b,'중간보관함'),caption(item,'물품')].filter(Boolean).join(' → ')}
+function caption(r,type){const basic=type+' '+r.no;return !r.name||r.name===basic?basic:basic+' · '+r.name}
+function code(prefix,n){return prefix+'-'+String(n).padStart(4,'0')}
+function liveURL(id){if(!/^https?:$/.test(location.protocol))throw Error('QR 라벨을 만들려면 먼저 배포된 웹 주소에서 앱을 열어 주세요.');const u=new URL(location.href);u.hash='';u.search='';u.searchParams.set('sg_v','2');u.searchParams.set('sg_item',id);return u.href}
+async function read(store,key){const db=await dbp;return new Promise((ok,fail)=>{const t=db.transaction(store,'readonly');const q=t.objectStore(store).get(key);q.onsuccess=()=>ok(q.result);q.onerror=()=>fail(q.error);})}
+async function refresh(){data=(await read('state','current'))||empty();return data}
+async function write(apply){
+ const db=await dbp;
+ return new Promise((ok,fail)=>{
+  const t=db.transaction(['state','photos'],'readwrite'),s=t.objectStore('state'),p=t.objectStore('photos'),q=s.get('current');let d,result,problem;
+  q.onsuccess=()=>{try{d=q.result||empty();result=apply(d,p);s.put(d,'current')}catch(e){problem=e;t.abort()}};
+  t.oncomplete=()=>{data=d;ok(result)};
+  t.onabort=()=>fail(problem||t.error||Error('저장되지 않았습니다.'));
+  t.onerror=()=>{};
+ });
 }
-const inv=$('inventory'),legacy=$('sgLegacy'),advanced=$('sgAdvanced');const tools=$('sgEasy');const children=[...inv.children];for(const child of children){if(child.id==='sgEasy')continue;legacy.append(child)}
-$('sgEasyPane').after($('invSearchBar'),$('invList'));
-const scanTools=$('invSearchBar'),scanText=$('invResult');
-const scanFile=document.createElement('input');scanFile.type='file';scanFile.accept='image/*';scanFile.hidden=true;
-const scanButton=document.createElement('button');scanButton.type='button';scanButton.className='secondary';scanButton.textContent='🖼️ QR 사진으로 조회';
-scanButton.onclick=()=>scanFile.click();
-scanFile.onchange=async()=>{const file=scanFile.files?.[0];if(!file)return;try{scanText.textContent='QR 사진을 읽는 중…';await window.__sgLookupPhoto(file)}catch(err){scanText.textContent='QR을 읽지 못했습니다 · '+err.message}finally{scanFile.value=''}};
-scanTools.append(scanButton,scanFile);$('invForm').hidden=true;$('sgEditFormAnchor').append($('invForm'));
-// Keep the old form and all its event handlers intact inside expandable advanced tools.
-refresh();document.querySelectorAll('[data-easy]').forEach(b=>b.addEventListener('click',()=>selectTab(b.dataset.easy)));selectTab('item');
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.tab==='inventory')refresh()}));
-})();
-</script>
-<script id="sg-quick-manage-171">
-(()=>{'use strict';
-const IK='smart-qr-inventory-v1',root=document.getElementById('sgManageList'),search=document.getElementById('sgManageSearch');
-const read=()=>{try{const d=JSON.parse(localStorage.getItem(IK)||'null');return d&&Array.isArray(d.items)&&Array.isArray(d.places)?d:{items:[],places:[]}}catch(e){return {items:[],places:[]}}};
-function render(){const d=read(),q=search.value.trim().toLowerCase();root.replaceChildren();const all=[...d.places.map(x=>({x,item:false})),...d.items.map(x=>({x,item:true}))];const matched=all.filter(({x})=>[x.name,x.code,x.category].join(' ').toLowerCase().includes(q));
-const info=document.createElement('p');info.className='hint';info.textContent='등록 '+all.length+'건 · 표시 '+Math.min(matched.length,100)+'건';root.append(info);
-matched.slice(0,100).forEach(({x,item})=>{const row=document.createElement('div');row.className='sg-result';const label=document.createElement('strong');label.textContent=(item?'🏷️ 물품':x.kind==='bin'?'📦 중간보관함':'🗄️ 서랍장')+' · '+x.name+' ('+x.code+')';row.append(label);const controls=document.createElement('div');controls.className='row';
-const edit=document.createElement('button');edit.type='button';edit.className='secondary';edit.textContent='✏️ 수정';edit.onclick=()=>{if(item){document.getElementById('sgAdvanced').open=true;window.__sgEditInventoryByCode?.(x.code)}else window.__sgEditPlaceByCode?.(x.code)};
-const del=document.createElement('button');del.type='button';del.className='secondary';del.textContent='🗑️ 삭제';del.onclick=()=>window.__sgSafeDeleteInventory?.(x.code,item);
-const qr=document.createElement("button");qr.type="button";qr.className="secondary";qr.textContent="🖼️ QR 보기 · 저장";qr.onclick=()=>window.__sgStickerByCode?.(x.code);controls.append(edit,del);row.append(controls,qr);root.append(row)});
-if(!matched.length){const p=document.createElement('p');p.className='hint';p.textContent='검색 결과가 없어요.';root.append(p)}
+function selection(select,options,selected,label,format){
+ select.replaceChildren(new Option(label,''));
+ for(const r of options)select.add(new Option(format(r),r.id));
+ select.value=options.some(r=>r.id===selected)?selected:'';
 }
-search.addEventListener('input',render);window.addEventListener('sg-inventory-updated',render);document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.tab==='inventory')setTimeout(render,0)}));render();
+function syncDraftUI(){
+ if(!byId(data.cab,cabId))cabId=data.cab[0]?.id||'';
+ const bins=data.bin.filter(b=>b.cab===cabId);
+ if(!byId(bins,binId))binId=bins[0]?.id||'';
+ selection($('cab'),data.cab,cabId,'서랍장을 먼저 추가해 주세요.',r=>caption(r,'서랍장'));
+ selection($('bin'),bins,binId,cabId?'중간보관함을 먼저 추가해 주세요.':'서랍장을 선택해 주세요.',r=>caption(r,'중간보관함'));
+ $('cab').disabled=!data.cab.length;$('bin').disabled=!bins.length;
+ $('addBin').disabled=!ready||!cabId;$('addCab').disabled=!ready;
+ $('saveItem').disabled=!ready||!binId||photoBusy;
+ const b=byId(bins,binId),c=byId(data.cab,cabId);
+ $('draftPath').textContent=!c?'먼저 서랍장을 추가하세요.':!b?'이 서랍장에 중간보관함을 추가하세요.':caption(c,'서랍장')+' → '+caption(b,'중간보관함')+' → 물품 '+((b.itemNext||0)+1);
+}
+function showStats(){const e=$('stats');e.replaceChildren();for(const [label,n] of [['서랍장',data.cab.length],['중간보관함',data.bin.length],['물품',data.item.length]]){const box=node('div',label,'panel tile');box.append(node('strong',String(n)+'개'));e.append(box)}}
+function go(name,{keepScroll=false}={}){
+ tab=name;for(const n of ['home','create','edit','browse'])$(n).hidden=n!==name;
+ for(const b of document.querySelectorAll('nav [data-tab]'))if(b.dataset.tab===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+ if(name==='home')showStats();if(name==='create')syncDraftUI();if(name==='browse')renderTree();if(name==='edit')renderEditList();
+ if(!keepScroll)window.scrollTo(0,0);
+}
+async function goFresh(name){if(!ready)return;try{await refresh();go(name)}catch(e){message('global',err(e),true)}}
+for(const b of document.querySelectorAll('[data-tab],[data-go]'))b.onclick=()=>goFresh(b.dataset.tab||b.dataset.go);
+$('cab').onchange=()=>{cabId=$('cab').value;binId='';syncDraftUI()};
+$('bin').onchange=()=>{binId=$('bin').value;syncDraftUI()};
+async function guarded(button,status,run){if(button.disabled)return;button.disabled=true;message(status);try{await run()}catch(e){message(status,err(e),true)}finally{button.disabled=false;syncDraftUI()}}
+$('cabForm').onsubmit=e=>{e.preventDefault();guarded($('addCab'),'createStatus',async()=>{
+ const name=$('cname').value.trim();
+ const c=await write(d=>{const no=++d.cabNext;const item={id:code('C',no),no,name:name||'서랍장 '+no,binNext:0};d.cab.push(item);return item});
+ cabId=c.id;binId='';$('cname').value='';syncDraftUI();message('createStatus',caption(c,'서랍장')+' 추가 완료. 다음은 중간보관함이에요.');
+ $('bname').focus();
+})};
+$('binForm').onsubmit=e=>{e.preventDefault();guarded($('addBin'),'createStatus',async()=>{
+ const parent=cabId,name=$('bname').value.trim();
+ const b=await write(d=>{const c=byId(d.cab,parent);if(!c)throw Error('서랍장을 먼저 선택해 주세요.');
+ const no=++c.binNext;const r={id:c.id+'-B'+no,cab:c.id,no,name:name||'중간보관함 '+no,itemNext:0};d.bin.push(r);return r});
+ binId=b.id;$('bname').value='';syncDraftUI();message('createStatus',caption(b,'중간보관함')+' 추가 완료. 이제 물품을 등록할 수 있어요.');
+ $('iname').focus();
+})};
+function bitmap(file){
+ const url=URL.createObjectURL(file),img=new Image();
+ return new Promise((ok,fail)=>{img.onload=()=>{URL.revokeObjectURL(url);ok(img)};img.onerror=()=>{URL.revokeObjectURL(url);fail(Error('사진을 열지 못했습니다. JPEG 또는 PNG로 다시 선택해 주세요.'))};img.src=url});
+}
+function canvasFor(img,limit){const scale=Math.min(1,limit/Math.max(img.naturalWidth,img.naturalHeight));const c=node('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));const ctx=c.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);return c}
+function blobFor(c,mime='image/png',quality){return new Promise((ok,fail)=>c.toBlob(v=>v?ok(v):fail(Error('이미지 파일을 만들지 못했습니다.')),mime,quality))}
+let ocrLoad;
+function loadOCR(){
+ if(window.Tesseract)return Promise.resolve(window.Tesseract);
+ if(!ocrLoad)ocrLoad=new Promise((ok,fail)=>{
+  const s=node('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.async=true;
+  const timer=setTimeout(()=>{s.remove();fail(Error('문자 인식 연결 시간이 지났어요.'))},12000);
+  function done(){clearTimeout(timer)}s.onload=()=>{done();window.Tesseract?ok(window.Tesseract):fail(Error('문자 인식을 시작하지 못했습니다.'))};s.onerror=()=>{done();fail(Error('문자 인식은 인터넷 연결이 필요해요.'))};
+  document.head.append(s);
+ }).catch(e=>{ocrLoad=null;throw e});return ocrLoad;
+}
+let ocrWorker;
+async function readWords(canvas){
+ const t=await loadOCR();
+ if(typeof t.createWorker!=='function')return (await t.recognize(canvas,'eng+kor')).data.text; 
+ if(!ocrWorker)ocrWorker=t.createWorker('eng+kor',1,{
+  workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',
+  corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1',
+  langPath:'https://tessdata.projectnaptha.com/4.0.0'
+ }).catch(e=>{ocrWorker=null;throw e});
+ return (await (await ocrWorker).recognize(canvas)).data.text;
+}
+function withTimeout(p,ms){let timer;return Promise.race([p,new Promise((_,bad)=>{timer=setTimeout(()=>bad(Error('인식에 시간이 걸리고 있어요. 사진은 첨부됐으니 직접 입력해도 돼요.')),ms)})]).finally(()=>clearTimeout(timer))}
+function ocrGuess(text){
+ const rows=text.split(/\r?\n/).map(x=>x.trim()).filter(x=>x.length>=3);
+ const usable=rows.filter(x=>/[A-Za-z가-힣]/.test(x)&&!/^(https?:|www\.|made in|warning|barcode|제조국|주의|전화)/i.test(x));
+ const model=usable.join(' ').match(/\b[A-Z]{1,7}-?\d{2,}[A-Z0-9-]*(?:\s+PRO\b)?/i)?.[0]||'';
+ const name=usable.find(x=>/라벨\s*프린터|label\s*printer/i.test(x))||usable.find(x=>!/^model[:\s]/i.test(x))||'';
+ return {name:name.slice(0,120),model:model.slice(0,80)};
+}
+async function usePhoto(file){
+ if(!file)return;const turn=++ocrJob;photoBusy=true;syncDraftUI();message('ocrState','사진을 첨부하는 중…');
+ try {
+ const img=await bitmap(file),c=canvasFor(img,1000),picture=await blobFor(c,'image/jpeg',.82);
+ if(turn!==ocrJob)return;draftPhoto=picture;
+ if(draftURL)URL.revokeObjectURL(draftURL);draftURL=URL.createObjectURL(picture);$('draftPhoto').src=draftURL;$('draftPhoto').hidden=false;
+ photoBusy=false;syncDraftUI();message('ocrState','사진 첨부 완료 · 제품 글자 인식 중…');
+ const text=String(await withTimeout(readWords(canvasFor(img,1700)),24000)||'').trim();if(turn!==ocrJob)return;
+ $('ocrMore').hidden=!text;$('ocrText').textContent=text;const guess=ocrGuess(text);
+ if(!$('iname').value.trim()&&guess.name)$('iname').value=guess.name;
+ if(!$('model').value.trim()&&guess.model)$('model').value=guess.model;
+ message('ocrState',guess.name?'사진에서 읽은 초안을 확인해 주세요.':'제품명이 읽히지 않았어요. 물품명을 직접 입력해 주세요.');
+ }catch(e){if(turn===ocrJob)message('ocrState',err(e),true)}finally{if(turn===ocrJob){photoBusy=false;syncDraftUI()}}
+}
+$('take').onclick=()=>$('takeFile').click();$('pick').onclick=()=>$('pickFile').click();
+for(const id of ['takeFile','pickFile'])$(id).onchange=e=>{const file=e.target.files?.[0];e.target.value='';usePhoto(file)};
+function clearItemDraft(){
+ ocrJob++;photoBusy=false;draftPhoto=null;if(draftURL)URL.revokeObjectURL(draftURL);draftURL='';$('draftPhoto').removeAttribute('src');$('draftPhoto').hidden=true;
+ for(const id of ['iname','model','loc','memo'])$(id).value='';$('qty').value='1';$('ocrMore').hidden=true;$('ocrText').textContent='';message('ocrState');
+}
+function qrCanvas(value){
+ if(typeof qrcode!=='function')throw Error('QR 생성기를 불러오지 못했어요.');
+ const q=qrcode(0,'M');if(qrcode.stringToBytesFuncs?.['UTF-8'])qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
+ q.addData(value,'Byte');q.make();const count=q.getModuleCount(),cell=8,border=4,c=node('canvas');c.width=c.height=(count+border*2)*cell;
+ const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#000';
+ for(let row=0;row<count;row++)for(let col=0;col<count;col++)if(q.isDark(row,col))ctx.fillRect((col+border)*cell,(row+border)*cell,cell,cell);
+ return c;
+}
+$('itemForm').onsubmit=e=>{e.preventDefault();guarded($('saveItem'),'createStatus',async()=>{
+ const name=$('iname').value.trim(),model=$('model').value.trim(),qty=Number($('qty').value),loc=$('loc').value.trim(),memo=$('memo').value.trim(),target=binId,photo=draftPhoto;
+ if(!name||!Number.isInteger(qty)||qty<0||!$('qty').value.trim())throw Error('물품명과 수량을 확인해 주세요.');
+ const item=await write((d,photos)=>{
+ const b=byId(d.bin,target);if(!b||!byId(d.cab,b.cab))throw Error('중간보관함을 먼저 선택해 주세요.');
+ const id=code('SG',++d.itemNext);qrCanvas(liveURL(id));
+ const row={id,bin:b.id,no:++b.itemNext,name,model,qty,loc,memo,photo:!!photo,updatedAt:now()};
+ d.item.push(row);if(photo)photos.put(photo,id);return row;
+ });
+ clearItemDraft();syncDraftUI();await openItem(item.id,true);
+})};
+function itemCard(x){
+ const title=caption(x,'물품')+'  ·  '+x.id;
+ return btn(title,()=>openItem(x.id),'listbtn');
+}
+function renderTree(spark=''){
+ const root=$('browseTree'),query=$('search').value.trim().toLowerCase();root.replaceChildren();
+ if(query){
+ const all=data.item.filter(x=>[x.name,x.id,x.model,x.loc,x.memo,pathFor(x)].join(' ').toLowerCase().includes(query));
+ root.append(node('p','물품 '+all.length+'개','hint'));
+ for(const x of all){const d=node('div','','panel');d.append(itemCard(x),node('p',pathFor(x),'hint path'));root.append(d)}
+ return;
+ }
+ if(!data.cab.length){root.append(node('div','아직 서랍장이 없어요. 새문서에서 서랍장부터 추가해 주세요.','panel hint'));return}
+ for(const c of data.cab){
+  const box=node('article','','panel'),expanded=openCab.has(c.id),bins=data.bin.filter(b=>b.cab===c.id);
+  const door=btn('🗄️ '+caption(c,'서랍장')+' · '+bins.length+'칸',()=>{
+   if(openCab.has(c.id)){openCab.delete(c.id);renderTree()}else{openCab.add(c.id);renderTree(c.id)}
+   const next=document.getElementById('door-'+c.id);next?.focus({preventScroll:true});
+  },'door'+(expanded?' pop':''));
+  door.id='door-'+c.id;door.setAttribute('aria-expanded',String(expanded));door.setAttribute('aria-controls','inside-'+c.id);
+  if(expanded){const face=node('span','☺','sprout');face.setAttribute('aria-hidden','true');if(spark!==c.id)face.style.animation='none';door.append(face)}
+  box.append(door);
+  const cabinetContent=node('div','','sub');cabinetContent.id='inside-'+c.id;cabinetContent.hidden=!expanded;
+  if(expanded&&bins.length===0)cabinetContent.append(node('p','이 서랍장에는 아직 보관함이 없어요.','hint'));
+  if(expanded)for(const b of bins){
+   const items=data.item.filter(x=>x.bin===b.id),opened=openBin.has(b.id),inside=node('div','','sub');
+   inside.hidden=!opened;inside.id='items-'+b.id;
+   const toggle=btn('📦 '+caption(b,'중간보관함')+' · 물품 '+items.length+'개',()=>{
+    if(openBin.has(b.id))openBin.delete(b.id);else openBin.add(b.id);renderTree();document.getElementById('bin-'+b.id)?.focus({preventScroll:true})
+   },'listbtn');toggle.id='bin-'+b.id;toggle.setAttribute('aria-expanded',String(opened));toggle.setAttribute('aria-controls',inside.id);
+   const row=node('div','','cardline');row.append(toggle,inside);cabinetContent.append(row);
+   if(opened){if(!items.length)inside.append(node('p','아직 등록한 물품이 없어요.','hint'));for(const x of items){const line=node('div','','cardline');line.append(itemCard(x));inside.append(line)}}
+  }
+  box.append(cabinetContent);root.append(box)
+ }
+}
+$('search').oninput=()=>{renderTree();message('browseStatus')};
+function clearDetail(){
+ detailToken++;if(detailURL)URL.revokeObjectURL(detailURL);detailURL='';$('detail').replaceChildren();$('detail').hidden=true;
+}
+async function openItem(id,justSaved=false){
+ if(!ready)return;try{await refresh()}catch(e){message('global',err(e),true);return}
+ const x=byId(data.item,id);
+ clearDetail();go('browse');const detail=$('detail');detail.hidden=false;
+ if(!x){detail.append(node('h3','저장된 물품을 찾지 못했어요'),node('p',id+' · 등록한 브라우저나 홈 화면 앱에서 다시 열어 주세요. 카메라로 링크를 열면 저장 장소가 다를 수 있어요.','hint'));return}
+ const ticket=detailToken;
+ const b=byId(data.bin,x.bin);if(b){openCab.add(b.cab);openBin.add(b.id);renderTree()}
+ detail.append(node('span',x.id,'pill'),node('h2',x.name),node('p',pathFor(x),'path'));if(justSaved)detail.append(node('p','입고 완료 · '+x.id,'status'));
+ const text=[x.model?'모델 '+x.model:'','수량 '+x.qty+'개',x.loc?'상세 위치: '+x.loc:'',x.memo?'메모: '+x.memo:''].filter(Boolean);
+ for(const l of text)detail.append(node('p',l,'hint'));
+ const holder=node('div'),photo=node('img','','photo');photo.alt='저장된 물품 사진';photo.hidden=true;detail.append(photo,holder);
+ const controls=node('div','','row actions');
+ controls.append(btn('🖼️ QR 보기 · 저장',()=>renderQR(x,holder),'primary'),btn('✏️ 이 물품 편집',()=>openEdit('item',x.id)),btn('닫기',clearDetail));detail.append(controls);
+ if(x.photo)try{const blob=await read('photos',x.id);if(blob&&ticket===detailToken){detailURL=URL.createObjectURL(blob);photo.src=detailURL;photo.hidden=false}}catch(e){if(ticket===detailToken)detail.append(node('p','저장된 사진을 표시하지 못했어요.','hint'))}
+}
+function download(blob,name){
+ const a=node('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);
+}
+function renderQR(item,host,value=null){
+ try{
+ const canvas=qrCanvas(value??liveURL(item.id));canvas.className='qr';canvas.setAttribute('aria-label','QR '+item.id);host.replaceChildren(node('p','라벨 QR · '+item.id,'hint'),canvas);
+ const filename=(item.id+'_'+item.name).replace(/[\\/:*?"<>|]/g,'_')+'.png',raw=atob(canvas.toDataURL().split(',')[1]),bytes=Uint8Array.from(raw,x=>x.charCodeAt(0)),blob=new Blob([bytes],{type:'image/png'});
+ const row=node('div','','row');row.append(btn('공유 · 사진에 저장',async()=>{
+  try{const file=new File([blob],filename,{type:'image/png'});if(navigator.share&&navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:item.name});return}download(blob,filename)}
+  catch(e){if(e.name!=='AbortError')download(blob,filename)}
+ },'primary'),btn('PNG 다운로드',()=>download(blob,filename)));host.append(row);
+ }catch(e){host.replaceChildren(node('p',err(e),'status'))}
+}
+function getCode(raw){
+ let v=String(raw||'').trim();try{const u=new URL(v);if(!/^https?:$/.test(u.protocol)||u.searchParams.get('sg_v')!=='2')return '';v=u.searchParams.get('sg_item')||''}catch(_){}
+ v=v.trim().toUpperCase();return /^SG-\d{4,}$/.test(v)?v:'';
+}
+$('lookupForm').onsubmit=e=>{e.preventDefault();const c=getCode($('lookup').value);if(c){message('browseStatus');openItem(c)}else message('browseStatus','이 앱에서 만든 물품 QR 주소 또는 SG-0001 같은 번호를 입력해 주세요.',true)};
+async function scan(file){
+ if(!file)return;message('browseStatus','QR을 읽는 중…');
+ try{
+  const img=await bitmap(file);let raw='';
+  if(typeof BarcodeDetector==='function')try{raw=(await new BarcodeDetector({formats:['qr_code']}).detect(img))[0]?.rawValue||''}catch(_){}
+  if(!raw&&typeof jsQR==='function'){
+   for(const size of [1200,2000]){const c=canvasFor(img,size);const p=c.getContext('2d').getImageData(0,0,c.width,c.height);raw=jsQR(p.data,p.width,p.height,{inversionAttempts:'attemptBoth'})?.data||'';if(raw)break}
+  }
+  if(!raw)throw Error('QR을 못 읽었어요. 라벨을 밝은 곳에서 정면으로 찍어 주세요.');
+  const id=getCode(raw);if(!id)throw Error('이 앱의 물품 조회용 QR이 아니에요.');
+  $('lookup').value=id;message('browseStatus');await openItem(id)
+ }catch(e){message('browseStatus',err(e),true)}
+}
+$('scanCamera').onclick=()=>$('scanCameraFile').click();$('scanPhoto').onclick=()=>$('scanPhotoFile').click();
+for(const id of ['scanCameraFile','scanPhotoFile'])$(id).onchange=e=>{const f=e.target.files?.[0];e.target.value='';scan(f)};
+function renderEditList(){
+ const root=$('editList'),q=$('editSearch').value.trim().toLowerCase();root.replaceChildren();
+ const types=[['cab','서랍장'],['bin','중간보관함'],['item','물품']];
+ for(const [type,label] of types){const list=data[type].filter(x=>[x.name,x.id,x.loc,x.model,type==='item'?pathFor(x):'',type==='bin'?byId(data.cab,x.cab)?.name:''].join(' ').toLowerCase().includes(q));
+ if(!list.length)continue;root.append(node('h3',label+' '+list.length+'개','actions'));
+ for(const x of list){const d=node('div','','cardline'),line=type==='item'?pathFor(x):type==='bin'?[byId(data.cab,x.cab)?.name,caption(x,label)].filter(Boolean).join(' → '):caption(x,label);d.append(btn(line,()=>openEdit(type,x.id),'listbtn'));root.append(d)}
+ }
+ if(!root.childElementCount)root.append(node('p','표시할 항목이 없어요.','hint'));
+}
+$('editSearch').oninput=renderEditList;
+function field(form,label,id,value,{type='text',required=false,max=160}={}){
+ const l=node('label',label);l.htmlFor=id;const f=node(type==='textarea'?'textarea':type==='select'?'select':'input');f.id=id;
+ if(f.tagName==='INPUT')f.type=type;f.required=required;if(type==='number'){f.min='0';f.step='1'}else if(type!=='select')f.maxLength=max;
+ if(type!=='select')f.value=value??'';form.append(l,f);return f;
+}
+async function openEdit(type,id){
+ try{
+ await refresh();
+ const before=byId(data[type],id);if(!before)throw Error('항목을 찾지 못했어요.');go('edit');
+ const form=$('editForm');form.hidden=false;form.replaceChildren(node('h3','기존 항목 정정'),node('p',type==='item'?pathFor(before)+' · '+id:caption(before,type==='cab'?'서랍장':'중간보관함'),'hint path'));message('editStatus');
+ const name=field(form,'이름','editName',before.name,{required:true,max:120});let model,qty,loc,memo,cab,bin;
+ if(type==='item'){
+ const current=byId(data.bin,before.bin);
+ cab=field(form,'서랍장','editCab','',{type:'select',required:true});bin=field(form,'중간보관함','editBin','',{type:'select',required:true});
+ selection(cab,data.cab,current?.cab,'서랍장 선택',r=>caption(r,'서랍장'));
+ function syncBins(b){selection(bin,data.bin.filter(i=>i.cab===cab.value),b,'중간보관함 선택',r=>caption(r,'중간보관함'))}
+ syncBins(before.bin);cab.onchange=()=>syncBins('');
+ model=field(form,'모델명','editModel',before.model,{max:80});qty=field(form,'수량','editQty',before.qty,{type:'number',required:true});loc=field(form,'상세 위치','editLoc',before.loc);memo=field(form,'메모','editMemo',before.memo,{type:'textarea',max:1200});
+ }
+ const row=node('div','','row actions'),save=node('button','변경 내용 저장','primary');save.type='submit';row.append(save,btn('닫기',()=>form.hidden=true),btn('삭제',async()=>{
+ try{
+ await refresh();const x=byId(data[type],id);if(!x)throw Error('이미 삭제한 항목이에요.');
+ if(!confirm('「'+x.name+'」 항목을 삭제할까요?'))return;
+ await write((d,photos)=>{if(type==='cab'&&d.bin.some(z=>z.cab===id))throw Error('안에 보관함이 있어요. 먼저 하위 보관함을 비워 주세요.');if(type==='bin'&&d.item.some(z=>z.bin===id))throw Error('안에 물품이 있어요. 먼저 물품을 다른 보관함으로 옮겨 주세요.');d[type]=d[type].filter(z=>z.id!==id);if(type==='item')photos.delete(id)});
+ form.hidden=true;clearDetail();renderEditList();message('editStatus','삭제했어요.');
+ }catch(e){message('editStatus',err(e),true)}
+ },'danger'));form.append(row);
+ form.onsubmit=e=>{e.preventDefault();guarded(save,'editStatus',async()=>{
+ const n=name.value.trim();if(!n)throw Error('이름을 입력해 주세요.');
+ await write(d=>{const x=byId(d[type],id);if(!x)throw Error('항목을 찾지 못했어요.');
+ if(type==='item'){if(!qty.value.trim()||!Number.isInteger(Number(qty.value))||Number(qty.value)<0)throw Error('수량을 확인해 주세요.');const b=byId(d.bin,bin.value);if(!b||b.cab!==cab.value)throw Error('보관함을 확인해 주세요.');
+ if(b.id!==x.bin){x.bin=b.id;x.no=++b.itemNext}Object.assign(x,{model:model.value.trim(),qty:Number(qty.value),loc:loc.value.trim(),memo:memo.value.trim(),updatedAt:now()})}
+ x.name=n;});form.hidden=true;clearDetail();renderEditList();message('editStatus','정정 완료'+(type==='item'?' · QR 고유번호 유지':''));
+ })};form.scrollIntoView({block:'start'});name.focus({preventScroll:true});
+ }catch(e){message('editStatus',err(e),true)}
+}
+(async()=>{
+ try{await refresh();ready=true;syncDraftUI();go('home');const params=new URLSearchParams(location.search),raw=params.get('sg_item'),id=raw&&getCode(raw);if(id&&params.get('sg_v')==='2')await openItem(id);else if(raw){go('browse');message('browseStatus','이 주소는 이전 버전용 QR이에요. 새 버전에서 만든 물품 QR을 사용해 주세요.',true)}}
+ catch(e){message('global','저장을 사용할 수 없어요. '+err(e),true)}
 })();
-</script>
-<script id="sg-navigation-180">
-(()=>{'use strict';const $=id=>document.getElementById(id);let section='search';const read=()=>{try{return JSON.parse(localStorage.getItem('smart-qr-inventory-v1')||'{}')}catch(e){return {}}};function dashboard(){const d=read(),p=Array.isArray(d.places)?d.places:[],i=Array.isArray(d.items)?d.items:[],qr=JSON.parse(localStorage.getItem('smart-qr-generator-v1')||'[]');const cards=[['🗄️ 서랍장',p.filter(x=>x.kind==='cabinet').length],['📦 중간보관함',p.filter(x=>x.kind==='bin').length],['🏷️ 물품',i.length],['🔗 일반 QR',Array.isArray(qr)?qr.length:0]];$('sgDashboard').replaceChildren();cards.forEach(([label,n])=>{const box=document.createElement('div'),txt=document.createElement('span'),val=document.createElement('strong');txt.textContent=label;val.textContent=n+'개';box.append(txt,val);$('sgDashboard').append(box)})}function choose(t){section=t==='register'?'list':t;const manage=section==='manage';document.querySelector('.sg-easy-grid').hidden=true;$('sgEasyPane').hidden=manage;$('sgQuickManage').hidden=true;$('sgAdvanced').hidden=!manage;document.querySelectorAll('[data-sg-section]').forEach(b=>b.classList.toggle('active',(b.dataset.sgSection==='register'?'list':b.dataset.sgSection)===section));if(!manage){document.querySelector('[data-easy="find"]').click();$('sgEasyPane').hidden=section==='list';$('invList').hidden=section==='search';}if(manage)$('sgAdvanced').open=true;}function go(t){if(t==='create'){document.querySelector('nav [data-tab="create"]').click();return}document.querySelector('nav [data-tab="inventory"]').click();choose(t)}document.querySelectorAll('[data-sg-section]').forEach(b=>b.onclick=()=>choose(b.dataset.sgSection));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.tab==='home')dashboard();if(b.dataset.tab==='inventory')choose(section)}));window.addEventListener('sg-inventory-updated',dashboard);choose('search');dashboard();})();
-</script><style id="sg-drawer-animation-style">
-#sgDrawerShowcase{background:linear-gradient(145deg,#fff6fb,#f8e3ee);border:1px solid #eac0d5;border-radius:18px;padding:14px;margin:12px 0 16px;overflow:hidden}
-#sgDrawerShowcase h3{margin:2px 0 8px;font-size:17px}#sgDrawerShowcase select{background:#fff}
-.sg-cabinet-stage{max-width:390px;margin:14px auto 6px;perspective:900px}
-.sg-cabinet-top{height:17px;background:linear-gradient(#c889a9,#9b557c);border-radius:11px 11px 4px 4px;box-shadow:0 5px 9px #76445c35}
-.sg-cabinet-frame{padding:12px 15px 18px;background:linear-gradient(95deg,#b97a9b,#e4acc5 22%,#c58aaa 80%,#a9698c);border:6px solid #9d6080;border-top:0;border-radius:0 0 16px 16px;box-shadow:8px 14px 24px #6e385b3a,inset 0 0 16px #743d5b45}
-.sg-drawer{position:relative;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.25,1);margin:5px 0 12px;cursor:pointer;outline-offset:4px}
-.sg-drawer.open{transform:translateY(35px) translateZ(75px) scale(1.035)}
-.sg-drawer-front{height:88px;border:3px solid #995778;border-radius:9px;background:linear-gradient(135deg,#f8d5e4,#e6a8c6 55%,#d68cae);box-shadow:inset 0 0 0 4px #f9dfeb,0 5px 8px #63344d50;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;position:relative;z-index:2}
-.sg-drawer-handle{width:64px;height:14px;border-radius:10px;border:3px solid #8b5970;background:linear-gradient(#fff7e1,#d4ad77);box-shadow:0 3px 4px #5e31454a}
-.sg-drawer-name{font-weight:750;font-size:13px;max-width:95%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sg-drawer-inside{max-height:0;opacity:0;overflow:hidden;background:#fff9ed;border:3px solid #ae7793;border-top:0;border-radius:0 0 10px 10px;transition:max-height .75s ease,opacity .5s ease,padding .6s ease;padding:0 10px}
-.sg-drawer.open .sg-drawer-inside{max-height:300px;opacity:1;padding:12px 10px;overflow:auto}
-.sg-drawer-contents{font-size:12px;color:#674557;line-height:1.65;overflow-wrap:anywhere}.sg-drawer-contents p{margin:4px 0}
-.sg-drawer-floor{height:10px;background:#91506e;border-radius:3px 3px 9px 9px}
-.sg-drawer-actions{display:flex;gap:8px}.sg-drawer-actions button{flex:1;font-size:13px}
-@media(prefers-reduced-motion:reduce){.sg-drawer,.sg-drawer-inside{transition:none!important}}
-</style>
-<script id="sg-drawer-animation">
-(()=>{'use strict';
- const key='smart-qr-inventory-v1',host=document.getElementById('sgEasy');if(!host)return;
- const panel=document.createElement('div');panel.id='sgDrawerShowcase';
- const heading=document.createElement('h3');heading.textContent='🗄️ 움직이는 스마트 서랍장';
- const tip=document.createElement('p');tip.className='hint';tip.textContent='서랍장을 선택하고 손잡이를 눌러 보세요. 실제 저장된 보관함·물품을 보여줘요.';
- const select=document.createElement('select');select.setAttribute('aria-label','애니메이션 서랍장 선택');
- const stage=document.createElement('div');stage.className='sg-cabinet-stage';
- const top=document.createElement('div');top.className='sg-cabinet-top';
- const frame=document.createElement('div');frame.className='sg-cabinet-frame';
- const drawer=document.createElement('div');drawer.className='sg-drawer';drawer.setAttribute('role','button');drawer.setAttribute('tabindex','0');drawer.setAttribute('aria-expanded','false');
- const front=document.createElement('div');front.className='sg-drawer-front';
- const handle=document.createElement('div');handle.className='sg-drawer-handle';
- const name=document.createElement('div');name.className='sg-drawer-name';
- front.append(handle,name);
- const inside=document.createElement('div');inside.className='sg-drawer-inside';const content=document.createElement('div');content.className='sg-drawer-contents';inside.append(content);
- drawer.append(front,inside);frame.append(drawer);const floor=document.createElement('div');floor.className='sg-drawer-floor';frame.append(floor);stage.append(top,frame);
- const actions=document.createElement('div');actions.className='sg-drawer-actions';const toggle=document.createElement('button');toggle.type='button';toggle.textContent='🗄️ 서랍 열기';const reload=document.createElement('button');reload.type='button';reload.className='secondary';reload.textContent='🔄 목록 새로고침';actions.append(toggle,reload);
- panel.append(heading,tip,select,stage,actions);host.querySelector('.sg-section-tabs')?.before(panel);
- const read=()=>{try{const d=JSON.parse(localStorage.getItem(key)||'{}');return {places:Array.isArray(d.places)?d.places:[],items:Array.isArray(d.items)?d.items:[]}}catch(e){return {places:[],items:[]}}};
- let opened=false;
- function setOpen(v){opened=v;drawer.classList.toggle('open',v);drawer.setAttribute('aria-expanded',String(v));toggle.textContent=v?'🔒 서랍 닫기':'🗄️ 서랍 열기'}
- function refresh(){const d=read(),old=select.value;const cabinets=d.places.filter(p=>p.kind==='cabinet'||(!p.kind&&!p.parent));select.replaceChildren();if(!cabinets.length)select.add(new Option('등록된 서랍장이 없어요 · 체험용 서랍장',''));else cabinets.forEach(p=>select.add(new Option(p.name+' · '+p.code,p.code)));if(cabinets.some(p=>p.code===old))select.value=old;
- const cabinet=cabinets.find(p=>p.code===select.value);name.textContent=cabinet?.name||'상근이의 서랍장';content.replaceChildren();
- const add=(str)=>{const p=document.createElement('p');p.textContent=str;content.append(p)};
- if(!cabinet){add('✨ 서랍 열림 애니메이션을 먼저 체험해 보세요!');add('서랍장을 등록하면 실제 물품이 여기에 표시됩니다.');return}
- const bins=d.places.filter(p=>p.parent===cabinet.code),direct=d.items.filter(i=>i.place===cabinet.code);add('📦 중간보관함 '+bins.length+'개 · 직접 보관 물품 '+direct.length+'종');
- bins.forEach(b=>{const its=d.items.filter(i=>i.place===b.code);add('📦 '+b.name+' · '+its.length+'종');its.slice(0,12).forEach(i=>add('　🏷️ '+i.name+' ('+(i.qty??0)+'개)'));if(its.length>12)add('　외 '+(its.length-12)+'종')});
- direct.forEach(i=>add('🏷️ '+i.name+' ('+(i.qty??0)+'개)'));
- if(!bins.length&&!direct.length)add('아직 보관된 물품이 없습니다.');}
- select.addEventListener('change',()=>{setOpen(false);refresh()});toggle.addEventListener('click',()=>setOpen(!opened));drawer.addEventListener('click',()=>setOpen(!opened));drawer.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setOpen(!opened)}});reload.addEventListener('click',refresh);window.addEventListener('sg-inventory-updated',refresh);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});refresh();
-})();
-</script>
-</body></html>
+
+</script></body></html>
