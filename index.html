@@ -26,8 +26,12 @@ nav{position:fixed;z-index:5;bottom:0;left:0;right:0;display:flex;gap:4px;justif
 .peek-face{animation:peek-dash .34s cubic-bezier(.2,.74,.25,1) both}
 .crewRow{flex-wrap:wrap}.crew-line-edit{padding:8px 0;border-bottom:1px solid var(--border)}
 @media(prefers-reduced-motion:reduce){.peek-card,.peek-face{animation:none}}
+</style><style>
+#pollPanel summary{cursor:pointer;font-weight:780}
+.poll-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:8px}
+.poll-lead{display:grid;gap:4px;justify-items:center;text-align:center}.poll-row{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--border)}.poll-row strong{flex:1;overflow-wrap:anywhere}.poll-mini{display:grid;place-items:center;width:46px;height:46px;flex:none;overflow:hidden;border-radius:11px;background:#9f539322}.poll-mini img{width:100%;height:100%;object-fit:cover}.poll-lead .poll-mini{width:68px;height:68px}#pollBooth{color:inherit;width:min(740px,94vw);max-height:94dvh;overflow:auto}#pollBooth::backdrop{background:#170d25a8}#pollCanvas{display:block;width:100%;height:auto;margin:8px auto;border-radius:10px}
 </style></head><body><main>
-<header><p><button type="button" class="pill" id="versionBtn" aria-controls="versionLog" aria-expanded="false">11 · v2.2.4</button> <small>상근이의 보급창</small></p><h1>스마트 QR코드 관리</h1><p class="hint">서랍장 → 중간보관함 → 물품</p><p id="global" class="status" role="status"></p><div class="versionLog" id="versionLog" hidden><strong>v2.2.4 · 2026-12-19</strong><br>추가: 기존 물품 QR 연결, 저장 전 위치 확인, 캐릭터 고정·랜덤, 사진 및 ZIP 축소 등록<br><strong>v2.2.3 · 2026-12-19</strong><br>추가: 서랍장·중간보관함·물품에 랜덤 까꿍 캐릭터, 새싹 소미 아이콘<br><strong>v2.2.2 · 2026-12-13</strong><br>수정: 앱 안에서 삭제 확인 및 저장 완료 확인<br><strong>v2.2.1 · 2026-12-13</strong><br>추가: 백업·복원, 이전 물품관리·일반 QR 백업 호환<br><strong>v2.2.0 · 2026-12-13</strong><br>추가: 일일 정리 기록·목표·달력·그래프, 물품 사진 재촬영, 캐릭터 사진·음성<br>수정: 저장된 목록이 없는 브라우저에서 QR을 열었을 때 조회 안내 개선</div></header>
+<header><p><button type="button" class="pill" id="versionBtn" aria-controls="versionLog" aria-expanded="false">11 · v2.2.6</button> <small>상근이의 보급창</small></p><h1>스마트 QR코드 관리</h1><p class="hint">서랍장 → 중간보관함 → 물품</p><p id="global" class="status" role="status"></p><div class="versionLog" id="versionLog" hidden><strong>v2.2.6 · 2026-12-19</strong><br>월간 캐릭터 인기투표와 상위 3명 1:1 축하 기념사진<br><strong>v2.2.5 · 2026-12-19</strong><br>기존 서랍장·중간보관함·물품 QR 같은 번호 연결, 캐릭터 대사 듣기<br><strong>v2.2.4 · 2026-12-19</strong><br>추가: 기존 물품 QR 연결, 저장 전 위치 확인, 캐릭터 고정·랜덤, 사진 및 ZIP 축소 등록<br><strong>v2.2.3 · 2026-12-19</strong><br>추가: 서랍장·중간보관함·물품에 랜덤 까꿍 캐릭터, 새싹 소미 아이콘<br><strong>v2.2.2 · 2026-12-13</strong><br>수정: 앱 안에서 삭제 확인 및 저장 완료 확인<br><strong>v2.2.1 · 2026-12-13</strong><br>추가: 백업·복원, 이전 물품관리·일반 QR 백업 호환<br><strong>v2.2.0 · 2026-12-13</strong><br>추가: 일일 정리 기록·목표·달력·그래프, 물품 사진 재촬영, 캐릭터 사진·음성<br>수정: 저장된 목록이 없는 브라우저에서 QR을 열었을 때 조회 안내 개선</div></header>
 <section id="home"><div class="panel search-top"><label for="homeSearch">보급창 검색</label><input id="homeSearch" type="search" placeholder="서랍장·보관함·물품 이름 또는 번호" autocomplete="off"><div id="homeSearchResults"></div></div><div class="panel"><h2>보급창 현황</h2><div id="stats" class="tiles"></div><div class="row actions"><button type="button" data-go="create" class="primary">➕ 새로 등록</button><button type="button" data-go="browse">🔎 물품 찾기</button></div></div><details class="panel" id="backupPanel" open>
 <summary>📦 백업 · 복원</summary>
 <p class="hint">물품·위치·사진·QR 번호·정리 기록을 파일에 저장해요. 예전 물품관리 백업도 열 수 있어요. 현재 목록은 덮어쓰지 않아요.</p>
@@ -65,6 +69,20 @@ nav{position:fixed;z-index:5;bottom:0;left:0;right:0;display:flex;gap:4px;justif
 <p class="hint">사진이나 사진 ZIP을 여러 개 골라도 돼요. 작은 사진만 이 기기에 저장해요. 최대 1,200장.</p>
 <div class="row"><button id="crewPrev" type="button" class="small-btn">이전</button><span id="crewPage" class="hint" aria-live="polite"></span><button id="crewNext" type="button" class="small-btn">다음</button></div>
 <p id="crewStatus" class="status" role="status"></p><div id="crewList"></div></details>
+<details id="pollPanel" class="panel"><summary>🏆 캐릭터 월간 인기투표</summary>
+<p class="hint">하루 한 표. 같은 날에는 다른 친구로 변경할 수 있어요. 투표와 사진은 이 기기에서만 사용해요.</p>
+<label for="pollMonth">집계 월</label><select id="pollMonth"></select><p id="pollStatus" class="status" role="status"></p>
+<div id="pollTop" class="poll-top"></div>
+<label for="pollFilter">후보 찾기</label><input id="pollFilter" type="search" placeholder="예: 새싹 소미">
+<div id="pollList"></div><div class="row"><button id="pollPrev" type="button">‹ 이전</button><span id="pollPage"></span><button id="pollNext" type="button">다음 ›</button></div></details>
+<dialog id="pollBooth" class="panel" aria-labelledby="pollBoothTitle"><h2 id="pollBoothTitle">🎉 1:1 축하 기념사진</h2>
+<p id="pollBoothName"></p><p class="hint">상근이 사진과 캐릭터 사진을 나란히 담아요. 고른 원본은 저장소나 서버에 올리지 않아요.</p>
+<div class="row"><button id="pollAlbum" type="button">내 사진 고르기</button><button id="pollCamera" type="button">카메라로 찍기</button></div>
+<input id="pollAlbumInput" type="file" accept="image/*" hidden><input id="pollCameraInput" type="file" accept="image/*" capture="user" hidden>
+<label for="pollFrame">축하 프레임</label><select id="pollFrame"><option value="gold">시상식 골드</option><option value="heart">축하 하트</option></select>
+<canvas id="pollCanvas" width="1200" height="800" hidden aria-label="1대1 축하 기념사진 미리보기"></canvas>
+<p id="pollPhotoStatus" class="status" role="status"></p>
+<div class="row"><button id="pollDownload" class="primary" type="button" disabled>기념사진 저장</button><button id="pollClose" type="button">닫기</button></div></dialog>
 <p class="hint">기존 목록과 라벨은 그대로 사용할 수 있어요. 물품과 사진은 등록한 브라우저에만 저장돼요.</p></section>
 <section id="create" hidden>
 <h2>새문서 <small>· 입고 접수</small></h2><div class="panel search-top"><label for="createSearch">등록할 위치 검색</label><input id="createSearch" type="search" placeholder="서랍장·보관함·물품 이름 또는 번호" autocomplete="off"><div id="createSearchResults"></div></div>
@@ -72,7 +90,7 @@ nav{position:fixed;z-index:5;bottom:0;left:0;right:0;display:flex;gap:4px;justif
 <form id="binForm" class="panel workflow"><h3>② 중간보관함</h3><label for="bin">선택한 서랍장의 보관함</label><select id="bin"></select><label for="bname">새 중간보관함 이름 (선택)</label><input id="bname" placeholder="예: 전자기기" maxlength="100"><button id="addBin" type="submit" class="actions">＋ 중간보관함 추가</button><button type="button" id="binLabel" class="actions">중간보관함 QR 보기 · 저장</button><div id="binLabelBox" class="qrbox" hidden></div></form>
 <form id="itemForm" class="panel workflow"><h3>③ 물품 등록</h3><p id="draftPath" class="path hint"></p>
 <div class="qrbox"><h3>기존 QR로 등록</h3><div class="row"><button id="reconnectCamera" type="button">📷 기존 QR 찍기</button><button id="reconnectPhoto" type="button">🖼️ 라벨 사진</button></div>
-<input type="file" id="reconnectCameraFile" accept="image/*" capture="environment" hidden><input type="file" id="reconnectPhotoFile" accept="image/*" hidden><p class="hint">이미 등록된 QR은 기존 물품을 열어요. 등록되지 않은 경우에만 같은 번호로 연결해요.</p><p id="reconnectStatus" class="status" role="status"></p>
+<input type="file" id="reconnectCameraFile" accept="image/*" capture="environment" hidden><input type="file" id="reconnectPhotoFile" accept="image/*" hidden><p class="hint">서랍장 → 중간보관함 → 물품 순서로 기존 QR을 읽어요. 있는 항목은 열기만 하고, 없는 항목만 기존 번호로 연결해요.</p><p id="reconnectStatus" class="status" role="status"></p>
 <div id="reconnectReview" hidden><p id="reconnectPath" class="path"></p><label><input id="reconnectConfirm" type="checkbox" style="width:auto"> 위 위치에 기존 라벨을 연결합니다</label><button id="reconnectCancel" type="button" class="small-btn">기존 QR 연결 취소</button></div></div>
 <div class="row"><button type="button" id="take">📷 물건 사진 찍기</button><button type="button" id="pick">🖼️ 사진 보관함에서 선택</button></div><input id="takeFile" accept="image/*" capture="environment" type="file" hidden><input id="pickFile" accept="image/*" type="file" hidden>
 <p class="hint">사진 보관함에도 남기려면 기본 카메라로 먼저 찍은 뒤 여기서 선택하세요.</p><img id="draftPhoto" class="photo" alt="물품 사진" hidden><div id="ocrState" class="status" role="status"></div><details id="ocrMore" hidden><summary>인식된 글자 보기</summary><div id="ocrText"></div></details>
@@ -10680,10 +10698,10 @@ function notFound(label,why){
 async function openRecord(type,id,{ref,showLabel=false,peek=false}={}){
  if(!ready||!type)return;
  const before=byId(data[type],id),validBefore=before&&(!ref?.qr||(getLabel(before,type).active&&getLabel(before,type).serial===ref.serial));
- const greeting=peek&&validBefore?preparePeek(peek!=='silent'):null;
+ const greeting=peek&&validBefore?preparePeek(peek!=='silent',type):null;
  try{await refresh()}catch(e){message('global',err(e),true);return}
  const x=byId(data[type],id);
- if(!x){notFound('저장된 '+kinds[type]+'을(를) 찾지 못했어요',id);qrFallback(id);if(ref?.reconnect){$('detail').append(btn('이 기존 QR로 새문서 등록',()=>beginReconnect(ref),'primary'));}return}
+ if(!x){notFound('저장된 '+kinds[type]+'을(를) 찾지 못했어요',id);qrFallback(id);if(ref?.reconnect){if(type==='item')$('detail').append(btn('이 기존 QR로 새문서 등록',()=>beginReconnect(ref),'primary'));else offerLocationReconnect(ref);}return}
  if(ref?.qr){
   const label=getLabel(x,type);
   if(!label.active||label.serial!==ref.serial){
@@ -10694,6 +10712,7 @@ async function openRecord(type,id,{ref,showLabel=false,peek=false}={}){
  if(type==='item'){await openItem(id,false,greeting);if(showLabel){const section=$('detail');const spot=node('div','','qrbox');section.append(spot);await labelPanel(type,id,spot)}return}
  clearDetail();detailEntity=id;
  const cabinet=type==='cab'?x:byId(data.cab,x.cab);if(cabinet)openCab.add(cabinet.id);if(type==='bin')openBin.add(id);
+ if(type==='cab'){cabId=x.id;binId=''}else if(type==='bin'){cabId=x.cab;binId=x.id}
  go('browse');
  const box=$('detail');box.hidden=false;
  box.append(node('span',id,'pill'),node('h2',x.name),node('p',pathOf(type,x),'hint path'));if(greeting)showPeek(box,greeting);if(x.legacyNote)box.append(node('p',x.legacyNote,'hint'));
@@ -10781,17 +10800,59 @@ function parseReference(raw){
  }
  return typeFor(id)?{id,type:typeFor(id),qr,serial}:prevQr(id);
 }
-$('lookupForm').onsubmit=e=>{e.preventDefault();const ref=parseReference($('lookup').value);if(ref){message('browseStatus');openRecord(ref.type,ref.id,{ref})}else message('browseStatus','서랍장·중간보관함·물품 관리번호 또는 이 앱의 QR 주소를 입력해 주세요.',true)};
+$('lookupForm').onsubmit=e=>{e.preventDefault();const ref=validReconnect($('lookup').value)||parseReference($('lookup').value);if(ref){message('browseStatus');openRecord(ref.type,ref.id,{ref})}else message('browseStatus','서랍장·중간보관함·물품 관리번호 또는 이 앱의 QR 주소를 입력해 주세요.',true)};
 function validReconnect(raw){
  try{
   const u=new URL(raw),home=new URL(location.href),path=p=>p.replace(/\/index\.html$/,'/').replace(/\/$/,'');
   if(!/^https?:$/.test(u.protocol)||u.origin!==home.origin||path(u.pathname)!==path(home.pathname)||u.username||u.password)return null;
   const ref=parseReference(u.href);
-  if(!ref?.qr||ref.type!=='item')return null;
-  const seq=Number(ref.id.slice(3));
-  if(!Number.isSafeInteger(seq)||seq<1||seq>999999999||code('SG',seq)!==ref.id)return null;
-  return {...ref,seq,reconnect:true};
+  if(!ref?.qr)return null;
+  const [_,cabNo,binNo]=/^C-(\d+)(?:-B(\d+))?$/.exec(ref.id)||[];
+  const parent=cabNo?code('C',Number(cabNo)):'';
+  const seq=ref.type==='item'?Number(ref.id.slice(3)):Number(binNo||cabNo);
+  const valid=ref.type==='item'?code('SG',seq):ref.type==='cab'?parent:parent+'-B'+seq;
+  if(!Number.isSafeInteger(seq)||seq<1||seq>999999999||valid!==ref.id|| (cabNo&&(!Number.isSafeInteger(Number(cabNo))||Number(cabNo)<1||Number(cabNo)>999999999)))return null;
+  return {...ref,seq,parent:ref.type==='bin'?parent:'',reconnect:true};
  }catch{return null}
+}
+function registerLocationRecord(d,ref,name){
+ if(ref.type!=='cab'&&ref.type!=='bin')throw Error('장소 QR이 아니에요.');
+ if(byId(d[ref.type],ref.id)||d.legacyAliases?.[ref.id])throw Error('이미 등록된 관리번호예요. 기존 목록을 열어 주세요.');
+ name=String(name||'').trim();if(!name||name.length>80)throw Error('이름을 1~80자로 입력해 주세요.');
+ const label={active:true,serial:ref.serial,title:''};
+ if(ref.type==='cab'){
+  if(d.cab.some(x=>x.no===ref.seq))throw Error('같은 서랍장 순번이 이미 있어요. 기존 항목을 확인해 주세요.');
+  const x={id:ref.id,no:ref.seq,name,binNext:0,label};
+  d.cab.push(x);d.cabNext=Math.max(d.cabNext||0,ref.seq);return x;
+ }
+ const c=byId(d.cab,ref.parent);
+ if(!c)throw Error('상위 서랍장 QR을 먼저 등록해 주세요: '+ref.parent);
+ if(d.bin.some(x=>x.cab===c.id&&x.no===ref.seq))throw Error('같은 보관함 순번이 이미 있어요. 기존 항목을 확인해 주세요.');
+ const x={id:ref.id,no:ref.seq,name,cab:c.id,itemNext:0,label};
+ d.bin.push(x);c.binNext=Math.max(c.binNext||0,ref.seq);return x;
+}
+function offerLocationReconnect(ref){
+ const dest=$('detail');
+ if(dest.querySelector('.location-reconnect'))return;
+ const section=node('form','','qrbox location-reconnect'),kind=kinds[ref.type],parent=ref.parent&&byId(data.cab,ref.parent);
+ section.append(node('h3','기존 '+kind+' QR 연결'),node('p',ref.id+(parent?' · '+parent.name:''),'path'));
+ if(ref.type==='bin'&&!parent){
+  section.append(node('p','상위 서랍장 '+ref.parent+'의 기존 QR부터 읽어서 등록해 주세요. 보관함 번호는 바뀌지 않아요.','hint'));
+ }else{
+  const input=node('input'),label=node('label',kind+' 이름'),status=node('p','','status');
+  input.value=kind+' '+ref.seq;input.required=true;input.maxLength=80;label.append(input);status.setAttribute('role','status');
+  const button=node('button','기존 번호로 '+kind+' 등록','primary');button.type='submit';
+  section.append(label,node('p','기존 기록을 덮어쓰거나 새 라벨을 발급하지 않아요. 이름을 실제 라벨과 확인하고 눌러 주세요.','hint'),button,status);
+  section.onsubmit=async e=>{
+   e.preventDefault();if(button.disabled)return;button.disabled=true;
+   try{
+    await write(d=>registerLocationRecord(d,ref,input.value));
+    await openRecord(ref.type,ref.id,{ref,peek:true});
+    if(!$('detail').hidden)$('detail').append(node('p','기존 QR 연결 완료 · 같은 라벨을 그대로 사용하세요.','status'));
+   }catch(e){status.textContent=err(e)}finally{button.disabled=false}
+  };
+ }
+ dest.append(section);section.scrollIntoView?.({block:'nearest'});
 }
 function clearReconnect(){
  reconnectDraft=null;$('reconnectConfirm').checked=false;message('reconnectStatus');syncDraftUI();
@@ -10822,8 +10883,8 @@ async function scan(file,reconnect=false){
   if(!ref?.qr&&!ref?.legacy)throw Error('이 앱의 QR이 아니에요. 예전 QR이면 원래 백업을 먼저 복원해 주세요.');
   if(reconnect){
    await refresh();if(turn!==reconnectScan||tab!=='create')return;
-   if(!owned)throw Error('현재 앱 주소에서 만든 물품 QR만 기존 번호로 연결할 수 있어요. 다른 주소나 예전 QR은 원래 앱 또는 백업을 이용해 주세요.');
-   if(byId(data.item,ref.id)){clearReconnect();return await openRecord(ref.type,ref.id,{ref,peek:true});}
+   if(!owned)throw Error('현재 앱 주소에서 만든 서랍장·보관함·물품 QR만 기존 번호로 연결할 수 있어요. 다른 주소나 예전 QR은 원래 앱 또는 백업을 이용해 주세요.');
+   if(byId(data[ref.type],ref.id)||ref.type!=='item'){clearReconnect();return await openRecord(ref.type,ref.id,{ref,peek:true});}
    if(data.legacyAliases?.[ref.id])throw Error('이미 이전 번호로 연결된 라벨이에요. 기존 물품을 확인해 주세요.');
    beginReconnect(ref);return;
   }
@@ -10962,16 +11023,17 @@ function crewOptions(c){
 }
 function selectedCrew(c){return crewOptions(c).find(x=>x.key===c.fixed)||null}
 function randomChoice(pool){return pool[Math.floor(Math.random()*pool.length)]}
-function preparePeek(speak=true){
+function preparePeek(speak=true,level=''){
  const c=crewCfg(data);
  const fixed=selectedCrew(c),pick=fixed||randomChoice(crewOptions(c).filter(x=>x.key!==lastPeek));
- const line=pick.line||randomChoice(photoLines.filter(x=>x!==lastLine));
+ const lines=level==='cab'?['오빠야, 오늘 나 보고 싶지 않았나?',...photoLines]:photoLines;
+ const line=pick.line||randomChoice(lines.filter(x=>x!==lastLine));
  lastPeek=pick.key;lastLine=line;if(speak)sayCrew(line);return {...pick,line};
 }
 function showPeek(host,pick){
  const card=node('div','','peek-card'),avatar=node('span',pick.icon,'peek-face'),words=node('div','','peek-text');
  card.setAttribute('role','status');avatar.setAttribute('aria-hidden','true');
- words.append(node('strong',pick.name),node('span',pick.line));card.append(avatar,words);host.append(card);
+ words.append(node('strong',pick.name),node('span',pick.line));card.append(avatar,words);if(crewCfg(data).voice)card.append(btn('🔊 대사 듣기',()=>sayCrew(pick.line),'small-btn'));host.append(card);
  function image(src,blobURL=false){
   if(!card.isConnected){if(blobURL)URL.revokeObjectURL(src);return}
   const im=node('img');im.alt='';
@@ -11461,6 +11523,111 @@ $('versionBtn').onclick=()=>{const log=$('versionLog');log.hidden=!log.hidden;$(
 (async()=>{
  try{await refresh();ready=true;syncDraftUI();go('home');const params=new URLSearchParams(location.search),raw=params.get('sg_item'),ref=raw&&parseReference(location.href);if(ref)await openRecord(ref.type,ref.id,{ref:validReconnect(location.href)||ref,peek:'silent'});else if(raw){go('browse');message('browseStatus','이 주소에 해당하는 기록이 없어요. 이전 버전의 라벨이라면 홈 → 백업 · 복원에서 원래 물품관리 백업을 먼저 불러와 주세요.',true)}}
  catch(e){message('global','저장을 사용할 수 없어요. '+err(e),true)}
+})();
+
+</script><script id="monthlyPoll226">
+(()=>{
+const POLL_KEY='smartQR11.characterVotes.v1',datePattern=/^\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])$/, PAGE=12;
+let page=0,thumbs=[],paint=0, chosen=null,portrait=null,partner=null,boothTurn=0,pickTurn=0,paintReady=false,partnerPending=false;
+const today=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const safeKey=k=>typeof k==='string'&&/^(?:[a-z]{2,20}|photo:[A-Za-z0-9_-]{1,80})$/.test(k);
+const votes=()=>{
+ let r;try{r=JSON.parse(localStorage.getItem(POLL_KEY)||'{}')}catch{return {}}
+ return r&&typeof r==='object'&&!Array.isArray(r)?Object.fromEntries(Object.entries(r).filter(([d,k])=>datePattern.test(d)&&safeKey(k))):{};
+};
+function vote(key,day=today()){
+ if(!datePattern.test(day)||!crewOptions(crewCfg(data)).some(c=>c.key===key))throw Error('투표할 캐릭터를 다시 선택해 주세요.');
+ const v=votes();v[day]=key;localStorage.setItem(POLL_KEY,JSON.stringify(v));
+}
+function ranking(v,month,options){
+ const count=new Map();
+ for(const [day,key] of Object.entries(v))if(day.slice(0,7)===month)count.set(key,(count.get(key)||0)+1);
+ return options.map(c=>({...c,score:count.get(c.key)||0})).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name,'ko')||a.key.localeCompare(b.key));
+}
+function releaseThumbs(){for(const u of thumbs)URL.revokeObjectURL(u);thumbs=[]}
+function mini(c,turn){
+ const out=node('span',c.icon,'poll-mini');
+ function set(src){const pic=node('img');pic.alt='';pic.loading='lazy';pic.src=src;out.replaceChildren(pic)}
+ if(c.image)set(c.image);
+ else if(c.id)void read('photos','crew:'+c.id).then(blob=>{if(blob&&turn===paint&&$('pollPanel').open){const u=URL.createObjectURL(blob);thumbs.push(u);set(u)}}).catch(()=>{});
+ return out;
+}
+function drawPoll(keep=''){
+ const turn=++paint;releaseThumbs();
+ const opt=crewOptions(crewCfg(data)),todayKey=today(),current=todayKey.slice(0,7),v=votes(),pick=$('pollMonth');
+ const selected=pick.value||current, months=[...new Set([current,...Object.keys(v).map(k=>k.slice(0,7))])].sort().reverse();
+ pick.replaceChildren(...months.map(m=>new Option(m.replace('-','년 ')+'월'+(m===current?' · 진행 중':''),m)));pick.value=months.includes(selected)?selected:current;
+ const month=pick.value, past=month!==current, all=ranking(v,month,opt), top=all.filter(a=>a.score>0).slice(0,3);
+ const lead=$('pollTop');lead.replaceChildren();
+ if(!top.length)lead.append(node('p','아직 투표가 없어요. 첫 표로 순위를 만들어 보세요.','hint'));
+ top.forEach((c,i)=>{
+  const card=node('div','','qrbox poll-lead');card.append(mini(c,turn),node('strong',(i+1)+'위 · '+c.name),node('span',c.score+'표','hint'),btn('📸 1:1 기념사진',()=>openBooth(c,i+1,month),'small-btn'));lead.append(card);
+ });
+ const term=$('pollFilter').value.trim().toLocaleLowerCase('ko'),rows=all.filter(c=>c.name.toLocaleLowerCase('ko').includes(term)), n=Math.max(1,Math.ceil(rows.length/PAGE));
+ page=Math.min(page,n-1);const list=$('pollList');list.replaceChildren();
+ for(const c of rows.slice(page*PAGE,(page+1)*PAGE)){
+  const row=node('div','','poll-row'), picked=v[todayKey]===c.key;
+  const label=node('strong',c.name),ballot=btn(picked?'❤️ 오늘 내 표':'♡ 한 표',()=>{
+   try{vote(c.key);drawPoll(c.name+'에게 오늘의 한 표를 줬어요.')}catch(e){message('pollStatus',err(e),true)}
+  },'small-btn');
+  ballot.disabled=past||picked;ballot.setAttribute('aria-pressed',String(picked&&!past));ballot.setAttribute('aria-label',c.name+' '+ballot.textContent);
+  row.append(mini(c,turn),label,node('span',c.score+'표','hint'),ballot);list.append(row);
+ }
+ if(!rows.length)list.append(node('p','검색에 맞는 후보가 없어요.','hint'));
+ $('pollPrev').disabled=page===0;$('pollNext').disabled=page+1>=n;$('pollPage').textContent=(page+1)+' / '+n;
+ message('pollStatus',keep||(past?'지난달 결과는 보기만 할 수 있어요.':v[todayKey]?'오늘 투표를 했어요. 마음이 바뀌면 다른 후보를 누르면 돼요.':'오늘의 하트 한 표를 골라 주세요.'));
+}
+$('pollPanel').addEventListener('toggle',()=>{if($('pollPanel').open)drawPoll();else{paint++;releaseThumbs();$('pollList').replaceChildren();$('pollTop').replaceChildren()}});
+$('pollFilter').oninput=()=>{page=0;drawPoll()};$('pollMonth').onchange=()=>{page=0;drawPoll()};
+$('pollNext').onclick=()=>{page++;drawPoll()};$('pollPrev').onclick=()=>{if(page>0)page--;drawPoll()};
+window.addEventListener('storage',e=>{if(e.key===POLL_KEY&&$('pollPanel').open)drawPoll()});
+function paintPhoto(ctx,im,x,y,w,h){
+ const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;
+ if(!iw||!ih)throw Error('유효한 사진이 아니에요.');
+ const aspect=w/h, sw=Math.min(iw,ih*aspect),sh=Math.min(ih,iw/aspect);
+ ctx.drawImage(im,(iw-sw)/2,(ih-sh)*.28,sw,sh,x,y,w,h);
+}
+function line(ctx,text,x,y,max){ctx.fillText(String(text||''),x,y,max)}
+function paintBooth(){
+ if(!chosen||!portrait)return;
+ const canvas=$('pollCanvas'),ctx=canvas.getContext('2d'), heart=$('pollFrame').value==='heart';
+ ctx.fillStyle=heart?'#631941':'#312443';ctx.fillRect(0,0,1200,800);
+ ctx.textAlign='center';ctx.fillStyle=heart?'#ffd5e3':'#ffe09b';ctx.font='bold 46px sans-serif';
+ line(ctx,heart?'♥   축하해, 오늘의 주인공!   ♥':'축하해요! 월간 인기투표',600,86,1080);
+ ctx.fillStyle='#fbf0f7';ctx.fillRect(45,124,544,552);ctx.fillRect(611,124,544,552);
+ paintPhoto(ctx,portrait,53,132,528,536);
+ if(partner)paintPhoto(ctx,partner,619,132,528,536);else{ctx.font='230px sans-serif';ctx.fillStyle='#63335a';line(ctx,chosen.c.icon,882,475,400);}
+ ctx.fillStyle='#fff';ctx.font='bold 34px sans-serif';line(ctx,'상근이',317,727,490);line(ctx,chosen.c.name,883,727,490);
+ ctx.font='24px sans-serif';line(ctx,chosen.month.replace('-','년 ')+'월 · '+chosen.place+'위 기념사진',600,776,1000);
+ canvas.hidden=false;paintReady=true;$('pollDownload').disabled=partnerPending;
+}
+async function openBooth(c,place,month){
+ const turn=++boothTurn;chosen={c,place,month};portrait=null;partner=null;paintReady=false;partnerPending=Boolean(c.id||c.image);
+ $('pollCanvas').hidden=true;$('pollDownload').disabled=true;
+ $('pollPhotoStatus').textContent='상근이 실물 사진을 한 장 골라 주세요.';
+ $('pollBoothName').textContent=place+'위 '+c.name+' × 상근이';$('pollBooth').showModal();
+ if(c.id||c.image)try{
+  let im;if(c.id){const file=await read('photos','crew:'+c.id);if(file)im=await bitmap(file)}
+  else im=await new Promise((ok,bad)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=bad;i.src=c.image});
+  if(turn===boothTurn&&chosen)partner=im||null;
+ }catch{}finally{if(turn===boothTurn&&chosen){partnerPending=false;paintBooth()}}
+}
+$('pollAlbum').onclick=()=>$('pollAlbumInput').click();$('pollCamera').onclick=()=>$('pollCameraInput').click();
+for(const id of ['pollAlbumInput','pollCameraInput'])$(id).onchange=async e=>{
+ const f=e.target.files?.[0], turn=boothTurn, pick=++pickTurn;e.target.value='';if(!f||!chosen)return;
+ if(f.size>IMG_LIMIT){message('pollPhotoStatus','24MB 이하 사진을 선택해 주세요.',true);return}
+ try{const img=await bitmap(f);if(turn!==boothTurn||pick!==pickTurn||!chosen)return;
+  portrait=canvasFor(img,1400);paintBooth();message('pollPhotoStatus','미리보기를 확인하고 기념사진을 저장하세요.');
+ }catch(e){if(turn===boothTurn&&pick===pickTurn)message('pollPhotoStatus',err(e),true)}
+};
+$('pollFrame').onchange=()=>paintBooth();$('pollClose').onclick=()=>$('pollBooth').close();
+$('pollBooth').addEventListener('close',()=>{boothTurn++;chosen=null;portrait=null;partner=null;paintReady=false;const c=$('pollCanvas');c.getContext('2d').clearRect(0,0,c.width,c.height);c.hidden=true;$('pollDownload').disabled=true});
+$('pollDownload').onclick=async()=>{
+ const saved=chosen,turn=boothTurn;if(!saved||!paintReady||partnerPending)return;
+ try{const file=await blobFor($('pollCanvas'),'image/jpeg',.92);if(turn!==boothTurn)return;
+  download(file,'11_SOMI_축하기념사진_'+saved.month+'_'+saved.place+'위.jpg');
+ }catch(e){if(turn===boothTurn)message('pollPhotoStatus',err(e),true)}
+};
 })();
 
 </script></body></html>
