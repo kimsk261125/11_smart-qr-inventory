@@ -31,7 +31,7 @@ nav{position:fixed;z-index:5;bottom:0;left:0;right:0;display:flex;gap:4px;justif
 .poll-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:8px}
 .poll-lead{display:grid;gap:4px;justify-items:center;text-align:center}.poll-row{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--border)}.poll-row strong{flex:1;overflow-wrap:anywhere}.poll-mini{display:grid;place-items:center;width:46px;height:46px;flex:none;overflow:hidden;border-radius:11px;background:#9f539322}.poll-mini img{width:100%;height:100%;object-fit:cover}.poll-lead .poll-mini{width:68px;height:68px}#pollBooth{color:inherit;width:min(740px,94vw);max-height:94dvh;overflow:auto}#pollBooth::backdrop{background:#170d25a8}#pollCanvas{display:block;width:100%;height:auto;margin:8px auto;border-radius:10px}
 </style></head><body><main>
-<header><p><button type="button" class="pill" id="versionBtn" aria-controls="versionLog" aria-expanded="false">11 · v2.2.7</button> <small>상근이의 보급창</small></p><h1>스마트 QR코드 관리</h1><p class="hint">서랍장 → 중간보관함 → 물품</p><p id="global" class="status" role="status"></p><div class="versionLog" id="versionLog" hidden><strong>v2.2.7 · 2026-12-19</strong><br>QR 실시간 카메라, 사진 다중 해상도 인식, 저장소 복원 안내<br><strong>v2.2.6 · 2026-12-19</strong><br>월간 캐릭터 인기투표와 상위 3명 1:1 축하 기념사진<br><strong>v2.2.5 · 2026-12-19</strong><br>기존 서랍장·중간보관함·물품 QR 같은 번호 연결, 캐릭터 대사 듣기<br><strong>v2.2.4 · 2026-12-19</strong><br>추가: 기존 물품 QR 연결, 저장 전 위치 확인, 캐릭터 고정·랜덤, 사진 및 ZIP 축소 등록<br><strong>v2.2.3 · 2026-12-19</strong><br>추가: 서랍장·중간보관함·물품에 랜덤 까꿍 캐릭터, 새싹 소미 아이콘<br><strong>v2.2.2 · 2026-12-13</strong><br>수정: 앱 안에서 삭제 확인 및 저장 완료 확인<br><strong>v2.2.1 · 2026-12-13</strong><br>추가: 백업·복원, 이전 물품관리·일반 QR 백업 호환<br><strong>v2.2.0 · 2026-12-13</strong><br>추가: 일일 정리 기록·목표·달력·그래프, 물품 사진 재촬영, 캐릭터 사진·음성<br>수정: 저장된 목록이 없는 브라우저에서 QR을 열었을 때 조회 안내 개선</div></header>
+<header><p><button type="button" class="pill" id="versionBtn" aria-controls="versionLog" aria-expanded="false">11 · v2.2.8</button> <small>상근이의 보급창</small></p><h1>스마트 QR코드 관리</h1><p class="hint">서랍장 → 중간보관함 → 물품</p><p id="global" class="status" role="status"></p><div class="versionLog" id="versionLog" hidden><strong>v2.2.8 · 2026-12-19</strong><br>QR 실시간 카메라, 사진 다중 해상도 인식, 저장소 복원 안내<br><strong>v2.2.6 · 2026-12-19</strong><br>월간 캐릭터 인기투표와 상위 3명 1:1 축하 기념사진<br><strong>v2.2.5 · 2026-12-19</strong><br>기존 서랍장·중간보관함·물품 QR 같은 번호 연결, 캐릭터 대사 듣기<br><strong>v2.2.4 · 2026-12-19</strong><br>추가: 기존 물품 QR 연결, 저장 전 위치 확인, 캐릭터 고정·랜덤, 사진 및 ZIP 축소 등록<br><strong>v2.2.3 · 2026-12-19</strong><br>추가: 서랍장·중간보관함·물품에 랜덤 까꿍 캐릭터, 새싹 소미 아이콘<br><strong>v2.2.2 · 2026-12-13</strong><br>수정: 앱 안에서 삭제 확인 및 저장 완료 확인<br><strong>v2.2.1 · 2026-12-13</strong><br>추가: 백업·복원, 이전 물품관리·일반 QR 백업 호환<br><strong>v2.2.0 · 2026-12-13</strong><br>추가: 일일 정리 기록·목표·달력·그래프, 물품 사진 재촬영, 캐릭터 사진·음성<br>수정: 저장된 목록이 없는 브라우저에서 QR을 열었을 때 조회 안내 개선</div></header>
 <section id="home"><div class="panel search-top"><label for="homeSearch">보급창 검색</label><input id="homeSearch" type="search" placeholder="서랍장·보관함·물품 이름 또는 번호" autocomplete="off"><div id="homeSearchResults"></div></div><div class="panel"><h2>보급창 현황</h2><div id="stats" class="tiles"></div><div class="row actions"><button type="button" data-go="create" class="primary">➕ 새로 등록</button><button type="button" data-go="browse">🔎 물품 찾기</button></div></div><details class="panel" id="backupPanel" open>
 <summary>📦 백업 · 복원</summary>
 <p class="hint">물품·위치·사진·QR 번호·정리 기록을 파일에 저장해요. 예전 물품관리 백업도 열 수 있어요. 현재 목록은 덮어쓰지 않아요.</p>
@@ -10698,16 +10698,17 @@ function notFound(label,why){
 async function openRecord(type,id,{ref,showLabel=false,peek=false}={}){
  if(!ready||!type)return;
  const before=byId(data[type],id),validBefore=before&&(!ref?.qr||(getLabel(before,type).active&&getLabel(before,type).serial===ref.serial));
- const greeting=peek&&validBefore?preparePeek(peek!=='silent',type):null;
+ let greeting=peek&&validBefore?preparePeek(peek!=='silent',type):null;
  try{await refresh()}catch(e){message('global',err(e),true);return}
  const x=byId(data[type],id);
- if(!x){notFound('저장된 '+kinds[type]+'을(를) 찾지 못했어요',id);qrFallback(id);if(ref?.reconnect){if(type==='item')$('detail').append(btn('이 기존 QR로 새문서 등록',()=>beginReconnect(ref),'primary'));else offerLocationReconnect(ref);}return}
+ if(!x){notFound(ref?.qr?'QR 인식 성공 · 저장된 '+kinds[type]+' 없음':'저장된 '+kinds[type]+'을(를) 찾지 못했어요',id+' · 현재 저장소 물품 '+data.item.length+'개');qrFallback(id);if(ref?.reconnect){if(type==='item')$('detail').append(btn('이 기존 QR로 새문서 등록',()=>beginReconnect(ref),'primary'));else offerLocationReconnect(ref);}return}
  if(ref?.qr){
   const label=getLabel(x,type);
   if(!label.active||label.serial!==ref.serial){
    notFound('더 이상 쓰지 않는 QR이에요',id+' · 항목은 삭제되지 않았어요. 현재 라벨을 다시 확인해 주세요.');return;
   }
  }
+ if(peek&&!greeting)greeting=preparePeek(peek!=='silent',type);
  $('search').value='';
  if(type==='item'){await openItem(id,false,greeting);if(showLabel){const section=$('detail');const spot=node('div','','qrbox');section.append(spot);await labelPanel(type,id,spot)}return}
  clearDetail();detailEntity=id;
@@ -10878,7 +10879,11 @@ $('liveQRStop').onclick=stopLiveQR;
 $('scanLive').onclick=async()=>{stopLiveQR();const token=liveTurn;try{
  if(!navigator.mediaDevices?.getUserMedia)throw Error('실시간 카메라를 지원하지 않아요. QR 사진 촬영을 사용하세요.');
  const stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}});if(token!==liveTurn){stream.getTracks().forEach(t=>t.stop());return;}liveStream=stream;const v=$('liveQRVideo');$('liveQRBox').hidden=false;v.srcObject=stream;await v.play();message('browseStatus','QR을 화면 중앙에 맞춰 주세요.');
- const tick=async()=>{if(token!==liveTurn)return;try{if(v.videoWidth){const c=node('canvas'),scale=Math.min(1,1000/Math.max(v.videoWidth,v.videoHeight));c.width=Math.round(v.videoWidth*scale);c.height=Math.round(v.videoHeight*scale);c.getContext('2d').drawImage(v,0,0,c.width,c.height);const raw=decodeCanvas(c);if(raw){const ref=validReconnect(raw)||parseReference(raw);if(ref){stopLiveQR();$('lookup').value=ref.id;message('browseStatus');await openRecord(ref.type,ref.id,{ref,peek:true});return;}}}}catch(e){message('browseStatus',err(e),true);}if(token===liveTurn)liveTimer=setTimeout(tick,350);};tick();
+ const detector=typeof BarcodeDetector==='function'?(()=>{try{return new BarcodeDetector({formats:['qr_code']})}catch{return null}})():null;
+ const tick=async()=>{if(token!==liveTurn)return;try{if(v.videoWidth){let raw='';if(detector)try{raw=(await detector.detect(v))[0]?.rawValue||''}catch{};
+ if(token!==liveTurn)return;
+ for(const fraction of [1,.72,.45]){if(raw)break;const w=v.videoWidth*fraction,h=v.videoHeight*fraction,c=node('canvas'),scale=Math.min(2,1400/Math.max(w,h));c.width=Math.round(w*scale);c.height=Math.round(h*scale);c.getContext('2d').drawImage(v,(v.videoWidth-w)/2,(v.videoHeight-h)/2,w,h,0,0,c.width,c.height);raw=decodeCanvas(c);}
+ if(raw){const ref=validReconnect(raw)||parseReference(raw);if(ref){stopLiveQR();$('lookup').value=ref.id;message('browseStatus','QR 인식 성공 · '+ref.id);await openRecord(ref.type,ref.id,{ref,peek:true});return;}message('browseStatus','QR은 읽었지만 지원하는 관리번호가 아니에요.',true);}}}catch(e){message('browseStatus',err(e),true);}if(token===liveTurn)liveTimer=setTimeout(tick,350);};tick();
  }catch(e){if(token===liveTurn){stopLiveQR();message('browseStatus','카메라를 열지 못했어요. QR 사진 촬영을 이용하세요. '+err(e),true);}}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopLiveQR()});window.addEventListener('pagehide',stopLiveQR);document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',stopLiveQR));
 async function scan(file,reconnect=false){
@@ -10896,7 +10901,7 @@ async function scan(file,reconnect=false){
    if(data.legacyAliases?.[ref.id])throw Error('이미 이전 번호로 연결된 라벨이에요. 기존 물품을 확인해 주세요.');
    beginReconnect(ref);return;
   }
-  $('lookup').value=ref.id;message(status);await openRecord(ref.type,ref.id,{ref,peek:true});
+  $('lookup').value=ref.id;message(status,'QR 인식 성공 · '+ref.id);await openRecord(ref.type,ref.id,{ref,peek:true});
  }catch(e){if(turn===reconnectScan)message(status,err(e),true)}
 }
 for(const [button,field,reconnect] of [['scanCamera','scanCameraFile',false],['scanPhoto','scanPhotoFile',false],['reconnectCamera','reconnectCameraFile',true],['reconnectPhoto','reconnectPhotoFile',true]]){
