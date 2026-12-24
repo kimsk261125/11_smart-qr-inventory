@@ -54,7 +54,7 @@ nav{position:fixed;z-index:5;bottom:0;left:0;right:0;display:flex;gap:4px;justif
  .qr-location-name,.qr-code-number{display:block;text-align:center;overflow-wrap:anywhere;margin:8px 0}.qr-code-number{font-variant-numeric:tabular-nums}#inventoryQrDialog .qrbox canvas.qr{display:block;width:min(100%,210px);height:auto;margin:8px auto;image-rendering:pixelated}#inventoryQrDialog{scroll-padding-top:65px}#inventoryQrBody{min-width:0}#inventoryQrDialog .inventory-qr-preview{gap:4px}#home>details:not([open]){display:none}@media(orientation:portrait),(max-width:699px){#home>details:not([open]){display:block}} </style><style>
 :root{--surface:#fff;--border:#ded8ed;--accent:#6245a5}body{background:#f7f5fb}.panel{border-radius:14px;box-shadow:0 2px 8px #34254a09}.compact-summary{background:#eee8fa;border-radius:10px;padding:10px;font-weight:750}.compact-item{background:#f5f8fc!important;border-color:#dbe5f0!important}.compact-bin{background:#eef8f3!important;border-color:#cde6d9!important}#inventoryQrBody h3{font-size:1rem;margin-top:12px}#inventoryQrBody .listbtn{min-height:44px;padding:8px 12px}#inventoryQrBody input[type=search]{margin:8px 0}#inventoryQrBody .actions{margin:5px 0}.door{background:linear-gradient(110deg,#eae5fa,#f5f9ff)}
 </style><style>details>summary{cursor:pointer;padding:12px 10px;border-radius:10px;background:#e8f5ef;font-weight:700;margin:6px 0}details[open]>summary{margin-bottom:8px}</style></head><body><main>
-<header><p><button type="button" class="pill" id="versionBtn" aria-controls="versionLog" aria-expanded="false">11 · v2.3.7</button> <small>상근이의 보급창</small></p><h1>스마트 QR코드 관리</h1><p class="hint">물품 먼저 등록 가능 · 서랍장 → 물품 또는 서랍장 → 중간보관함 → 물품</p><p id="global" class="status" role="status"></p><div class="versionLog" id="versionLog" hidden><strong>v2.3.7 · 2026-12-24</strong><br>빈 보급창 서랍장 번호 1부터 시작 · 기존 번호 유지<br><strong>v2.3.6 · 2026-12-24</strong><br>중간보관함 기본 접기<br><strong>v2.3.5 · 2026-12-24</strong><br>연속 등록 · 미배치 일괄 배치 · 서랍장 직접 보관<br><strong>v2.3.3 · 2026-12-23</strong><br>QR 위치명 및 번호 표시 · 소미 메뉴 접기<br><strong>v2.3.1 · 2026-12-23</strong><br>듀오 오른쪽 빠른 메뉴 · 홈 간소화<br><strong>v2.3.0 · 2026-12-21</strong><br>물품 먼저 등록 · 미배치 물품 보관 · 나중에 서랍장 지정 · QR 번호 유지<br><strong>v2.2.9 · 2026-12-21</strong><br>서랍장에 바로 등록 · 서랍장 QR 모아보기 · 물품 전체 검색<br><strong>v2.2.8 · 2026-12-19</strong><br>QR 실시간 카메라, 사진 다중 해상도 인식, 저장소 복원 안내<br><strong>v2.2.6 · 2026-12-19</strong><br>월간 캐릭터 인기투표와 상위 3명 1:1 축하 기념사진<br><strong>v2.2.5 · 2026-12-19</strong><br>기존 서랍장·중간보관함·물품 QR 같은 번호 연결, 캐릭터 대사 듣기<br><strong>v2.2.4 · 2026-12-19</strong><br>추가: 기존 물품 QR 연결, 저장 전 위치 확인, 캐릭터 고정·랜덤, 사진 및 ZIP 축소 등록<br><strong>v2.2.3 · 2026-12-19</strong><br>추가: 서랍장·중간보관함·물품에 랜덤 까꿍 캐릭터, 새싹 소미 아이콘<br><strong>v2.2.2 · 2026-12-13</strong><br>수정: 앱 안에서 삭제 확인 및 저장 완료 확인<br><strong>v2.2.1 · 2026-12-13</strong><br>추가: 백업·복원, 이전 물품관리·일반 QR 백업 호환<br><strong>v2.2.0 · 2026-12-13</strong><br>추가: 일일 정리 기록·목표·달력·그래프, 물품 사진 재촬영, 캐릭터 사진·음성<br>수정: 저장된 목록이 없는 브라우저에서 QR을 열었을 때 조회 안내 개선</div></header>
+<header><p><button type="button" class="pill" id="versionBtn" aria-controls="versionLog" aria-expanded="false">11 · v2.3.8</button> <small>상근이의 보급창</small></p><h1>스마트 QR코드 관리</h1><p class="hint">물품 먼저 등록 가능 · 서랍장 → 물품 또는 서랍장 → 중간보관함 → 물품</p><p id="global" class="status" role="status"></p><div class="versionLog" id="versionLog" hidden><strong>v2.3.8 · 2026-12-24</strong><br>보관 위치 직접 수정·삭제 · 물품 보호 · 연속 서랍장 등록<br><strong>v2.3.7 · 2026-12-24</strong><br>빈 보급창 서랍장 번호 1부터 시작 · 기존 번호 유지<br><strong>v2.3.6 · 2026-12-24</strong><br>중간보관함 기본 접기<br><strong>v2.3.5 · 2026-12-24</strong><br>연속 등록 · 미배치 일괄 배치 · 서랍장 직접 보관<br><strong>v2.3.3 · 2026-12-23</strong><br>QR 위치명 및 번호 표시 · 소미 메뉴 접기<br><strong>v2.3.1 · 2026-12-23</strong><br>듀오 오른쪽 빠른 메뉴 · 홈 간소화<br><strong>v2.3.0 · 2026-12-21</strong><br>물품 먼저 등록 · 미배치 물품 보관 · 나중에 서랍장 지정 · QR 번호 유지<br><strong>v2.2.9 · 2026-12-21</strong><br>서랍장에 바로 등록 · 서랍장 QR 모아보기 · 물품 전체 검색<br><strong>v2.2.8 · 2026-12-19</strong><br>QR 실시간 카메라, 사진 다중 해상도 인식, 저장소 복원 안내<br><strong>v2.2.6 · 2026-12-19</strong><br>월간 캐릭터 인기투표와 상위 3명 1:1 축하 기념사진<br><strong>v2.2.5 · 2026-12-19</strong><br>기존 서랍장·중간보관함·물품 QR 같은 번호 연결, 캐릭터 대사 듣기<br><strong>v2.2.4 · 2026-12-19</strong><br>추가: 기존 물품 QR 연결, 저장 전 위치 확인, 캐릭터 고정·랜덤, 사진 및 ZIP 축소 등록<br><strong>v2.2.3 · 2026-12-19</strong><br>추가: 서랍장·중간보관함·물품에 랜덤 까꿍 캐릭터, 새싹 소미 아이콘<br><strong>v2.2.2 · 2026-12-13</strong><br>수정: 앱 안에서 삭제 확인 및 저장 완료 확인<br><strong>v2.2.1 · 2026-12-13</strong><br>추가: 백업·복원, 이전 물품관리·일반 QR 백업 호환<br><strong>v2.2.0 · 2026-12-13</strong><br>추가: 일일 정리 기록·목표·달력·그래프, 물품 사진 재촬영, 캐릭터 사진·음성<br>수정: 저장된 목록이 없는 브라우저에서 QR을 열었을 때 조회 안내 개선</div></header>
 <section id="home"><div class="panel search-top"><label for="homeSearch">보급창 검색</label><input id="homeSearch" type="search" placeholder="서랍장·보관함·물품 이름 또는 번호" autocomplete="off"><div id="homeSearchResults"></div></div><div class="panel"><h2>보급창 현황</h2><div id="stats" class="tiles"></div><div class="row actions"><button type="button" data-go="create" class="primary">➕ 새로 등록</button><button type="button" data-go="browse">🔎 물품 찾기</button></div></div><details class="panel" id="backupPanel">
 <summary>📦 백업 · 복원</summary>
 <p class="hint">물품·위치·사진·QR 번호·정리 기록을 파일에 저장해요. 예전 물품관리 백업도 열 수 있어요. 현재 목록은 덮어쓰지 않아요.</p>
@@ -10572,7 +10572,7 @@ $('cabForm').onsubmit=e=>{e.preventDefault();guarded($('addCab'),'createStatus',
  const name=$('cname').value.trim();
  const c=await write(d=>{const restart=d.cab.length===0&&d.bin.length===0&&!d.item.some(x=>x.cab||x.bin);const no=restart?1:Math.max(d.cabNext||0,...d.cab.map(x=>x.no),0)+1;const label=freshLabel();if(restart&&d.cabNext>0)label.serial=Math.floor(Date.now()/1000);d.cabNext=no;const item={id:code('C',no),no,name:name||'서랍장 '+no,binNext:0,label};d.cab.push(item);return item});
  cabId=c.id;binId='';$('cname').value='';hideFormLabels();syncDraftUI();renderQuick('create');message('createStatus',caption(c,'서랍장')+' 추가 완료. 중간보관함 없이 물품을 바로 등록해도 돼요.');
- $('bname').focus();
+ $('cname').focus();
 })};
 $('binForm').onsubmit=e=>{e.preventDefault();guarded($('addBin'),'createStatus',async()=>{
  const parent=cabId,name=$('bname').value.trim();
@@ -10709,7 +10709,7 @@ function openInventoryItemQR(id){
  const x=byId(data.item,id);if(!x)return;
  const body=inventoryDialog(x.name,'item'),spot=node('div'),actions=node('div','','row actions');
  body.append(node('p',pathFor(x),'hint path'),spot);
- actions.append(btn('물품 상세 보기',()=>{$('inventoryQrDialog').close();openItem(id,false,preparePeek())}));
+ actions.append(btn('물품 상세 보기',()=>{$('inventoryQrDialog').close();openItem(id,false,preparePeek())}),btn('✏️ 수정',()=>{$('inventoryQrDialog').close();openEdit('item',id)}),btn('삭제',event=>{$('inventoryQrDialog').close();go('edit');revealRemoval('item',x,event.currentTarget)},'danger'));
  body.append(actions);void buildInventoryQR('item',id,spot);
 }
 function openInventoryCabQR(id){openCompactLocation('cab',id)}
@@ -10720,7 +10720,7 @@ function openCompactLocation(type,id,parent=null){
  if(parent)body.append(btn('← 상위 보관 위치',()=>openCompactLocation(parent.type,parent.id),'small-btn'));
  body.append(node('p',pathOf(type,x),'hint path'),node('p','전체 물품 '+total+'개'+(bins.length?' · 중간보관함 '+bins.length+'개':''),'compact-summary'));
  const tools=node('div','','row actions'),spot=node('div','','qrbox');spot.hidden=true;
- tools.append(btn('▣ QR 보기 · 저장',()=>{if(!spot.hidden){spot.hidden=true;return}spot.hidden=false;void labelPanel(type,id,spot)},'small-btn'));body.append(tools,spot);
+ tools.append(btn('▣ QR 보기 · 저장',()=>{if(!spot.hidden){spot.hidden=true;return}spot.hidden=false;void labelPanel(type,id,spot)},'small-btn'));tools.append(btn('✏️ 이름 수정',()=>{$('inventoryQrDialog').close();openEdit(type,id)},'small-btn'),btn('삭제',event=>{const trigger=event.currentTarget;$('inventoryQrDialog').close();go('edit');revealRemoval(type,x,trigger)},'danger'));body.append(tools,spot);
  const search=node('input');search.type='search';search.placeholder='이 위치의 물품 검색';body.append(search);const list=node('div');body.append(list);
  function draw(){list.replaceChildren();const q=search.value.trim().toLocaleLowerCase(),match=y=>[y.name,y.id,y.model,y.loc].some(v=>String(v||'').toLocaleLowerCase().includes(q));
  const rows=direct.filter(match);if(rows.length){list.append(node('h3',type==='cab'?'직접 보관 물품 · '+rows.length+'개':'물품 · '+rows.length+'개'));for(const y of rows){const row=btn(y.name+' · '+y.id+' · '+(y.qty||1)+'개',()=>{openInventoryItemQR(y.id);$('inventoryQrBody').prepend(btn('← 보관 위치',()=>openCompactLocation(type,id,parent),'small-btn'))},'listbtn compact-item');list.append(row)}}
@@ -11305,13 +11305,20 @@ function editPhotoControls(form,before){
 function releaseEditPhoto(){if(editPhotoDispose){editPhotoDispose();editPhotoDispose=null}}
 
 let pendingRemoval=null,removing=false;
+function detachLocation(d,type,id){
+ if(type!=='cab'&&type!=='bin')return;
+ const bins=new Set(type==='cab'?d.bin.filter(z=>z.cab===id).map(z=>z.id):[id]);
+ let no=Math.max(0,...d.item.filter(z=>!z.cab&&!z.bin).map(z=>Number(z.no)||0));
+ for(const z of d.item){if(bins.has(z.bin)||(type==='cab'&&z.cab===id)){z.cab='';z.bin='';z.no=++no;}}
+ if(type==='cab')d.bin=d.bin.filter(z=>!bins.has(z.id));
+}
 function revealRemoval(type,before,trigger){
  if(removing||pendingRemoval||!before?.id)return;
  const dialog=$('deleteDialog'),id=before.id;
  pendingRemoval={type,id,label:before.name,trigger};
  $('deleteTitle').textContent=kinds[type]+' 삭제 확인';
  $('deleteTarget').textContent=before.name+' · '+id;
- $('deleteExplain').textContent=type==='item'?'이 물품과 첨부 사진이 목록에서 삭제돼요. 이 물품의 QR로는 더 이상 조회할 수 없어요.':'이 '+kinds[type]+'만 삭제합니다. 안에 항목이 남아 있으면 삭제하지 않아요.';
+ $('deleteExplain').textContent=type==='item'?'이 물품과 첨부 사진이 목록에서 삭제돼요. 이 물품의 QR로는 더 이상 조회할 수 없어요.':type==='cab'?'서랍장과 소속 중간보관함을 삭제합니다. 소속 물품은 모두 미배치로 이동하며 물품 QR과 사진은 유지합니다.': '중간보관함만 삭제합니다. 소속 물품은 미배치로 이동하며 물품 QR과 사진은 유지합니다.';
  message('deleteError');$('deleteCommit').disabled=false;$('deleteCancel').disabled=false;
  if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
  $('deleteCancel').focus({preventScroll:true});
@@ -11332,8 +11339,7 @@ $('deleteCommit').onclick=async()=>{
   const x=byId(d[type],id);
   if(!x)return false;
   if(x.name!==label)throw Error('다른 화면에서 이름이 바뀌었어요. 취소하고 목록에서 다시 선택해 주세요.');
-  if(type==='cab'&&(d.bin.some(z=>z.cab===id)||d.item.some(z=>!z.bin&&z.cab===id)))throw Error('안에 보관함이나 물품이 있어요. 먼저 다른 위치로 옮겨 주세요.');
-  if(type==='bin'&&d.item.some(z=>z.bin===id))throw Error('안에 물품이 있어요. 먼저 물품을 다른 보관함으로 옮겨 주세요.');
+  detachLocation(d,type,id);
   d[type]=d[type].filter(z=>z.id!==id);
   if(type==='item')photos.delete(id);
   return true;
