@@ -66,7 +66,7 @@ main>section>.panel,main>section>details.panel{margin:5px 0;padding:7px 9px} mai
 @media(max-width:600px){.inventory-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,42%)}.inventory-actions{justify-content:flex-end}.inventory-actions button{max-width:100%}}
 </style>
 <style id="fix42">#browse,#browseSearchPanel,#browse .qr40row,#browse .qr40lookup{min-width:0;max-width:100%;box-sizing:border-box}#browse .qr40row{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1.33fr))}#browse .qr40row button{white-space:normal;overflow-wrap:anywhere;width:100%}#browse #lookupForm{min-width:0}#browse .qr40lookup button{white-space:normal;overflow-wrap:anywhere}html,body{overflow-x:hidden}@media (orientation:landscape) and (min-width:480px){main{width:calc(100% - var(--rail));min-width:0;box-sizing:border-box}#duoTools{display:flex!important;right:0;left:auto;z-index:20}}@media(max-width:480px){#browse .qr40row{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><style id="fix44">html,body{max-width:100%;touch-action:pan-x pan-y}input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px!important}#duoTools{touch-action:pan-y}</style></head><body><main>
-<header><p><button type="button" class="pill" id="versionBtn" aria-controls="versionLog" aria-expanded="false">11 · v2.4.50</button> <small>상근이의 보급창</small></p><h1>스마트 QR코드 관리</h1><p class="hint">물품 먼저 등록 가능 · 서랍장 → 물품 또는 서랍장 → 중간보관함 → 물품</p><p id="global" class="status" role="status"></p><div class="versionLog" id="versionLog" hidden><strong>v2.4.50 · 2026-12-26 · 일반 사진 작은 표시 및 터치 확대</strong><br><strong>v2.4.49 · 2026-12-26 · 소미 중심 등장 및 내 사진 등록 / v2.4.48 · 2026-12-26 · 중간보관함 독립 및 일괄 등록 / v2.4.47 · 2026-12-26 · 직접 수정 이름 그대로 표시 / v2.4.46 · 2026-12-26 · 서랍장 이름 직접 수정 및 저장 확인 / v2.4.45 · 2026-12-26 · 검색 유지 및 저장 라벨 위치 표시 / v2.4.44 · 2026-12-26 · 화면 확대 제한 및 초성 검색 / v2.4.43 · 2026-12-26 · 위치별 서랍장 순번 및 QR 라벨 / v2.4.42 · 2026-12-26 · 위치 검색 및 화면 폭 보정 / v2.4.41 · 2026-12-26</strong><br>편집·보관함 장소 및 이동 메뉴 좌우 배치<br><strong>v2.4.40 · 2026-12-26</strong><br>물품 검색 및 QR 조회 가로 배치<br><strong>v2.4.39 · 2026-12-26</strong><br>새문서 등록 메뉴 가로 고정 탭<br><strong>v2.4.38 · 2026-12-26</strong><br>카테고리별 화면 압축 · 가로 등록 배치 · 목록 별도 스크롤<br><strong>v2.4.37 · 2026-12-26</strong><br>메뉴 간소화 · 등록 단계 접기 · 홈 빠른 메뉴<br><strong>v2.4.36 · 2026-12-26</strong><br>서랍장 번호·QR·위치 빠른 조회 · 등록 위치 연동 / 기존 QR 이미지 저장 유지<br><strong>v2.4.33 · 2026-12-26</strong><br>중간보관함 등록 직후 QR 표시 및 저장 메뉴 복구<br><strong>v2.4.31 · 2026-12-25</strong><br>보관함 격자 QR 관리코드 표시<br><strong>v2.4.29 · 2026-12-25</strong><br>서랍장 목록 QR 코드 앞 표시 수정 · 이동 메뉴 바로가기<br><strong>v2.4.25 · 2026-12-25</strong><br>QR 번호 검색 · 보관 위치 제목 · 해당 물품만 표시<br><strong>v2.4.24 · 2026-12-25</strong><br>물품 목록 기본 접기 · 검색 자동 펼침 · 랜덤 까꿍 캐릭터<br><strong>v2.4.23 · 2026-12-25</strong><br>물품별 수정·삭제 · 다음 물품 등록 · 보관 위치 유지<br><strong>v2.4.22 · 2026-12-25</strong><br>수정 저장 후 원래 화면 · 선택 위치 · 검색 · 스크롤 유지<br><strong>v2.4.19 · 2026-12-25</strong><br>등록 및 수정 저장 완료 팝업 · 바로 편집 및 삭제<br><strong>v2.4.17 · 2026-12-25</strong><br>중간보관함 삭제 시 상위 서랍장으로 물품 이동 · QR 및 사진 보호<br><strong>v2.4.16 · 2026-12-25</strong><br>저장 직후 QR 표시 · 마지막 등록 QR 다시 열기 · 중복 등록 방지<br><strong>v2.4.15 · 2026-12-25</strong><br>서랍장 선택 시 하위 보관함 및 물품 자동 펼침 · 등록 위치 연동<br><strong>v2.4.11 · 2026-12-25</strong><br>동일 보관 위치 정렬 · 장소 미지정 보완 · QR 연결 유지<br><strong>v2.4.10 · 2026-12-25</strong><br>QR 파일 저장 확인 · 새 이름 · 취소<br><strong>v2.4.9 · 2026-12-25</strong><br>기존 및 신규 서랍장 동일 장소·보관 위치 자동 모음 · 공백 차이 보정 · QR 및 물품 연결 유지<br><strong>v2.4.8 · 2026-12-25</strong><br>같은 장소·보관 위치 뒤에 서랍장 자동 삽입 · QR 유지<br><strong>v2.4.6 · 2026-12-25</strong><br>삭제 후 표시 번호 자동 정렬<br><strong>v2.4.5 · 2026-12-25</strong><br>장소별 서랍장 관리 · 삭제 이름 정리 · 하단 메뉴 고정<br><strong>v2.4.4 · 2026-12-25</strong><br>서랍장 10개 단위 사물함 배열 · 편집 및 보관함 공통 적용<br><strong>v2.4.1 · 2026-12-25</strong><br>오른쪽 메뉴 축소 · 서랍장 1~36 일괄 등록<br><strong>v2.4.0 · 2026-12-25</strong><br>물품관리 상단 한 줄 메뉴 · 촘촘한 보관함 목록<br><strong>v2.3.9 · 2026-12-24</strong><br>보관 위치 이름 자동 누적 · 드롭다운 재사용<br><strong>v2.3.8 · 2026-12-24</strong><br>보관 위치 직접 수정·삭제 · 물품 보호 · 연속 서랍장 등록<br><strong>v2.3.7 · 2026-12-24</strong><br>빈 보급창 서랍장 번호 1부터 시작 · 기존 번호 유지<br><strong>v2.3.6 · 2026-12-24</strong><br>중간보관함 기본 접기<br><strong>v2.3.5 · 2026-12-24</strong><br>연속 등록 · 미배치 일괄 배치 · 서랍장 직접 보관<br><strong>v2.3.3 · 2026-12-23</strong><br>QR 위치명 및 번호 표시 · 소미 메뉴 접기<br><strong>v2.3.1 · 2026-12-23</strong><br>듀오 오른쪽 빠른 메뉴 · 홈 간소화<br><strong>v2.3.0 · 2026-12-21</strong><br>물품 먼저 등록 · 미배치 물품 보관 · 나중에 서랍장 지정 · QR 번호 유지<br><strong>v2.2.9 · 2026-12-21</strong><br>서랍장에 바로 등록 · 서랍장 QR 모아보기 · 물품 전체 검색<br><strong>v2.2.8 · 2026-12-19</strong><br>QR 실시간 카메라, 사진 다중 해상도 인식, 저장소 복원 안내<br><strong>v2.2.6 · 2026-12-19</strong><br>월간 캐릭터 인기투표와 상위 3명 1:1 축하 기념사진<br><strong>v2.2.5 · 2026-12-19</strong><br>기존 서랍장·중간보관함·물품 QR 같은 번호 연결, 캐릭터 대사 듣기<br><strong>v2.2.4 · 2026-12-19</strong><br>추가: 기존 물품 QR 연결, 저장 전 위치 확인, 캐릭터 고정·랜덤, 사진 및 ZIP 축소 등록<br><strong>v2.2.3 · 2026-12-19</strong><br>추가: 서랍장·중간보관함·물품에 랜덤 까꿍 캐릭터, 새싹 소미 아이콘<br><strong>v2.2.2 · 2026-12-13</strong><br>수정: 앱 안에서 삭제 확인 및 저장 완료 확인<br><strong>v2.2.1 · 2026-12-13</strong><br>추가: 백업·복원, 이전 물품관리·일반 QR 백업 호환<br><strong>v2.2.0 · 2026-12-13</strong><br>추가: 일일 정리 기록·목표·달력·그래프, 물품 사진 재촬영, 캐릭터 사진·음성<br>수정: 저장된 목록이 없는 브라우저에서 QR을 열었을 때 조회 안내 개선</div></header>
+<header><p><button type="button" class="pill" id="versionBtn" aria-controls="versionLog" aria-expanded="false">11 · v2.4.52</button> <small>상근이의 보급창</small></p><h1>스마트 QR코드 관리</h1><p class="hint">물품 먼저 등록 가능 · 서랍장 → 물품 또는 서랍장 → 중간보관함 → 물품</p><p id="global" class="status" role="status"></p><div class="versionLog" id="versionLog" hidden><strong>v2.4.52 · 2026-12-26 · 사진 폴더 일괄 등록 및 중단 지원</strong><br><strong>v2.4.51 · 2026-12-26 · 캐릭터 유지 및 대용량 사진 등록</strong><br><strong>v2.4.50 · 2026-12-26 · 일반 사진 작은 표시 및 터치 확대</strong><br><strong>v2.4.49 · 2026-12-26 · 소미 중심 등장 및 내 사진 등록 / v2.4.48 · 2026-12-26 · 중간보관함 독립 및 일괄 등록 / v2.4.47 · 2026-12-26 · 직접 수정 이름 그대로 표시 / v2.4.46 · 2026-12-26 · 서랍장 이름 직접 수정 및 저장 확인 / v2.4.45 · 2026-12-26 · 검색 유지 및 저장 라벨 위치 표시 / v2.4.44 · 2026-12-26 · 화면 확대 제한 및 초성 검색 / v2.4.43 · 2026-12-26 · 위치별 서랍장 순번 및 QR 라벨 / v2.4.42 · 2026-12-26 · 위치 검색 및 화면 폭 보정 / v2.4.41 · 2026-12-26</strong><br>편집·보관함 장소 및 이동 메뉴 좌우 배치<br><strong>v2.4.40 · 2026-12-26</strong><br>물품 검색 및 QR 조회 가로 배치<br><strong>v2.4.39 · 2026-12-26</strong><br>새문서 등록 메뉴 가로 고정 탭<br><strong>v2.4.38 · 2026-12-26</strong><br>카테고리별 화면 압축 · 가로 등록 배치 · 목록 별도 스크롤<br><strong>v2.4.37 · 2026-12-26</strong><br>메뉴 간소화 · 등록 단계 접기 · 홈 빠른 메뉴<br><strong>v2.4.36 · 2026-12-26</strong><br>서랍장 번호·QR·위치 빠른 조회 · 등록 위치 연동 / 기존 QR 이미지 저장 유지<br><strong>v2.4.33 · 2026-12-26</strong><br>중간보관함 등록 직후 QR 표시 및 저장 메뉴 복구<br><strong>v2.4.31 · 2026-12-25</strong><br>보관함 격자 QR 관리코드 표시<br><strong>v2.4.29 · 2026-12-25</strong><br>서랍장 목록 QR 코드 앞 표시 수정 · 이동 메뉴 바로가기<br><strong>v2.4.25 · 2026-12-25</strong><br>QR 번호 검색 · 보관 위치 제목 · 해당 물품만 표시<br><strong>v2.4.24 · 2026-12-25</strong><br>물품 목록 기본 접기 · 검색 자동 펼침 · 랜덤 까꿍 캐릭터<br><strong>v2.4.23 · 2026-12-25</strong><br>물품별 수정·삭제 · 다음 물품 등록 · 보관 위치 유지<br><strong>v2.4.22 · 2026-12-25</strong><br>수정 저장 후 원래 화면 · 선택 위치 · 검색 · 스크롤 유지<br><strong>v2.4.19 · 2026-12-25</strong><br>등록 및 수정 저장 완료 팝업 · 바로 편집 및 삭제<br><strong>v2.4.17 · 2026-12-25</strong><br>중간보관함 삭제 시 상위 서랍장으로 물품 이동 · QR 및 사진 보호<br><strong>v2.4.16 · 2026-12-25</strong><br>저장 직후 QR 표시 · 마지막 등록 QR 다시 열기 · 중복 등록 방지<br><strong>v2.4.15 · 2026-12-25</strong><br>서랍장 선택 시 하위 보관함 및 물품 자동 펼침 · 등록 위치 연동<br><strong>v2.4.11 · 2026-12-25</strong><br>동일 보관 위치 정렬 · 장소 미지정 보완 · QR 연결 유지<br><strong>v2.4.10 · 2026-12-25</strong><br>QR 파일 저장 확인 · 새 이름 · 취소<br><strong>v2.4.9 · 2026-12-25</strong><br>기존 및 신규 서랍장 동일 장소·보관 위치 자동 모음 · 공백 차이 보정 · QR 및 물품 연결 유지<br><strong>v2.4.8 · 2026-12-25</strong><br>같은 장소·보관 위치 뒤에 서랍장 자동 삽입 · QR 유지<br><strong>v2.4.6 · 2026-12-25</strong><br>삭제 후 표시 번호 자동 정렬<br><strong>v2.4.5 · 2026-12-25</strong><br>장소별 서랍장 관리 · 삭제 이름 정리 · 하단 메뉴 고정<br><strong>v2.4.4 · 2026-12-25</strong><br>서랍장 10개 단위 사물함 배열 · 편집 및 보관함 공통 적용<br><strong>v2.4.1 · 2026-12-25</strong><br>오른쪽 메뉴 축소 · 서랍장 1~36 일괄 등록<br><strong>v2.4.0 · 2026-12-25</strong><br>물품관리 상단 한 줄 메뉴 · 촘촘한 보관함 목록<br><strong>v2.3.9 · 2026-12-24</strong><br>보관 위치 이름 자동 누적 · 드롭다운 재사용<br><strong>v2.3.8 · 2026-12-24</strong><br>보관 위치 직접 수정·삭제 · 물품 보호 · 연속 서랍장 등록<br><strong>v2.3.7 · 2026-12-24</strong><br>빈 보급창 서랍장 번호 1부터 시작 · 기존 번호 유지<br><strong>v2.3.6 · 2026-12-24</strong><br>중간보관함 기본 접기<br><strong>v2.3.5 · 2026-12-24</strong><br>연속 등록 · 미배치 일괄 배치 · 서랍장 직접 보관<br><strong>v2.3.3 · 2026-12-23</strong><br>QR 위치명 및 번호 표시 · 소미 메뉴 접기<br><strong>v2.3.1 · 2026-12-23</strong><br>듀오 오른쪽 빠른 메뉴 · 홈 간소화<br><strong>v2.3.0 · 2026-12-21</strong><br>물품 먼저 등록 · 미배치 물품 보관 · 나중에 서랍장 지정 · QR 번호 유지<br><strong>v2.2.9 · 2026-12-21</strong><br>서랍장에 바로 등록 · 서랍장 QR 모아보기 · 물품 전체 검색<br><strong>v2.2.8 · 2026-12-19</strong><br>QR 실시간 카메라, 사진 다중 해상도 인식, 저장소 복원 안내<br><strong>v2.2.6 · 2026-12-19</strong><br>월간 캐릭터 인기투표와 상위 3명 1:1 축하 기념사진<br><strong>v2.2.5 · 2026-12-19</strong><br>기존 서랍장·중간보관함·물품 QR 같은 번호 연결, 캐릭터 대사 듣기<br><strong>v2.2.4 · 2026-12-19</strong><br>추가: 기존 물품 QR 연결, 저장 전 위치 확인, 캐릭터 고정·랜덤, 사진 및 ZIP 축소 등록<br><strong>v2.2.3 · 2026-12-19</strong><br>추가: 서랍장·중간보관함·물품에 랜덤 까꿍 캐릭터, 새싹 소미 아이콘<br><strong>v2.2.2 · 2026-12-13</strong><br>수정: 앱 안에서 삭제 확인 및 저장 완료 확인<br><strong>v2.2.1 · 2026-12-13</strong><br>추가: 백업·복원, 이전 물품관리·일반 QR 백업 호환<br><strong>v2.2.0 · 2026-12-13</strong><br>추가: 일일 정리 기록·목표·달력·그래프, 물품 사진 재촬영, 캐릭터 사진·음성<br>수정: 저장된 목록이 없는 브라우저에서 QR을 열었을 때 조회 안내 개선</div></header>
 <section id="home"><div class="panel search-top"><label for="homeSearch">보급창 검색</label><input id="homeSearch" type="search" placeholder="서랍장·보관함·물품 이름 또는 번호" autocomplete="off"><div id="homeSearchResults"></div></div><div class="panel"><h2>보급창 현황</h2><div id="stats" class="tiles"></div><div class="menu-grid"><button type="button" data-go="create" class="primary">＋ 등록</button><button type="button" data-go="edit">✎ 편집</button><button type="button" data-go="browse">📦 물품관리</button><button type="button" data-menu-scan>▣ QR 조회</button></div><div class="menu-grid secondary"><button type="button" data-home-fold="backupPanel">백업·복원</button><button type="button" data-home-fold="missionFold">정리 미션</button><button type="button" data-home-fold="crewPanel">소미 놀이터</button><button type="button" data-home-fold="pollPanel">인기투표</button></div></div><details class="panel" id="backupPanel">
 <summary>📦 백업 · 복원</summary>
 <p class="hint">물품·위치·사진·QR 번호·정리 기록을 파일에 저장해요. 예전 물품관리 백업도 열 수 있어요. 현재 목록은 덮어쓰지 않아요.</p>
@@ -98,10 +98,11 @@ main>section>.panel,main>section>details.panel{margin:5px 0;padding:7px 9px} mai
 </details><details id="crewPanel" class="panel"><summary>🌱 서랍장에 등장할 소미와 친구들</summary>
 <p id="crewGrowth"></p><p class="hint">서랍장·중간보관함·물품을 열면 소미가 번갈아 등장해요. 친구와 등록 사진도 나오며 모모는 기본 랜덤에서 제외돼요. 원하는 캐릭터를 고정할 수도 있어요. 음성은 켜 둔 때만 재생돼요.</p>
 <div class="row"><button type="button" id="crewPick">🖼️ 내 사진 · 캐릭터 사진 · ZIP 등록</button><button type="button" id="crewVoice" aria-pressed="false">🔇 캐릭터 음성 꺼짐</button></div>
+<div class="row"><button type="button" id="crewFolderPick">📁 사진 폴더 불러오기</button><button type="button" id="crewStop" hidden>등록 중단</button></div><input id="crewFolder" type="file" webkitdirectory directory multiple hidden><progress id="crewProgress" hidden style="width:100%"></progress>
 <input id="crewFiles" type="file" accept="image/*,.zip,application/zip" multiple hidden>
 <label for="crewChoice">등장 방식 · 캐릭터 선택</label><select id="crewChoice"></select>
 <label for="crewFilter">등록한 캐릭터 찾기</label><input id="crewFilter" type="search" placeholder="사진 번호 또는 이름" autocomplete="off">
-<p class="hint">사진이나 사진 ZIP을 여러 개 골라도 돼요. 작은 사진만 이 기기에 저장해요. 최대 1,200장.</p>
+<p class="hint">비밀의 문에서 사용하는 원본 사진 폴더를 선택할 수 있어요. 하위 폴더도 포함하며 원본은 변경하지 않아요. 폴더 선택을 지원하지 않는 기기는 사진 또는 ZIP 등록을 이용하세요. 작은 사진만 이 기기에 저장해요. 최대 10,000장. 300~500장씩 추가 권장 (ZIP당 180MB 이하). 저장 공간에 따라 제한될 수 있어요.</p>
 <div class="row"><button id="crewPrev" type="button" class="small-btn">이전</button><span id="crewPage" class="hint" aria-live="polite"></span><button id="crewNext" type="button" class="small-btn">다음</button></div>
 <p id="crewStatus" class="status" role="status"></p><div id="crewList"></div></details>
 <details id="pollPanel" class="panel"><summary>🏆 캐릭터 월간 인기투표</summary>
@@ -11336,7 +11337,7 @@ $('goalForm').onsubmit=event=>{
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready&&currentDate()!==lastToday){lastToday=currentDate();dayCursor=lastToday;monthCursor=lastToday.slice(0,7);if(tab==='home')goFresh('home')}});
 const crewCfg=d=>d.crew&&typeof d.crew==='object'?d.crew:{list:[],voice:false};
 const mutableCrew=d=>d.crew=crewCfg(d);
-const MAX_CREW=1200, CREW_PAGE=18;
+const MAX_CREW=10000, CREW_PAGE=18;
 let crewPage=0,lastPeek='',lastLine='',crewListTurn=0,crewURLs=[],crewSay=null,editPhotoDispose=null;
 const peekFriends=[
  {key:'sprout',name:'솜사탕 요정 소미',icon:'🧚‍♀️',image:'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2225%22%20fill%3D%22%23ffe4f1%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%2282%22%20font-size%3D%2276%22%20text-anchor%3D%22middle%22%3E%F0%9F%A7%9A%E2%80%8D%E2%99%80%EF%B8%8F%3C%2Ftext%3E%3Ctext%20x%3D%2260%22%20y%3D%22108%22%20font-size%3D%2215%22%20text-anchor%3D%22middle%22%20fill%3D%22%23a43870%22%3ESOMI%3C%2Ftext%3E%3C%2Fsvg%3E',line:'오빠야, 내 여기 숨어 있었지롱. 까꿍!'},
@@ -11376,14 +11377,14 @@ function preparePeek(speak=true,level=''){
  lastPeek=pick.key;lastLine=line;if(speak)sayCrew(line);return {...pick,line};
 }
 function surprisePeek(host){
- if(Math.random()>.45)return;
+ if(host.querySelector(':scope > .surprise-peek'))return;
  const marker=node('div','','surprise-peek');host.prepend(marker);
- setTimeout(()=>{if(!marker.isConnected||!$('inventoryQrDialog').open)return;showPeek(marker,preparePeek(false));setTimeout(()=>marker.remove(),4500)},350+Math.random()*650);
+ setTimeout(()=>{if(!marker.isConnected||!$('inventoryQrDialog').open)return;showPeek(marker,preparePeek(false));/* 캐릭터는 창을 닫을 때까지 유지 */},350+Math.random()*650);
 }
 function showPeek(host,pick){
  const card=node('div','','peek-card'),avatar=node('span',pick.icon,'peek-face'),words=node('div','','peek-text');
  card.setAttribute('role','status');avatar.setAttribute('aria-hidden','true');
- words.append(node('strong',pick.name),node('span',pick.line));card.append(avatar,words);if(crewCfg(data).voice)card.append(btn('🔊 대사 듣기',()=>sayCrew(pick.line),'small-btn'));host.append(card);
+ words.append(node('strong',pick.name),node('span',pick.line));card.append(avatar,words);if(crewCfg(data).voice)card.append(btn('🔊 대사 듣기',e=>{e.stopPropagation();sayCrew(pick.line)},'small-btn'));host.append(card);
  function image(src,blobURL=false){
   if(!card.isConnected){if(blobURL)URL.revokeObjectURL(src);return}
   const im=node('img');im.alt=pick.name;
@@ -11476,7 +11477,7 @@ async function zipPhotos(file){
  return out;
 }
 function squareCrewPhoto(img){
- return canvasFor(img,384);
+ return canvasFor(img,256);
 }
 async function crewDigest(file){
  if(!crypto.subtle)return '';
@@ -11484,9 +11485,14 @@ async function crewDigest(file){
  return [...bytes].map(x=>x.toString(16).padStart(2,'0')).join('');
 }
 $('crewPick').onclick=()=>$('crewFiles').click();
-$('crewFiles').onchange=async event=>{
- const files=[...event.target.files];event.target.value='';if(!files.length)return;
- const button=$('crewPick');if(button.disabled)return;button.disabled=true;
+let crewImportStop=false;
+$('crewFolderPick').onclick=()=>{if(!('webkitdirectory' in $('crewFolder'))){message('crewStatus','이 브라우저는 폴더 선택을 지원하지 않아요. 사진 또는 ZIP 등록을 이용하세요.',true);return;} $('crewFolder').click();};
+$('crewStop').onclick=()=>{crewImportStop=true;$('crewStop').disabled=true;};
+$('crewFiles').onchange=$('crewFolder').onchange=async event=>{
+ const folder=event.target.id==='crewFolder';
+ const files=[...event.target.files].filter(f=>!folder||imageType(f.name)||f.type.startsWith('image/'));event.target.value='';if(!files.length){if(folder)message('crewStatus','폴더에 지원되는 사진이 없어요.',true);return;}
+ const button=$('crewPick');if(button.disabled)return;button.disabled=true;$('crewFolderPick').disabled=true;crewImportStop=false;$('crewStop').hidden=false;$('crewStop').disabled=false;
+ const progress=$('crewProgress');progress.hidden=false;progress.max=files.length;progress.value=0;
  let added=0,skipped=0,duplicates=0,zipFailed=0,processed=0,lastError='',atLimit=false;const batch=[],known=new Set(crewCfg(data).list.map(x=>x.digest).filter(Boolean));
  async function flush(){
   if(!batch.length)return;
@@ -11502,18 +11508,21 @@ $('crewFiles').onchange=async event=>{
  }
  try{
   outer:for(const source of files){
+   if(crewImportStop)break;
    let entries;
    if(/\.zip$/i.test(source.name)){
     try{entries=await zipPhotos(source);if(!entries.length)throw Error('ZIP 안에 지원되는 사진이 없어요.');}
     catch(e){zipFailed++;lastError=err(e);continue;}
    }else entries=[{name:source.name,load:async()=>source}];
    for(const entry of entries){
+    if(crewImportStop)break outer;
     if(crewCfg(data).list.length+batch.length>=MAX_CREW){atLimit=true;break outer;}
-    if(++processed%8===1)message('crewStatus','작게 만드는 중… '+processed+'장째');
+    if(folder)progress.value=processed+1;
+    if(++processed%8===1){message('crewStatus','작게 만드는 중… '+processed+(folder?' / '+files.length:'장째')+' · 저장 '+added+'장');await new Promise(resolve=>setTimeout(resolve,0));}
     try{
      const file=await entry.load();if(file.size>IMG_LIMIT)throw Error('24MB 이하 사진을 선택해 주세요.');
      const digest=await crewDigest(file);if(digest&&known.has(digest)){duplicates++;continue;}
-     const im=await bitmap(file);let blob;try{blob=await blobFor(squareCrewPhoto(im),'image/jpeg',.76)}finally{im.close?.();}
+     const im=await bitmap(file);let blob;try{blob=await blobFor(squareCrewPhoto(im),'image/jpeg',.68)}finally{im.close?.();}
      const id=crypto.randomUUID?.()??Date.now().toString(36)+Math.random().toString(36).slice(2);
      batch.push({record:{id,name:(entry.name.replace(/\.[^.]+$/,'')||'친구').slice(0,60),digest},blob});if(digest)known.add(digest);
     }catch(e){skipped++;lastError=err(e);}
@@ -11523,8 +11532,8 @@ $('crewFiles').onchange=async event=>{
   await flush();
  }catch(e){lastError=err(e);skipped++;}
  finally{
-  button.disabled=false;await renderCrew();
-  message('crewStatus',added+'장 추가'+(duplicates?' · 중복 '+duplicates+'장 제외':'')+(skipped?' · 사진 '+skipped+'장 읽지 못함':'')+(zipFailed?' · ZIP '+zipFailed+'개 읽지 못함':'')+(atLimit?' · 최대 1,200장에 도달':'')+(lastError?' · '+lastError:''),Boolean(lastError));
+  button.disabled=false;$('crewFolderPick').disabled=false;$('crewStop').hidden=true;progress.hidden=true;await renderCrew();
+  message('crewStatus',(crewImportStop?'등록 중단 · ':'')+added+'장 추가'+(duplicates?' · 중복 '+duplicates+'장 제외':'')+(skipped?' · 사진 '+skipped+'장 읽지 못함':'')+(zipFailed?' · ZIP '+zipFailed+'개 읽지 못함':'')+(atLimit?' · 최대 10,000장에 도달':'')+(lastError?' · '+lastError:''),Boolean(lastError));
  }
 };
 function qrFallback(id){
@@ -11620,7 +11629,7 @@ $('deleteCommit').onclick=async()=>{
  finally{removing=false;$('deleteCommit').disabled=false;$('deleteCancel').disabled=false}
 };
 
-const backupKind='smart-qr-v2-backup',maxBackup=100*1024*1024;
+const backupKind='smart-qr-v2-backup',maxBackup=250*1024*1024;
 let preparedBackup=null,stagedRestore=null,backupBusy=false;
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const nonnegative=x=>Number.isSafeInteger(x)&&x>=0;
@@ -11660,7 +11669,7 @@ $('backupPrepare').onclick=async()=>{
  const {data:s,list}=await readSnapshot(),photos=[];
  for(const [key,blob] of list){if(!(blob instanceof Blob))throw Error('이 기기의 사진 일부를 읽을 수 없어요. 백업을 중지했어요.');photos.push({key,data:await asDataUrl(blob)})}
  const file=new File([JSON.stringify({format:backupKind,version:1,createdAt:now(),state:s,photos})],'smart-qr-v2-backup-'+currentDate()+'.json',{type:'application/json'});
- if(file.size>maxBackup)throw Error('사진을 포함한 백업이 100 MB를 넘어 한 파일로 저장할 수 없어요. 원래 기록은 변경하지 않았어요.');
+ if(file.size>maxBackup)throw Error('사진을 포함한 백업이 250 MB를 넘어 한 파일로 저장할 수 없어요. 원래 기록은 변경하지 않았어요.');
  preparedBackup=file;$('backupReady').hidden=false;message('backupStatus',s.item.length+'개 물품 · 사진 '+photos.length+'장. ‘백업 파일 저장’을 눌러 파일 앱에 보관하세요.');
  }catch(e){message('backupStatus',err(e),true)}finally{busyBackup(false)}
 };
@@ -11853,7 +11862,7 @@ $('restoreFile').onchange=async event=>{
  const file=event.target.files?.[0];event.target.value='';if(!file||backupBusy)return;
  busyBackup(true);forgetPreview();message('backupStatus','백업 파일을 확인하는 중…');
  try{
- if(file.size>maxBackup)throw Error('100 MB 이하의 JSON 백업 파일을 선택해 주세요.');
+ if(file.size>maxBackup)throw Error('250 MB 이하의 JSON 백업 파일을 선택해 주세요.');
  let raw;try{raw=JSON.parse((await file.text()).replace(/^\uFEFF/,''))}catch{throw Error('읽을 수 있는 JSON 백업 파일을 선택해 주세요.')}
  const checked=raw?.format===backupKind?checkedNative(raw):checkedLegacy(raw);
  await refresh();stagedRestore={...checked,name:file.name};previewRestore();message('backupStatus','아직 복원하지 않았어요. 추가될 항목을 확인해 주세요.');
