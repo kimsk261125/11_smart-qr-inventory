@@ -65,8 +65,8 @@ main>section>.panel,main>section>details.panel{margin:5px 0;padding:7px 9px} mai
 .inventory-toolbar button{font-size:11px;padding:4px 6px;min-height:28px;margin:0;white-space:normal;line-height:1.2}
 @media(max-width:600px){.inventory-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,42%)}.inventory-actions{justify-content:flex-end}.inventory-actions button{max-width:100%}}
 </style>
-<style id="fix42">#browse,#browseSearchPanel,#browse .qr40row,#browse .qr40lookup{min-width:0;max-width:100%;box-sizing:border-box}#browse .qr40row{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1.33fr))}#browse .qr40row button{white-space:normal;overflow-wrap:anywhere;width:100%}#browse #lookupForm{min-width:0}#browse .qr40lookup button{white-space:normal;overflow-wrap:anywhere}html,body{overflow-x:hidden}@media (orientation:landscape) and (min-width:480px){main{width:calc(100% - var(--rail));min-width:0;box-sizing:border-box}#duoTools{display:flex!important;right:0;left:auto;z-index:20}}@media(max-width:480px){#browse .qr40row{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><style id="fix44">html,body{max-width:100%;touch-action:pan-x pan-y}input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px!important}#duoTools{touch-action:pan-y}</style></head><body><main>
-<header><p><button type="button" class="pill" id="versionBtn" aria-controls="versionLog" aria-expanded="false">11 · v2.4.56</button> <small>상근이의 보급창</small></p><h1>스마트 QR코드 관리</h1><button type="button" id="sgReturnIntegrated" hidden>🏠 통합앱 복귀</button><p class="hint">물품 먼저 등록 가능 · 서랍장 → 물품 또는 서랍장 → 중간보관함 → 물품</p><p id="global" class="status" role="status"></p><div class="versionLog" id="versionLog" hidden><p>v2.4.56 · 통합앱 내부 실행 연동 · 자동 로컬 백업 2세대 · 기존 QR 번호 유지</p><p>v2.4.55 · 꽃친구 기본 추가 · 직접 고정 메뉴</p><strong>v2.4.54 · 2026-12-27 · 서랍장 위치명 그대로 표시 · QR 자동 서랍장 순번 문구 제거 · 관리번호 유지</strong><br><strong>v2.4.53 · 2026-12-27 · 서랍장 번호 포함 이름 목록 정렬 및 직접 입력 보존 · 저장 확인 · QR 유지</strong><br><strong>v2.4.52 · 2026-12-26 · 사진 폴더 일괄 등록 및 중단 지원</strong><br><strong>v2.4.51 · 2026-12-26 · 캐릭터 유지 및 대용량 사진 등록</strong><br><strong>v2.4.50 · 2026-12-26 · 일반 사진 작은 표시 및 터치 확대</strong><br><strong>v2.4.49 · 2026-12-26 · 소미 중심 등장 및 내 사진 등록 / v2.4.48 · 2026-12-26 · 중간보관함 독립 및 일괄 등록 / v2.4.47 · 2026-12-26 · 직접 수정 이름 그대로 표시 / v2.4.46 · 2026-12-26 · 서랍장 이름 직접 수정 및 저장 확인 / v2.4.45 · 2026-12-26 · 검색 유지 및 저장 라벨 위치 표시 / v2.4.44 · 2026-12-26 · 화면 확대 제한 및 초성 검색 / v2.4.43 · 2026-12-26 · 위치별 서랍장 순번 및 QR 라벨 / v2.4.42 · 2026-12-26 · 위치 검색 및 화면 폭 보정 / v2.4.41 · 2026-12-26</strong><br>편집·보관함 장소 및 이동 메뉴 좌우 배치<br><strong>v2.4.40 · 2026-12-26</strong><br>물품 검색 및 QR 조회 가로 배치<br><strong>v2.4.39 · 2026-12-26</strong><br>새문서 등록 메뉴 가로 고정 탭<br><strong>v2.4.38 · 2026-12-26</strong><br>카테고리별 화면 압축 · 가로 등록 배치 · 목록 별도 스크롤<br><strong>v2.4.37 · 2026-12-26</strong><br>메뉴 간소화 · 등록 단계 접기 · 홈 빠른 메뉴<br><strong>v2.4.36 · 2026-12-26</strong><br>서랍장 번호·QR·위치 빠른 조회 · 등록 위치 연동 / 기존 QR 이미지 저장 유지<br><strong>v2.4.33 · 2026-12-26</strong><br>중간보관함 등록 직후 QR 표시 및 저장 메뉴 복구<br><strong>v2.4.31 · 2026-12-25</strong><br>보관함 격자 QR 관리코드 표시<br><strong>v2.4.29 · 2026-12-25</strong><br>서랍장 목록 QR 코드 앞 표시 수정 · 이동 메뉴 바로가기<br><strong>v2.4.25 · 2026-12-25</strong><br>QR 번호 검색 · 보관 위치 제목 · 해당 물품만 표시<br><strong>v2.4.24 · 2026-12-25</strong><br>물품 목록 기본 접기 · 검색 자동 펼침 · 랜덤 까꿍 캐릭터<br><strong>v2.4.23 · 2026-12-25</strong><br>물품별 수정·삭제 · 다음 물품 등록 · 보관 위치 유지<br><strong>v2.4.22 · 2026-12-25</strong><br>수정 저장 후 원래 화면 · 선택 위치 · 검색 · 스크롤 유지<br><strong>v2.4.19 · 2026-12-25</strong><br>등록 및 수정 저장 완료 팝업 · 바로 편집 및 삭제<br><strong>v2.4.17 · 2026-12-25</strong><br>중간보관함 삭제 시 상위 서랍장으로 물품 이동 · QR 및 사진 보호<br><strong>v2.4.16 · 2026-12-25</strong><br>저장 직후 QR 표시 · 마지막 등록 QR 다시 열기 · 중복 등록 방지<br><strong>v2.4.15 · 2026-12-25</strong><br>서랍장 선택 시 하위 보관함 및 물품 자동 펼침 · 등록 위치 연동<br><strong>v2.4.11 · 2026-12-25</strong><br>동일 보관 위치 정렬 · 장소 미지정 보완 · QR 연결 유지<br><strong>v2.4.10 · 2026-12-25</strong><br>QR 파일 저장 확인 · 새 이름 · 취소<br><strong>v2.4.9 · 2026-12-25</strong><br>기존 및 신규 서랍장 동일 장소·보관 위치 자동 모음 · 공백 차이 보정 · QR 및 물품 연결 유지<br><strong>v2.4.8 · 2026-12-25</strong><br>같은 장소·보관 위치 뒤에 서랍장 자동 삽입 · QR 유지<br><strong>v2.4.6 · 2026-12-25</strong><br>삭제 후 표시 번호 자동 정렬<br><strong>v2.4.5 · 2026-12-25</strong><br>장소별 서랍장 관리 · 삭제 이름 정리 · 하단 메뉴 고정<br><strong>v2.4.4 · 2026-12-25</strong><br>서랍장 10개 단위 사물함 배열 · 편집 및 보관함 공통 적용<br><strong>v2.4.1 · 2026-12-25</strong><br>오른쪽 메뉴 축소 · 서랍장 1~36 일괄 등록<br><strong>v2.4.0 · 2026-12-25</strong><br>물품관리 상단 한 줄 메뉴 · 촘촘한 보관함 목록<br><strong>v2.3.9 · 2026-12-24</strong><br>보관 위치 이름 자동 누적 · 드롭다운 재사용<br><strong>v2.3.8 · 2026-12-24</strong><br>보관 위치 직접 수정·삭제 · 물품 보호 · 연속 서랍장 등록<br><strong>v2.3.7 · 2026-12-24</strong><br>빈 보급창 서랍장 번호 1부터 시작 · 기존 번호 유지<br><strong>v2.3.6 · 2026-12-24</strong><br>중간보관함 기본 접기<br><strong>v2.3.5 · 2026-12-24</strong><br>연속 등록 · 미배치 일괄 배치 · 서랍장 직접 보관<br><strong>v2.3.3 · 2026-12-23</strong><br>QR 위치명 및 번호 표시 · 소미 메뉴 접기<br><strong>v2.3.1 · 2026-12-23</strong><br>듀오 오른쪽 빠른 메뉴 · 홈 간소화<br><strong>v2.3.0 · 2026-12-21</strong><br>물품 먼저 등록 · 미배치 물품 보관 · 나중에 서랍장 지정 · QR 번호 유지<br><strong>v2.2.9 · 2026-12-21</strong><br>서랍장에 바로 등록 · 서랍장 QR 모아보기 · 물품 전체 검색<br><strong>v2.2.8 · 2026-12-19</strong><br>QR 실시간 카메라, 사진 다중 해상도 인식, 저장소 복원 안내<br><strong>v2.2.6 · 2026-12-19</strong><br>월간 캐릭터 인기투표와 상위 3명 1:1 축하 기념사진<br><strong>v2.2.5 · 2026-12-19</strong><br>기존 서랍장·중간보관함·물품 QR 같은 번호 연결, 캐릭터 대사 듣기<br><strong>v2.2.4 · 2026-12-19</strong><br>추가: 기존 물품 QR 연결, 저장 전 위치 확인, 캐릭터 고정·랜덤, 사진 및 ZIP 축소 등록<br><strong>v2.2.3 · 2026-12-19</strong><br>추가: 서랍장·중간보관함·물품에 랜덤 까꿍 캐릭터, 새싹 소미 아이콘<br><strong>v2.2.2 · 2026-12-13</strong><br>수정: 앱 안에서 삭제 확인 및 저장 완료 확인<br><strong>v2.2.1 · 2026-12-13</strong><br>추가: 백업·복원, 이전 물품관리·일반 QR 백업 호환<br><strong>v2.2.0 · 2026-12-13</strong><br>추가: 일일 정리 기록·목표·달력·그래프, 물품 사진 재촬영, 캐릭터 사진·음성<br>수정: 저장된 목록이 없는 브라우저에서 QR을 열었을 때 조회 안내 개선</div></header>
+<style id="fix42">#browse,#browseSearchPanel,#browse .qr40row,#browse .qr40lookup{min-width:0;max-width:100%;box-sizing:border-box}#browse .qr40row{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1.33fr))}#browse .qr40row button{white-space:normal;overflow-wrap:anywhere;width:100%}#browse #lookupForm{min-width:0}#browse .qr40lookup button{white-space:normal;overflow-wrap:anywhere}html,body{overflow-x:hidden}@media (orientation:landscape) and (min-width:480px){main{width:calc(100% - var(--rail));min-width:0;box-sizing:border-box}#duoTools{display:flex!important;right:0;left:auto;z-index:20}}@media(max-width:480px){#browse .qr40row{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><style id="fix44">html,body{max-width:100%;touch-action:pan-x pan-y}input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px!important}#duoTools{touch-action:pan-y}</style><style>.sgEditPlacement{background:#f2ebfc;border-color:#c6b3e5;margin:7px 0;padding:8px}.sgEditPlacement h3{margin:2px 0 6px}.sgEditPlacement select{width:100%;min-height:44px}.sgEditPlacement label{font-weight:700}.sgEditPlacement .path{margin:6px 0;font-size:clamp(12px,2.5vw,16px);overflow-wrap:anywhere}#editForm .status{overflow-wrap:anywhere}#editForm>.actions{margin:6px 0}</style></head><body><main>
+<header><p><button type="button" class="pill" id="versionBtn" aria-controls="versionLog" aria-expanded="false">11 · v2.4.57</button> <small>상근이의 보급창</small></p><h1>스마트 QR코드 관리</h1><button type="button" id="sgReturnIntegrated" hidden>🏠 통합앱 복귀</button><p class="hint">물품 먼저 등록 가능 · 서랍장 → 물품 또는 서랍장 → 중간보관함 → 물품</p><p id="global" class="status" role="status"></p><div class="versionLog" id="versionLog" hidden><p>v2.4.57 · 보관함 및 물품 이름·위치 편집, 상위 이동, 저장 후 재조회 확인</p><p>v2.4.56 · 통합앱 내부 실행 연동 · 자동 로컬 백업 2세대 · 기존 QR 번호 유지</p><p>v2.4.55 · 꽃친구 기본 추가 · 직접 고정 메뉴</p><strong>v2.4.54 · 2026-12-27 · 서랍장 위치명 그대로 표시 · QR 자동 서랍장 순번 문구 제거 · 관리번호 유지</strong><br><strong>v2.4.53 · 2026-12-27 · 서랍장 번호 포함 이름 목록 정렬 및 직접 입력 보존 · 저장 확인 · QR 유지</strong><br><strong>v2.4.52 · 2026-12-26 · 사진 폴더 일괄 등록 및 중단 지원</strong><br><strong>v2.4.51 · 2026-12-26 · 캐릭터 유지 및 대용량 사진 등록</strong><br><strong>v2.4.50 · 2026-12-26 · 일반 사진 작은 표시 및 터치 확대</strong><br><strong>v2.4.49 · 2026-12-26 · 소미 중심 등장 및 내 사진 등록 / v2.4.48 · 2026-12-26 · 중간보관함 독립 및 일괄 등록 / v2.4.47 · 2026-12-26 · 직접 수정 이름 그대로 표시 / v2.4.46 · 2026-12-26 · 서랍장 이름 직접 수정 및 저장 확인 / v2.4.45 · 2026-12-26 · 검색 유지 및 저장 라벨 위치 표시 / v2.4.44 · 2026-12-26 · 화면 확대 제한 및 초성 검색 / v2.4.43 · 2026-12-26 · 위치별 서랍장 순번 및 QR 라벨 / v2.4.42 · 2026-12-26 · 위치 검색 및 화면 폭 보정 / v2.4.41 · 2026-12-26</strong><br>편집·보관함 장소 및 이동 메뉴 좌우 배치<br><strong>v2.4.40 · 2026-12-26</strong><br>물품 검색 및 QR 조회 가로 배치<br><strong>v2.4.39 · 2026-12-26</strong><br>새문서 등록 메뉴 가로 고정 탭<br><strong>v2.4.38 · 2026-12-26</strong><br>카테고리별 화면 압축 · 가로 등록 배치 · 목록 별도 스크롤<br><strong>v2.4.37 · 2026-12-26</strong><br>메뉴 간소화 · 등록 단계 접기 · 홈 빠른 메뉴<br><strong>v2.4.36 · 2026-12-26</strong><br>서랍장 번호·QR·위치 빠른 조회 · 등록 위치 연동 / 기존 QR 이미지 저장 유지<br><strong>v2.4.33 · 2026-12-26</strong><br>중간보관함 등록 직후 QR 표시 및 저장 메뉴 복구<br><strong>v2.4.31 · 2026-12-25</strong><br>보관함 격자 QR 관리코드 표시<br><strong>v2.4.29 · 2026-12-25</strong><br>서랍장 목록 QR 코드 앞 표시 수정 · 이동 메뉴 바로가기<br><strong>v2.4.25 · 2026-12-25</strong><br>QR 번호 검색 · 보관 위치 제목 · 해당 물품만 표시<br><strong>v2.4.24 · 2026-12-25</strong><br>물품 목록 기본 접기 · 검색 자동 펼침 · 랜덤 까꿍 캐릭터<br><strong>v2.4.23 · 2026-12-25</strong><br>물품별 수정·삭제 · 다음 물품 등록 · 보관 위치 유지<br><strong>v2.4.22 · 2026-12-25</strong><br>수정 저장 후 원래 화면 · 선택 위치 · 검색 · 스크롤 유지<br><strong>v2.4.19 · 2026-12-25</strong><br>등록 및 수정 저장 완료 팝업 · 바로 편집 및 삭제<br><strong>v2.4.17 · 2026-12-25</strong><br>중간보관함 삭제 시 상위 서랍장으로 물품 이동 · QR 및 사진 보호<br><strong>v2.4.16 · 2026-12-25</strong><br>저장 직후 QR 표시 · 마지막 등록 QR 다시 열기 · 중복 등록 방지<br><strong>v2.4.15 · 2026-12-25</strong><br>서랍장 선택 시 하위 보관함 및 물품 자동 펼침 · 등록 위치 연동<br><strong>v2.4.11 · 2026-12-25</strong><br>동일 보관 위치 정렬 · 장소 미지정 보완 · QR 연결 유지<br><strong>v2.4.10 · 2026-12-25</strong><br>QR 파일 저장 확인 · 새 이름 · 취소<br><strong>v2.4.9 · 2026-12-25</strong><br>기존 및 신규 서랍장 동일 장소·보관 위치 자동 모음 · 공백 차이 보정 · QR 및 물품 연결 유지<br><strong>v2.4.8 · 2026-12-25</strong><br>같은 장소·보관 위치 뒤에 서랍장 자동 삽입 · QR 유지<br><strong>v2.4.6 · 2026-12-25</strong><br>삭제 후 표시 번호 자동 정렬<br><strong>v2.4.5 · 2026-12-25</strong><br>장소별 서랍장 관리 · 삭제 이름 정리 · 하단 메뉴 고정<br><strong>v2.4.4 · 2026-12-25</strong><br>서랍장 10개 단위 사물함 배열 · 편집 및 보관함 공통 적용<br><strong>v2.4.1 · 2026-12-25</strong><br>오른쪽 메뉴 축소 · 서랍장 1~36 일괄 등록<br><strong>v2.4.0 · 2026-12-25</strong><br>물품관리 상단 한 줄 메뉴 · 촘촘한 보관함 목록<br><strong>v2.3.9 · 2026-12-24</strong><br>보관 위치 이름 자동 누적 · 드롭다운 재사용<br><strong>v2.3.8 · 2026-12-24</strong><br>보관 위치 직접 수정·삭제 · 물품 보호 · 연속 서랍장 등록<br><strong>v2.3.7 · 2026-12-24</strong><br>빈 보급창 서랍장 번호 1부터 시작 · 기존 번호 유지<br><strong>v2.3.6 · 2026-12-24</strong><br>중간보관함 기본 접기<br><strong>v2.3.5 · 2026-12-24</strong><br>연속 등록 · 미배치 일괄 배치 · 서랍장 직접 보관<br><strong>v2.3.3 · 2026-12-23</strong><br>QR 위치명 및 번호 표시 · 소미 메뉴 접기<br><strong>v2.3.1 · 2026-12-23</strong><br>듀오 오른쪽 빠른 메뉴 · 홈 간소화<br><strong>v2.3.0 · 2026-12-21</strong><br>물품 먼저 등록 · 미배치 물품 보관 · 나중에 서랍장 지정 · QR 번호 유지<br><strong>v2.2.9 · 2026-12-21</strong><br>서랍장에 바로 등록 · 서랍장 QR 모아보기 · 물품 전체 검색<br><strong>v2.2.8 · 2026-12-19</strong><br>QR 실시간 카메라, 사진 다중 해상도 인식, 저장소 복원 안내<br><strong>v2.2.6 · 2026-12-19</strong><br>월간 캐릭터 인기투표와 상위 3명 1:1 축하 기념사진<br><strong>v2.2.5 · 2026-12-19</strong><br>기존 서랍장·중간보관함·물품 QR 같은 번호 연결, 캐릭터 대사 듣기<br><strong>v2.2.4 · 2026-12-19</strong><br>추가: 기존 물품 QR 연결, 저장 전 위치 확인, 캐릭터 고정·랜덤, 사진 및 ZIP 축소 등록<br><strong>v2.2.3 · 2026-12-19</strong><br>추가: 서랍장·중간보관함·물품에 랜덤 까꿍 캐릭터, 새싹 소미 아이콘<br><strong>v2.2.2 · 2026-12-13</strong><br>수정: 앱 안에서 삭제 확인 및 저장 완료 확인<br><strong>v2.2.1 · 2026-12-13</strong><br>추가: 백업·복원, 이전 물품관리·일반 QR 백업 호환<br><strong>v2.2.0 · 2026-12-13</strong><br>추가: 일일 정리 기록·목표·달력·그래프, 물품 사진 재촬영, 캐릭터 사진·음성<br>수정: 저장된 목록이 없는 브라우저에서 QR을 열었을 때 조회 안내 개선</div></header>
 <section id="home"><div class="panel search-top"><label for="homeSearch">보급창 검색</label><input id="homeSearch" type="search" placeholder="서랍장·보관함·물품 이름 또는 번호" autocomplete="off"><div id="homeSearchResults"></div></div><div class="panel"><h2>보급창 현황</h2><div id="stats" class="tiles"></div><div class="menu-grid"><button type="button" data-go="create" class="primary">＋ 등록</button><button type="button" data-go="edit">✎ 편집</button><button type="button" data-go="browse">📦 물품관리</button><button type="button" data-menu-scan>▣ QR 조회</button></div><div class="menu-grid secondary"><button type="button" data-home-fold="backupPanel">백업·복원</button><button type="button" data-home-fold="missionFold">정리 미션</button><button type="button" data-home-fold="crewPanel">소미 놀이터</button><button type="button" data-home-fold="pollPanel">인기투표</button></div></div><details class="panel" id="backupPanel">
 <summary>📦 백업 · 복원</summary>
 <p class="hint">물품·위치·사진·QR 번호·정리 기록을 파일에 저장해요. 예전 물품관리 백업도 열 수 있어요. 현재 목록은 덮어쓰지 않아요.</p>
@@ -10521,8 +10521,41 @@ function directNo(d,cab){
  return cab.directNext=n+1;
 }
 function setItemPlace(d,row,cab,bin){
- if(bin){row.bin=bin.id;delete row.cab;row.no=++bin.itemNext}
+ if(bin){bin.itemNext=Math.max(0,Number(bin.itemNext)||0,...d.item.filter(x=>x.bin===bin.id&&x.id!==row.id).map(x=>Number(x.no)||0));row.bin=bin.id;delete row.cab;row.no=++bin.itemNext}
  else{const no=directNo(d,cab);row.bin='';row.cab=cab.id;row.no=no}
+}
+function moveSingleBin(d,x,targetId){
+ const target=byId(d.cab,targetId);if(!target)throw Error('변경할 서랍장을 먼저 선택해 주세요.');
+ if(x.cab===targetId)return;
+ target.binNext=Math.max(0,Number(target.binNext)||0,...d.bin.filter(b=>b.cab===targetId).map(b=>Number(b.no)||0));
+ x.cab=targetId;x.no=++target.binNext;
+ // The original bin ID stays attached to all items and QR labels.
+ for(const child of d.item.filter(item=>item.bin===x.id)){delete child.cab;child.updatedAt=now()}
+}
+function applyInventoryEdit(d,type,id,value,photos=null){
+ const x=byId(d[type]||[],id);if(!x)throw Error('항목을 찾지 못했어요.');
+ const n=String(value.name||'').trim();if(!n||n.length>120)throw Error('이름을 1~120자로 입력해 주세요.');
+ if(type==='cab'){x.site=String(value.site||'');x.manualName=true}
+ if(type==='bin'){moveSingleBin(d,x,value.cab)}
+ if(type==='item'){
+  const qty=Number(value.qty);if(String(value.qty??'').trim()===''||!Number.isSafeInteger(qty)||qty<0)throw Error('수량을 확인해 주세요.');
+  if(value.bin&&!value.cab)throw Error('중간보관함에 해당하는 서랍장을 선택하세요.');
+  const next=value.cab?requirePlace(d,value.cab,value.bin):{cab:null,bin:null},previous=parentFor(x,d);
+  if((next.cab?.id||'')!==(previous.cab?.id||'')||(next.bin?.id||'')!==(previous.bin?.id||'')){
+   if(next.cab)setItemPlace(d,x,next.cab,next.bin);
+   else{x.cab='';x.bin='';x.no=Math.max(0,...d.item.filter(y=>y.id!==id&&!y.cab&&!y.bin).map(y=>Number(y.no)||0))+1;}
+  }
+  Object.assign(x,{model:String(value.model||'').trim(),qty,loc:String(value.loc||'').trim(),memo:String(value.memo||'').trim(),updatedAt:now()});
+  if(value.photo){if(!photos)throw Error('사진 저장소를 확인해 주세요.');photos.put(value.photo,id);x.photo=true}
+ }
+ x.name=n;x.updatedAt=now();return x;
+}
+function confirmInventoryEdit(d,type,id,v){
+ const x=byId(d[type],id);if(!x||x.name!==v.name)throw Error('저장한 이름 재조회 실패 · 관리번호로 확인해 주세요.');
+ if(type==='cab'&&(x.site||'')!==v.site)throw Error('저장한 장소 재조회 실패');
+ if(type==='bin'&&x.cab!==v.cab)throw Error('저장한 상위 서랍장 재조회 실패');
+ if(type==='item'){const p=parentFor(x,d);if((p.cab?.id||'')!==v.cab||(p.bin?.id||'')!==v.bin||x.qty!==Number(v.qty))throw Error('저장한 물품 위치 또는 수량 재조회 실패');}
+ return x;
 }
 const cabinetNorm=v=>String(v||'').normalize('NFKC').replace(/[\s\u200B-\u200D\uFEFF]+/g,'').toLowerCase();
 function cabinetGroupKey(c,sitesByName){
@@ -10930,7 +10963,7 @@ function openInventoryItemQR(id){
  const body=inventoryDialog(x.name,'item'),spot=node('div'),actions=node('div','','row actions');
  body.append(node('p',pathFor(x),'hint path'),spot);
  const origin=()=>openInventoryItemQR(id);
- actions.append(btn('1개 이동',()=>openItemMove('',id)),btn('물품 상세 보기',()=>{$('inventoryQrDialog').close();openItem(id,false,preparePeek())}),btn('✏️ 수정',()=>{$('inventoryQrDialog').close();openEdit('item',id,false,origin)}),btn('삭제',event=>{$('inventoryQrDialog').close();go('edit');revealRemoval('item',x,event.currentTarget)},'danger'));
+ actions.append(btn('1개 이동',()=>openItemMove('',id)),btn('물품 상세 보기',()=>{$('inventoryQrDialog').close();openItem(id,false,preparePeek())}),btn('✏️ 이름·보관 위치 수정',()=>{$('inventoryQrDialog').close();openEdit('item',id,false,origin)}),btn('삭제',event=>{$('inventoryQrDialog').close();go('edit');revealRemoval('item',x,event.currentTarget)},'danger'));
  body.append(actions);void buildInventoryQR('item',id,spot);
 }
 function openInventoryCabQR(id){openCompactLocation('cab',id)}
@@ -10941,9 +10974,9 @@ function openCompactLocation(type,id,parent=null){
  if(parent)body.append(btn('← 상위 보관 위치',()=>openCompactLocation(parent.type,parent.id),'small-btn'));
  body.append(locationHeading(type,x),node('p','전체 물품 '+total+'개'+(bins.length?' · 중간보관함 '+bins.length+'개':''),'compact-summary'));
  const tools=node('div','','row actions'),spot=node('div','','qrbox');spot.hidden=true;
- tools.append(btn('▣ QR 보기 · 저장',()=>{if(!spot.hidden){spot.hidden=true;return}spot.hidden=false;void labelPanel(type,id,spot)},'small-btn'));tools.append(btn('✏️ 이름 수정',()=>{$('inventoryQrDialog').close();openEdit(type,id,false,origin)},'small-btn'),btn('삭제',event=>{const trigger=event.currentTarget;$('inventoryQrDialog').close();go('edit');revealRemoval(type,x,trigger)},'danger'));body.append(tools,spot);body.append(btn('다중 선택 이동',()=>openItemMove(type==='cab'?id:x.cab,'',type==='bin'?id:'')));if(type==='cab'){body.append(btn('서랍장 물품 통째로 이동',()=>openBulkMove(id)));body.append(btn('＋ 중간보관함 추가',()=>{cabId=id;binId='';$('inventoryQrDialog').close();go('create');document.querySelector('#regTabs [data-reg="binForm"]').click();$('binForm').scrollIntoView({block:'start'});},'primary'));}
+ tools.append(btn('▣ QR 보기 · 저장',()=>{if(!spot.hidden){spot.hidden=true;return}spot.hidden=false;void labelPanel(type,id,spot)},'small-btn'));tools.append(btn('✏️ 이름·위치 수정',()=>{$('inventoryQrDialog').close();openEdit(type,id,false,origin)},'small-btn'),btn('삭제',event=>{const trigger=event.currentTarget;$('inventoryQrDialog').close();go('edit');revealRemoval(type,x,trigger)},'danger'));body.append(tools,spot);body.append(btn('다중 선택 이동',()=>openItemMove(type==='cab'?id:x.cab,'',type==='bin'?id:'')));if(type==='cab'){body.append(btn('서랍장 물품 통째로 이동',()=>openBulkMove(id)));body.append(btn('＋ 중간보관함 추가',()=>{cabId=id;binId='';$('inventoryQrDialog').close();go('create');document.querySelector('#regTabs [data-reg="binForm"]').click();$('binForm').scrollIntoView({block:'start'});},'primary'));}
  body.append(btn('＋ 이 위치에 물품 등록',()=>{cabId=type==='cab'?id:x.cab;binId=type==='bin'?id:'';$('inventoryQrDialog').close();go('create');$('itemForm').scrollIntoView({block:'start'});},'primary'));
- const search=node('input');const origin=()=>{const q=search.value;const states=[...list.querySelectorAll('details')].map(f=>f.open);openCompactLocation(type,id,parent);const next=$('inventoryQrBody').querySelector('input[type=search]');if(next){next.value=q;next.oninput?.();[...$('inventoryQrBody').querySelectorAll('details')].forEach((f,i)=>{if(states[i]!==undefined)f.open=states[i]});}};search.type='search';search.placeholder='이 위치의 물품 검색';body.append(search);const list=node('div');const picked=new Set();const moveSelected=btn('선택 물품 이동 (0종)',()=>openItemMove(type==='cab'?id:x.cab,'',type==='bin'?id:'',[...picked]),'primary');moveSelected.disabled=true;const updatePicked=()=>{moveSelected.textContent='선택 물품 이동 ('+picked.size+'종)';moveSelected.disabled=!picked.size};const pickTools=node('div','','row actions');pickTools.style.position='sticky';pickTools.style.top='0';pickTools.style.zIndex='2';pickTools.style.background='var(--panel, #fff)';pickTools.append(moveSelected,btn('선택 해제',()=>{picked.clear();for(const c of list.querySelectorAll('input[type=checkbox]'))c.checked=false;updatePicked()},'small-btn'));body.append(pickTools,list);
+ const search=node('input');const origin=()=>{const q=search.value;const states=[...list.querySelectorAll('details')].map(f=>f.open);openCompactLocation(type,id,type==='bin'&&parent?.type==='cab'?{type:'cab',id:byId(data.bin,id)?.cab||parent.id}:parent);const next=$('inventoryQrBody').querySelector('input[type=search]');if(next){next.value=q;next.oninput?.();[...$('inventoryQrBody').querySelectorAll('details')].forEach((f,i)=>{if(states[i]!==undefined)f.open=states[i]});}};search.type='search';search.placeholder='이 위치의 물품 검색';body.append(search);const list=node('div');const picked=new Set();const moveSelected=btn('선택 물품 이동 (0종)',()=>openItemMove(type==='cab'?id:x.cab,'',type==='bin'?id:'',[...picked]),'primary');moveSelected.disabled=true;const updatePicked=()=>{moveSelected.textContent='선택 물품 이동 ('+picked.size+'종)';moveSelected.disabled=!picked.size};const pickTools=node('div','','row actions');pickTools.style.position='sticky';pickTools.style.top='0';pickTools.style.zIndex='2';pickTools.style.background='var(--panel, #fff)';pickTools.append(moveSelected,btn('선택 해제',()=>{picked.clear();for(const c of list.querySelectorAll('input[type=checkbox]'))c.checked=false;updatePicked()},'small-btn'));body.append(pickTools,list);
  function draw(){list.replaceChildren();const q=search.value.trim().toLocaleLowerCase(),match=y=>locationSearchMatch(q,[y.name,y.id,y.model,y.loc,pathFor(y)]);
  function itemRow(y){const wrap=node('div','','compact-item-row');const actions=node('div','','compact-item-actions');const resume=()=>{const scroll=$('inventoryQrDialog').scrollTop;origin();requestAnimationFrame(()=>$('inventoryQrDialog').scrollTop=scroll)};actions.append(btn('이동',()=>openItemMove('',y.id),'small-btn'),btn('수정',()=>{const scroll=$('inventoryQrDialog').scrollTop;$('inventoryQrDialog').close();openEdit('item',y.id,false,()=>{origin();requestAnimationFrame(()=>$('inventoryQrDialog').scrollTop=scroll)})},'small-btn'),btn('삭제',e=>revealRemoval('item',y,e.currentTarget,resume),'danger small-btn'));const check=node('input');check.type='checkbox';check.style.cssText='width:24px;height:24px;flex:0 0 24px;accent-color:#6941a5';check.setAttribute('aria-label',y.name+' 선택');check.checked=picked.has(y.id);check.onchange=()=>{if(check.checked)picked.add(y.id);else picked.delete(y.id);updatePicked()};wrap.append(check);wrap.append(btn(y.id+' · '+y.name+' · '+(y.qty??1)+'개',()=>{openInventoryItemQR(y.id);$('inventoryQrBody').prepend(btn('← 보관 위치',origin,'small-btn'))},'listbtn compact-item'),actions);return wrap;}
  const rows=direct.filter(match);if(rows.length){const fold=node('details');fold.open=!!q;fold.append(node('summary',(type==='cab'?'직접 보관 물품 · ':'물품 · ')+rows.length+'종 · 총 '+rows.reduce((n,y)=>n+Number(y.qty??1),0)+'개'));for(const y of rows)fold.append(itemRow(y));list.append(fold)}
@@ -10965,7 +10998,7 @@ async function openItem(id,justSaved=false,peek=null){
  for(const l of text)detail.append(node('p',l,'hint'));
  const holder=node('div'),photo=node('img','','photo');photo.alt='저장된 물품 사진';photo.hidden=true;detail.append(photo,holder);
  const controls=node('div','','row actions');
- controls.append(btn('🖼️ QR 보기 · 저장',()=>labelPanel('item',x.id,holder),'primary'),btn('✏️ 이 물품 편집',()=>openEdit('item',x.id)),btn('닫기',clearDetail));detail.append(controls);
+ controls.append(btn('🖼️ QR 보기 · 저장',()=>labelPanel('item',x.id,holder),'primary'),btn('✏️ 이름·보관 위치 수정',()=>openEdit('item',x.id)),btn('닫기',clearDetail));detail.append(controls);
  if(x.photo)try{const blob=await read('photos',x.id);if(blob&&ticket===detailToken){detailURL=URL.createObjectURL(blob);photo.src=detailURL;photo.hidden=false}}catch(e){if(ticket===detailToken)detail.append(node('p','저장된 사진을 표시하지 못했어요.','hint'))}
 }
 function download(blob,name){
@@ -11247,46 +11280,63 @@ function field(form,label,id,value,{type='text',required=false,max=160}={}){
  if(type!=='select')f.value=value??'';form.append(l,f);return f;
 }
 async function openEdit(type,id,returnCreate=false,reopen=null){
- const sourceTab=returnCreate?'create':tab, sourceScroll=window.scrollY, sourceSite=siteFilter, sourceSearch=$('search').value, sourceEditSearch=$('editSearch').value, sourceDetail=detailEntity;
+ const sourceTab=returnCreate?'create':tab,sourceScroll=window.scrollY,sourceSite=siteFilter,sourceSearch=$('search').value,sourceDetail=detailEntity;let sourceEditSearch=$('editSearch').value;
  async function restoreWork(){
   releaseEditPhoto();$('editForm').hidden=true;
   if(sourceTab==='browse'&&sourceDetail&&!reopen){const t=['cab','bin','item'].find(k=>byId(data[k],sourceDetail));if(t)await openRecord(t,sourceDetail);else go(sourceTab,{keepScroll:true});}else go(sourceTab,{keepScroll:true});
   siteFilter=sourceSite;$('search').value=sourceSearch;$('editSearch').value=sourceEditSearch;
-  if(sourceTab==='browse')renderTree();if(sourceTab==='edit')renderEditList();
-  window.scrollTo(0,sourceScroll);if(reopen)reopen();
+  if(sourceTab==='browse')renderTree();if(sourceTab==='edit')renderEditList();window.scrollTo(0,sourceScroll);if(reopen)reopen();
  }
-
  try{
- await refresh();
- const before=byId(data[type],id);if(!before)throw Error('항목을 찾지 못했어요.');go('edit');
- releaseEditPhoto();const form=$('editForm');form.hidden=false;form.replaceChildren(node('h3','기존 항목 정정'),node('p',type==='item'?pathFor(before)+' · '+id:caption(before,type==='cab'?'서랍장':'중간보관함'),'hint path'));message('editStatus');
- const name=field(form,'이름 / 보관 위치','editName',before.name,{required:true,max:120});let model,qty,loc,memo,cab,bin,editPhoto,siteField;
+ await refresh();let before=byId(data[type],id);if(!before)throw Error('항목을 찾지 못했어요.');go('edit');
+ releaseEditPhoto();const form=$('editForm');form.hidden=false;
+ const heading=node('h3',kinds[type]+' 이름 · 위치 수정'),path=node('p',id+' → '+pathOf(type,before),'hint path'),result=node('p','','status');result.setAttribute('role','status');
+ const top=node('div','','row actions'),topSave=btn('✓ 변경 내용 저장',()=>commit(),'primary'),topClose=btn('닫기',restoreWork);top.append(topSave,topClose);
+ form.replaceChildren(heading,path,top,result);message('editStatus');
+ const name=field(form,type==='item'?'물품 이름':kinds[type]+' 이름','editName',before.name,{required:true,max:120});let model,qty,loc,memo,cab,bin,editPhoto,siteField;
  if(type==='cab'){siteField=field(form,'장소 선택','editSite','',{type:'select'});siteSelect(siteField,before.site);}
- const history=field(form,'기존 등록 이름 / 위치 선택','editNameHistory','',{type:'select'});
- const names=type==='item'?[...new Set(data.item.map(r=>r.name).filter(Boolean))]:locationNames(data,type);
- history.add(new Option('기존 이름 선택 또는 직접 입력',''));
- for(const n of [...new Set([before.name,...names])].filter(Boolean))history.add(new Option(n,n));
- history.value='';history.onchange=()=>{if(history.value)name.value=history.value;else name.focus()};
- name.addEventListener('change',()=>{history.value=[...history.options].some(o=>o.value===name.value.trim())?name.value.trim():''});
- name.addEventListener('input',()=>{history.value=[...history.options].some(o=>o.value===name.value.trim())?name.value.trim():''});
- if(type==='item'){
- const current=parentFor(before);
- cab=field(form,'서랍장 · 나중에 지정 가능','editCab','',{type:'select'});bin=field(form,'중간보관함 (선택)','editBin','',{type:'select'});
- selection(cab,data.cab,current.cab?.id,'📦 미배치 상태 유지',r=>caption(r,'서랍장'));
- function syncBins(b){selection(bin,data.bin.filter(i=>i.cab===cab.value),b,'서랍장에 바로 보관 (중간보관함 없음)',r=>r.id+' · '+caption(r,'중간보관함'))}
- syncBins(before.bin);cab.onchange=()=>syncBins('');
- model=field(form,'모델명','editModel',before.model,{max:80});qty=field(form,'수량','editQty',before.qty,{type:'number',required:true});loc=field(form,'상세 위치','editLoc',before.loc);memo=field(form,'메모','editMemo',before.memo,{type:'textarea',max:1200});editPhoto=editPhotoControls(form,before);
+ const fmt=c=>[c.id,c.site||'장소 미지정','서랍장 '+c.no+(caption(c,'서랍장')==='서랍장 '+c.no?'':' · '+caption(c,'서랍장'))].join(' · ');
+ const placement=node('div','','panel sgEditPlacement'),preview=node('p','','hint path');
+ if(type==='bin'||type==='item'){
+  const current=type==='bin'?{cab:byId(data.cab,before.cab)}:parentFor(before);
+  placement.append(node('h3',type==='bin'?'상위 서랍장 변경':'물품 보관 위치 변경'));
+  cab=field(placement,'서랍장 선택','editCab','',{type:'select',required:type==='bin'});
+  selection(cab,data.cab,current.cab?.id||'',type==='bin'?'상위 서랍장 선택':'📦 미배치 (서랍장 없음)',fmt);
+  if(type==='item'){bin=field(placement,'중간보관함 선택','editBin','',{type:'select'});
+   function syncBins(selected){const options=data.bin.filter(i=>i.cab===cab.value);selection(bin,options,selected,cab.value?'중간보관함 없음 · 서랍장 직접 보관':'미배치 상태',r=>r.id+' · '+caption(r,'중간보관함'));bin.disabled=!cab.value||!options.length;}
+   syncBins(before.bin||'');cab.onchange=()=>{syncBins('');updatePreview()};bin.onchange=updatePreview;
+  }else cab.onchange=updatePreview;
+  placement.append(preview);form.append(placement);
  }
- const row=node('div','','row actions'),save=node('button','변경 내용 저장','primary');save.type='button';row.append(save,btn('닫기',restoreWork),btn('삭제',event=>revealRemoval(type,before,event.currentTarget),'danger'));form.append(row);const labelArea=node('div','','qrbox actions');form.append(labelArea);editLabel(type,id,labelArea);
- const saveError=node('p','','status');saveError.setAttribute('role','status');row.after(saveError);
- const commit=()=>{saveError.textContent='';if(!form.reportValidity())return;guarded(save,'editStatus',async()=>{try{
- const n=name.value.trim();if(!n)throw Error('이름을 입력해 주세요.');
- const newPhoto=editPhoto?.get();await write((d,photos)=>{const x=byId(d[type],id);if(!x)throw Error('항목을 찾지 못했어요.');
- if(type==='item'){if(!qty.value.trim()||!Number.isInteger(Number(qty.value))||Number(qty.value)<0)throw Error('수량을 확인해 주세요.');const place=cab.value?requirePlace(d,cab.value,bin.value):{cab:null,bin:null},oldPlace=parentFor(x,d);
- if((place.cab?.id||'')!==(oldPlace.cab?.id||'')||(place.bin?.id||'')!==(oldPlace.bin?.id||'')){if(place.cab)setItemPlace(d,x,place.cab,place.bin);else{x.cab='';x.bin='';x.no=d.item.filter(y=>y.id!==x.id&&!y.cab&&!y.bin).length+1;}}Object.assign(x,{model:model.value.trim(),qty:Number(qty.value),loc:loc.value.trim(),memo:memo.value.trim(),updatedAt:now()})}
- if(newPhoto){photos.put(newPhoto,id);x.photo=true}if(type==='cab'){x.site=siteField.value;x.manualName=true;}x.name=n;});await refresh();const stored=byId(data[type],id);if(!stored||stored.name!==n)throw Error('저장된 이름 확인 실패. 다시 시도해 주세요.');renderEditList();syncDraftUI();message('editStatus','정정 완료 · '+n+' · QR 고유번호 유지');if(returnCreate)message(type+'SaveStatus','수정 저장 완료 · '+n+' · '+id);savedNotice(type,id,n,restoreWork);
- }catch(e){saveError.textContent=err(e);saveError.dataset.error='true';throw e;}
- })};save.onclick=commit;form.onsubmit=e=>{e.preventDefault();commit()};form.scrollIntoView({block:'start'});
+ function updatePreview(){if(!cab)return;const c=byId(data.cab,cab.value),b=bin&&byId(data.bin,bin.value);const next=[c?.site,c&&caption(c,'서랍장'),b&&caption(b,'중간보관함')].filter(Boolean).join(' → ');preview.textContent='저장 후 위치: '+(next||'미배치 / 선택 없음')+' → '+(name.value.trim()||'이름 미입력')+(type==='bin'?' · 소속 물품 '+data.item.filter(x=>x.bin===id).length+'개 함께 이동':'');}
+ const history=field(form,'기존 등록 이름 선택 (선택사항)','editNameHistory','',{type:'select'});
+ const names=type==='item'?[...new Set(data.item.map(r=>r.name).filter(Boolean))]:locationNames(data,type);
+ history.add(new Option('기존 이름 선택 또는 직접 입력',''));for(const n of [...new Set([before.name,...names])].filter(Boolean))history.add(new Option(n,n));
+ history.value='';history.onchange=()=>{if(history.value)name.value=history.value;else name.focus();updatePreview()};
+ name.addEventListener('input',()=>{history.value=[...history.options].some(o=>o.value===name.value.trim())?name.value.trim():'';updatePreview()});updatePreview();
+ if(type==='item'){model=field(form,'모델명','editModel',before.model,{max:80});qty=field(form,'수량','editQty',before.qty,{type:'number',required:true});loc=field(form,'상세 위치','editLoc',before.loc);memo=field(form,'메모','editMemo',before.memo,{type:'textarea',max:1200});editPhoto=editPhotoControls(form,before);}
+ const row=node('div','','row actions'),save=btn('✓ 변경 내용 저장',()=>commit(),'primary');row.append(save,btn('닫기',restoreWork),btn('삭제',event=>revealRemoval(type,before,event.currentTarget),'danger'));form.append(row);
+ const labelArea=node('div','','qrbox actions');form.append(labelArea);editLabel(type,id,labelArea);
+ let saving=false;
+ async function commit(){
+  if(saving)return;result.textContent='';result.dataset.error='false';
+  const value={name:name.value.trim(),site:siteField?.value||'',cab:cab?.value||'',bin:bin?.value||'',qty:qty?.value,model:model?.value,loc:loc?.value,memo:memo?.value};
+  if(!value.name){result.textContent='이름을 입력해 주세요.';result.dataset.error='true';name.focus();return}
+  if(type==='bin'&&!value.cab){result.textContent='상위 서랍장을 선택해 주세요.';result.dataset.error='true';cab.focus();return}
+  if(type==='bin'&&before.cab!==value.cab&&!confirm('중간보관함과 소속 물품을 선택한 서랍장으로 함께 이동합니다. 기존 QR 고유번호를 유지합니다. 이동할까요?'))return;
+  saving=true;save.disabled=topSave.disabled=topClose.disabled=true;message('editStatus','저장 중…');
+  try{
+   value.photo=editPhoto?.get();await write((d,photos)=>applyInventoryEdit(d,type,id,value,photos));await refresh();const stored=confirmInventoryEdit(data,type,id,value);before=stored;
+   const q=$('editSearch').value;if(q.trim()&&!matches(q).some(([t,x])=>t===type&&x.id===id)){sourceEditSearch=id;$('editSearch').value=id;}
+   renderEditList();syncDraftUI();path.textContent=id+' → '+pathOf(type,stored);name.value=stored.name;updatePreview();
+   result.textContent='✓ 저장 완료 · '+pathOf(type,stored)+' · 기존 QR 고유번호 유지';result.dataset.error='false';message('editStatus','정정 완료 · '+stored.name+' · '+id);
+   if(returnCreate)message(type+'SaveStatus','수정 저장 완료 · '+stored.name+' · '+id);
+   // Leave the edited record and saved path visible; no modal or automatic return.
+   result.scrollIntoView({block:'nearest'});
+  }catch(e){result.textContent=err(e);result.dataset.error='true';message('editStatus',err(e),true)}
+  finally{saving=false;save.disabled=topSave.disabled=topClose.disabled=false;}
+ }
+ form.onsubmit=e=>{e.preventDefault();commit()};form.scrollIntoView({block:'start'});
  }catch(e){message('editStatus',err(e),true)}
 }
 const currentDate=()=>dateKey(new Date());
@@ -11736,12 +11786,12 @@ function checkedNative(input){
    if(!dictionary(x)||typeof x.id!=='string'||x.id.length>30||typeFor(x.id)!==k||ids.has(x.id)||!Number.isSafeInteger(x.no)||x.no<1||!limited(x.name,120).trim())throw Error('관리번호 또는 이름이 잘못된 항목이 있어요.');
    ids.add(x.id);
    const v={id:x.id,no:x.no,name:limited(x.name,120),label:checkedLabel(x,k)};
-   if(k==='cab'){v.site=limited(x.site,80);v.binNext=nonnegative(x.binNext)?x.binNext:0;if(nonnegative(x.directNext))v.directNext=x.directNext;}
+   if(k==='cab'){v.site=limited(x.site,80);if(x.manualName===true)v.manualName=true;v.binNext=nonnegative(x.binNext)?x.binNext:0;if(nonnegative(x.directNext))v.directNext=x.directNext;}
    if(k==='bin'){v.cab=x.cab;v.itemNext=nonnegative(x.itemNext)?x.itemNext:0;if(!byId(clean.cab,v.cab))throw Error('상위 서랍장이 없는 보관함이 있어요.')}
    if(k==='item'){
     v.bin=x.bin||'';
-    if(v.bin?!byId(clean.bin,v.bin):!byId(clean.cab,x.cab))throw Error('보관 위치가 잘못된 물품이 있어요.');
-    if(!v.bin)v.cab=x.cab;
+    if(v.bin?!byId(clean.bin,v.bin):!!x.cab&&!byId(clean.cab,x.cab))throw Error('보관 위치가 잘못된 물품이 있어요.');
+    if(!v.bin)v.cab=x.cab||'';
     if(!nonnegative(x.qty))throw Error('수량이 잘못된 물품이 있어요.');
     Object.assign(v,{model:limited(x.model,80),qty:x.qty,loc:limited(x.loc,160),memo:limited(x.memo,1200),photo:x.photo===true,updatedAt:limited(x.updatedAt,40)});
    }
@@ -11768,7 +11818,7 @@ function checkedNative(input){
  clean.itemNext=Math.max(nonnegative(s.itemNext)?s.itemNext:0,...clean.item.map(x=>seqOf(x.id)),0);
  for(const c of clean.cab)c.binNext=Math.max(c.binNext,...clean.bin.filter(x=>x.cab===c.id).map(x=>Math.max(x.no,Number(x.id.split('-B').pop()))),0);
  for(const b of clean.bin)b.itemNext=Math.max(b.itemNext,...clean.item.filter(x=>x.bin===b.id).map(x=>x.no),0);
- for(const x of clean.item)if(!x.bin){const c=byId(clean.cab,x.cab);c.directNext=Math.max(c.directNext||0,x.no)}
+ for(const x of clean.item)if(!x.bin&&x.cab){const c=byId(clean.cab,x.cab);if(c)c.directNext=Math.max(c.directNext||0,x.no)}
  const m=mission(s);clean.mission={days:{},goals:{},cab:typeof m.cab==='string'?m.cab:'',bins:1<=m.bins&&m.bins<=999&&Number.isInteger(m.bins)?m.bins:10,per:1<=m.per&&m.per<=999&&Number.isInteger(m.per)?m.per:10};
  for(const [k,n] of Object.entries(m.days||{}))if(dateCode(k)&&nonnegative(n))clean.mission.days[k]=n;
  for(const [k,n] of Object.entries(m.goals||{}))if(dateCode(k)&&Number.isInteger(n)&&n>=1&&n<=999)clean.mission.goals[k]=n;
@@ -11838,7 +11888,7 @@ function blend(d,plan,store=null){
    }
    const rows=d[k].filter(r=>(r.cab||r.bin||'')===(parent||''));
    if(k!=='cab'&&rows.some(y=>y.no===x.no)){blocked.add(x.id);result.conflicts++;continue}
-   d[k].push(k==='cab'?{...x,no:d.cab.length+1,name:x.name==='서랍장 '+x.no?'서랍장 '+(d.cab.length+1):x.name}:{...x});result[k]++;if(k==='item')photos(plan.photos.get(x.id),x.id);
+   d[k].push(k==='cab'?{...x,no:d.cab.length+1,name:!x.manualName&&x.name==='서랍장 '+x.no?'서랍장 '+(d.cab.length+1):x.name}:{...x});result[k]++;if(k==='item')photos(plan.photos.get(x.id),x.id);
   }
   for(const c of d.cab){const old=byId(s.cab,c.id);if(old&&!blocked.has(c.id)){c.binNext=Math.max(c.binNext||0,old.binNext);if(old.directNext)c.directNext=Math.max(c.directNext||0,old.directNext)}}
   for(const b of d.bin){const old=byId(s.bin,b.id);if(old&&!blocked.has(b.id))b.itemNext=Math.max(b.itemNext||0,old.itemNext)}
